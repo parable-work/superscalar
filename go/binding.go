@@ -70,6 +70,16 @@ func callScalarParse(canonical string, value string) (string, error) {
 	return readResult(C.scalar_parse(cn, cs))
 }
 
+func callUUIDToHyphenated(value string) (string, error) {
+	cs := C.CString(value)
+	defer C.free(unsafe.Pointer(cs))
+	return readResult(C.scalar_uuid_to_hyphenated(cs))
+}
+
+func callUUIDFromBytes(value UUID) (string, error) {
+	return readResult(C.scalar_uuid_from_bytes((*C.uint8_t)(&value[0]), C.size_t(len(value))))
+}
+
 func callScalarNormalize(canonical string, value string) (string, error) {
 	cn, owned := cScalarName(canonical)
 	if owned {

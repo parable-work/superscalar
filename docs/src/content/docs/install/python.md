@@ -57,3 +57,10 @@ The module also exposes `VALID_SCALARS`, every canonical name in the
 registry, sorted. The native functions take that name
 (`_native.parse("Contact.Email", value)`), which is how the conformance runner
 routes vectors; see [conformance](/superscalar/guides/conformance/).
+
+## UUID conversion
+
+Use `parse_identity_uuid_to_uuid(value)` to get a standard `uuid.UUID`.
+Use `identity_uuid_from_bytes(value.bytes)` to get compact base62 from a UUID.
+Pass exactly 16 bytes in network order. Invalid UUIDs and wrong lengths
+raise `ValueError`.

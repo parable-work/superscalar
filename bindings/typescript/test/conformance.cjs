@@ -19,6 +19,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+const assert = require("node:assert/strict");
+const { parseIdentityUUIDToHyphenated, identityUUIDFromBytes } = require("../dist/index.js");
+assert.equal(parseIdentityUUIDToHyphenated("00A"), "00000000-0000-0000-0000-00000000000a");
+assert.equal(identityUUIDFromBytes(new Uint8Array(16).fill(255)), "7n42DGM5Tflk9n8mt7Fhc7");
+
 const generated = require("../dist/generated.js");
 const { VALID_SCALARS, SCALAR_METADATA_BY_CANONICAL } = generated;
 // Both backend factories come from the CJS Node entry; wasmBackend() loads the

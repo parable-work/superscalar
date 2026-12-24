@@ -14,6 +14,39 @@ fn cstr(s: &str) -> CString {
 }
 
 #[test]
+fn uuid_conversions_check_pointers_and_lengths_and_free_each_result() {
+    let bytes = [255u8; 16];
+    let compact = unsafe { scalar_uuid_from_bytes(bytes.as_ptr(), bytes.len()) };
+    assert!(compact.ok);
+    let hex = unsafe { scalar_uuid_to_hyphenated(compact.value.str_ptr) };
+    unsafe { scalar_result_free(compact) };
+    assert!(hex.ok);
+    assert_eq!(
+        unsafe { CStr::from_ptr(hex.value.str_ptr) }.to_bytes(),
+        b"ffffffff-ffff-ffff-ffff-ffffffffffff"
+    );
+    unsafe { scalar_result_free(hex) };
+
+    for result in unsafe {
+        [
+            scalar_uuid_to_hyphenated(ptr::null()),
+            scalar_uuid_to_hyphenated(cstr("invalid-uuid").as_ptr()),
+            scalar_uuid_from_bytes(ptr::null(), 16),
+        ]
+    } {
+        assert!(!result.ok);
+        assert_eq!(result.error_category, ErrorCategory::Parse);
+        unsafe { scalar_result_free(result) };
+    }
+    for len in [0, 15, 17, usize::MAX] {
+        let result = unsafe { scalar_uuid_from_bytes(bytes.as_ptr(), len) };
+        assert!(!result.ok);
+        assert_eq!(result.error_category, ErrorCategory::Length);
+        unsafe { scalar_result_free(result) };
+    }
+}
+
+#[test]
 fn parse_valid_email_matches_core_and_frees() {
     let id = cstr(names::CONTACT_EMAIL);
     let expected = scalar_for(names::CONTACT_EMAIL)

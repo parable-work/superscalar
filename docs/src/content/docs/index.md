@@ -78,9 +78,11 @@ spelling is pinned by a conformance vector. Two examples from the built-in corpu
   input is trimmed and lower-cased; `user@example` is rejected, because the
   domain needs a top-level domain.
 - `Identity.UUID`: `123e4567-e89b-12d3-a456-426614174000` parses to
-  `YQJpYwUwvbaLOwTUr4thA`. The canonical form is a base62 encoding of the 128
-  bits; the hyphenated form is accepted as input, and the nil UUID parses to
-  `0`.
+  `YQJpYwUwvbaLOwTUr4thA`. The canonical form is the shortest case-sensitive
+  base62 encoding of the 128 bits. The nil UUID becomes `0`. The parser reads
+  one to 22 alphanumeric ASCII characters as base62, even if all are hex digits.
+  It rejects values above 128 bits. It also accepts 32 hex digits or a hyphenated
+  UUID, including the braced and `urn:uuid:` forms of a hyphenated UUID.
 
 Because the canonical form is part of the contract, changing it is a
 versioned change. The rules are on the

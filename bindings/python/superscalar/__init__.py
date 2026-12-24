@@ -55,6 +55,7 @@ from .generic_json import (  # noqa: E402,F401
 )
 from .geo_location import GeoLocation  # noqa: E402,F401
 from .identity_uuid import (  # noqa: E402,F401
+    identity_uuid_from_bytes,
     normalize_identity_uuid,
     parse_identity_uuid,
     parse_identity_uuid_to_uuid,

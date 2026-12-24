@@ -1,5 +1,3 @@
-//! The six napi exports (parse, normalize, validate, magnitude, parts,
-//! coerceLenient) over the Acme assembly. Node loads the built cdylib as a
-//! .node addon.
+//! Node loads the scalar exports over the example registry as a .node addon.
 
 superscalar_napi::export_napi!(acme_scalars::registry);

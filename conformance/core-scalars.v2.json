@@ -296,6 +296,34 @@
         {
           "input": "00000000-0000-0000-0000-000000000000",
           "normalized": "0"
+        },
+        {
+          "input": "123E4567E89B12D3A456426614174000",
+          "normalized": "YQJpYwUwvbaLOwTUr4thA"
+        },
+        {
+          "input": "{123E4567-E89B-12D3-A456-426614174000}",
+          "normalized": "YQJpYwUwvbaLOwTUr4thA"
+        },
+        {
+          "input": "urn:uuid:123e4567-e89b-12d3-a456-426614174000",
+          "normalized": "YQJpYwUwvbaLOwTUr4thA"
+        },
+        {
+          "input": "00A",
+          "normalized": "A"
+        },
+        {
+          "input": "a",
+          "normalized": "a"
+        },
+        {
+          "input": "0000000000000000000000",
+          "normalized": "0"
+        },
+        {
+          "input": "7n42DGM5Tflk9n8mt7Fhc7",
+          "normalized": "7n42DGM5Tflk9n8mt7Fhc7"
         }
       ],
       "rejected": [
@@ -305,6 +333,18 @@
         },
         {
           "input": "invalid-uuid",
+          "validator": "parse"
+        },
+        {
+          "input": "7n42DGM5Tflk9n8mt7Fhc8",
+          "validator": "parse"
+        },
+        {
+          "input": "00000000000000000000000",
+          "validator": "parse"
+        },
+        {
+          "input": "123e4567-e89b-12d3-a456426614174000",
           "validator": "parse"
         },
         {

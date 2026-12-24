@@ -770,7 +770,7 @@ pub(crate) static CATALOG: [ScalarDef; 59] = [
         type_mappings: &[("typescript", "string"), ("python", "uuid.UUID"), ("go", "uuid.UUID"), ("rust", "uuid::Uuid"), ("sql", "UUID"), ("json_schema", "string")],
         file_upload: None,
         image_constraints: None,
-        docstring: "UUID v4 with automatic base62 encoding for client-facing APIs.\n\nClient-Side Format (JSON/URLs/emails):\n  - Compact base62 string without hyphens (e.g., \"YQJpYwUwvbaLOwTUr4thA\")\n  - 21 characters instead of 36 (42% smaller)\n  - URL-friendly, no special characters\n  - More readable and easier to copy/paste\n\nBackend Format (Database/Internal):\n  - Standard UUID format with hyphens (e.g., \"123e4567-e89b-12d3-a456-426614174000\")\n  - Stored as UUID type in PostgreSQL for efficient indexing\n  - Automatic conversion between formats via JSON marshaling\n\nThe Go implementation automatically handles conversion:\n  - MarshalJSON: Converts UUID -> base62 string for API responses\n  - UnmarshalJSON: Accepts both base62 and standard formats for flexibility\n  - ToUUID(): Returns standard uuid.UUID for database operations\n  - String(): Returns base62 format for client output",
+        docstring: "The canonical form uses one to 22 case-sensitive base62 characters. The nil UUID becomes 0. Values above 128 bits are invalid.\n\nThe parser also accepts 32 hex digits, a hyphenated UUID, a hyphenated UUID in braces or a UUID URN. The UUID version is unrestricted.",
         alias_of: None,
         schema_primitive_override: None,
         schema_omit: false,

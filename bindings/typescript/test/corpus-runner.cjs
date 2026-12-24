@@ -28,6 +28,14 @@ function runCorpus(name, be, corpus) {
           failures++;
           console.error(`${name} ${canonical} parse(${JSON.stringify(c.input)}) = ${JSON.stringify(got)}, want ${JSON.stringify(c.normalized)}`);
         }
+        if (canonical === "Identity.UUID") {
+          const hex = be.uuidToHyphenated(c.input);
+          const bytes = Uint8Array.from(hex.replaceAll("-", "").match(/../g), (pair) => parseInt(pair, 16));
+          if (be.uuidFromBytes(bytes) !== got || be.parse(canonical, hex) !== got) {
+            failures++;
+            console.error(`${name} UUID round trip failed for ${c.input}`);
+          }
+        }
         accepted++;
       } catch (e) {
         failures++;
@@ -43,6 +51,15 @@ function runCorpus(name, be, corpus) {
         skipped++;
         continue;
       }
+      if (canonical === "Identity.UUID") {
+        try {
+          be.uuidToHyphenated(c.input);
+          failures++;
+          console.error(`${name} uuidToHyphenated unexpectedly accepted ${c.input}`);
+        } catch (e) {
+          // The conversion must reject every UUID the parser rejects.
+        }
+      }
       try {
         be.parse(canonical, c.input);
         failures++;
@@ -50,6 +67,15 @@ function runCorpus(name, be, corpus) {
       } catch (e) {
         rejected++;
       }
+    }
+  }
+  for (const size of [0, 15, 17]) {
+    try {
+      be.uuidFromBytes(new Uint8Array(size));
+      failures++;
+      console.error(`${name} uuidFromBytes unexpectedly accepted ${size} bytes`);
+    } catch (e) {
+      if (!String(e.message).includes("16 bytes")) throw e;
     }
   }
   console.log(`${name}: ${accepted} accepted, ${rejected} rejected, ${skipped} skipped (unresolved), ${failures} failures`);
