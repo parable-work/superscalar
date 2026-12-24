@@ -24,6 +24,8 @@ export {
   scalar_normalize,
   scalar_parse,
   scalar_parts,
+  scalar_uuid_from_bytes,
+  scalar_uuid_to_hyphenated,
   scalar_validate,
 } from "../wasm-web/superscalar_wasm.js";
 

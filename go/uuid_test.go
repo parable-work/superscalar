@@ -223,16 +223,36 @@ func TestBase62Encoding(t *testing.T) {
 	}
 }
 
-func TestDecodeBase62_RangeValidation(t *testing.T) {
+func TestParseUUID_RangeValidation(t *testing.T) {
 	t.Run("max UUID value", func(t *testing.T) {
-		decoded, err := decodeBase62("7n42DGM5Tflk9n8mt7Fhc7")
+		decoded, err := ParseUUID("7n42DGM5Tflk9n8mt7Fhc7")
 		require.NoError(t, err)
 		assert.Equal(t, "ffffffff-ffff-ffff-ffff-ffffffffffff", decoded.ToUUID().String())
 	})
 
 	t.Run("value above max UUID", func(t *testing.T) {
-		_, err := decodeBase62("8AMTIJy4UWqRr3zMiOATlN")
+		_, err := ParseUUID("8AMTIJy4UWqRr3zMiOATlN")
 		require.Error(t, err)
 		assert.ErrorContains(t, err, "exceeds UUID max value")
 	})
+}
+
+func TestUUIDConversions(t *testing.T) {
+	vectors := loadCorpus(t).Scalars["Identity.UUID"]
+	for _, tc := range vectors.Accepted {
+		u, err := ParseUUID(tc.Input)
+		require.NoError(t, err, tc.Input)
+		assert.Equal(t, tc.Normalized, u.String(), tc.Input)
+		hex, err := callUUIDToHyphenated(tc.Input)
+		require.NoError(t, err, tc.Input)
+		assert.Equal(t, u.ToUUID().String(), hex, tc.Input)
+	}
+	for _, tc := range vectors.Rejected {
+		_, err := ParseUUID(tc.Input)
+		require.Error(t, err, tc.Input)
+		_, err = callUUIDToHyphenated(tc.Input)
+		require.Error(t, err, tc.Input)
+	}
+	_, err := ParseUUID("A\x00B")
+	require.Error(t, err)
 }

@@ -16,7 +16,7 @@ import pathlib
 import pytest
 
 import superscalar as ps
-from superscalar import _native, VALID_SCALARS
+from superscalar import _native, VALID_SCALARS, identity_uuid_from_bytes, parse_identity_uuid_to_uuid
 
 CORPUS = json.loads(
     (pathlib.Path(__file__).resolve().parents[3] / "conformance" / "core-scalars.v2.json").read_text()
@@ -60,6 +60,10 @@ def _rejects():
 @pytest.mark.parametrize("canonical,inp,normalized", list(_accepts()))
 def test_accept(canonical, inp, normalized):
     got = _native.parse(canonical, inp)
+    if canonical == "Identity.UUID":
+        uid = parse_identity_uuid_to_uuid(inp)
+        assert str(uid) == _native.uuid_to_hyphenated(inp)
+        assert identity_uuid_from_bytes(uid.bytes) == normalized
     if normalized is not None:
         assert got == normalized
     else:
@@ -70,6 +74,9 @@ def test_accept(canonical, inp, normalized):
 def test_reject(canonical, inp):
     with pytest.raises(ValueError):
         _native.parse(canonical, inp)
+    if canonical == "Identity.UUID":
+        with pytest.raises(ValueError):
+            parse_identity_uuid_to_uuid(inp)
 
 
 def test_corpus_names_exactly_the_registry():

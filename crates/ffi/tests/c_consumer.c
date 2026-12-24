@@ -1,6 +1,5 @@
 /* A tiny C consumer of superscalar.h. Proves the cbindgen header is valid
- * C and that the static library's ABI links and round-trips from C. Every entry
- * point names its scalar by canonical name. */
+ * C and that the static library's ABI links and round-trips from C. */
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -34,6 +33,14 @@ int main(void) {
   assert(!no_parts.ok);
   assert(no_parts.error_category == ErrorCategory_Custom);
   scalar_result_free(no_parts);
+
+  const uint8_t bytes[16] = {[15] = 10};
+  ScalarResult compact = scalar_uuid_from_bytes(bytes, sizeof(bytes));
+  assert(compact.ok && strcmp(compact.value.str_ptr, "A") == 0);
+  ScalarResult hex = scalar_uuid_to_hyphenated(compact.value.str_ptr);
+  scalar_result_free(compact);
+  assert(hex.ok && strcmp(hex.value.str_ptr, "00000000-0000-0000-0000-00000000000a") == 0);
+  scalar_result_free(hex);
 
   /* Batch equals N singles. */
   const char *inputs[3] = {"a@b.io", "bad", "C@D.com"};

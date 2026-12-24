@@ -2,11 +2,11 @@
 //!
 //! Two parts. The library (`resolve`, `run_*`) does the work over an explicit
 //! registry and carries no `#[napi]` attribute. The `export_napi!` macro emits
-//! the six exported functions over a registry constructor. With the default
+//! the exported functions over a registry constructor. With the default
 //! `builtin` feature this crate is also the built-in assembly: the macro is
 //! applied below to `Registry::builtin()`. A downstream applies it to its own
 //! assembled registry, depends on this crate with `default-features = false`,
-//! keeps a `build.rs` calling `napi_build::setup()`, and ships the same six
+//! keeps a `build.rs` calling `napi_build::setup()`, and ships the same
 //! exports; the macro checks the feature at compile time through
 //! `BUILTIN_ASSEMBLY`.
 
@@ -37,6 +37,18 @@ fn unknown_scalar(scalar: &str) -> Error {
 pub fn run_parse(registry: &Registry, scalar: &str, value: &str) -> Result<String> {
     resolve(registry, scalar)?
         .parse(registry, value)
+        .map_err(|err| Error::from_reason(err.to_string()))
+}
+
+/// Parse an Identity.UUID and return lowercase, hyphenated hex.
+pub fn run_uuid_to_hyphenated(value: &str) -> Result<String> {
+    superscalar::scalars::uuid_scalar::to_hyphenated(value)
+        .map_err(|err| Error::from_reason(err.to_string()))
+}
+
+/// Return compact base62 for 16 UUID bytes in network order.
+pub fn run_uuid_from_bytes(value: &[u8]) -> Result<String> {
+    superscalar::scalars::uuid_scalar::from_bytes(value)
         .map_err(|err| Error::from_reason(err.to_string()))
 }
 
@@ -82,8 +94,9 @@ pub fn run_coerce_lenient(registry: &Registry, scalar: &str, json_in: &str) -> R
     serde_json::to_string(&result).map_err(|err| Error::from_reason(err.to_string()))
 }
 
-/// Emit the six `#[napi]` exports (`parse`, `normalize`, `validate`,
-/// `magnitude`, `parts` and `coerce_lenient`, which napi exposes as
+/// Emit the `#[napi]` exports (`parse`, `normalize`, `validate`,
+/// `magnitude`, `parts`, `uuid_to_hyphenated`, `uuid_from_bytes`,
+/// and `coerce_lenient`, which napi exposes as
 /// `coerceLenient`) over the registry
 /// that `$registry()` returns, a path to a `fn() -> &'static Registry`.
 ///
@@ -104,7 +117,7 @@ macro_rules! export_napi {
     ($registry:path) => {
         const _: () = ::core::assert!(
             !$crate::BUILTIN_ASSEMBLY,
-            "superscalar-napi was built with its `builtin` feature and already registers the six exports over Registry::builtin(); depend on it with default-features = false"
+            "superscalar-napi was built with its `builtin` feature and already registers the exports over Registry::builtin(); depend on it with default-features = false"
         );
         $crate::export_napi!(@emit $registry);
     };
@@ -113,6 +126,18 @@ macro_rules! export_napi {
         #[::napi_derive::napi]
         pub fn parse(scalar: String, value: String) -> ::napi::Result<String> {
             $crate::run_parse($registry(), &scalar, &value)
+        }
+
+        /// Parse an Identity.UUID and return lowercase, hyphenated hex.
+        #[::napi_derive::napi]
+        pub fn uuid_to_hyphenated(value: String) -> ::napi::Result<String> {
+            $crate::run_uuid_to_hyphenated(&value)
+        }
+
+        /// Return compact base62 for 16 UUID bytes in network order.
+        #[::napi_derive::napi]
+        pub fn uuid_from_bytes(value: ::napi::bindgen_prelude::Uint8Array) -> ::napi::Result<String> {
+            $crate::run_uuid_from_bytes(&value)
         }
 
         /// Transform toward canonical form without enforcing shape.

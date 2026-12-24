@@ -140,3 +140,9 @@ A scalar whose type is not a string comes back as that type on every path.
 A `number` scalar (`OrderingRank`, `FinanceMoney`) returns a number, and
 `EmbeddingVector` returns a `number[]`, from both the lenient and the strict
 wrappers, though the core hands back canonical text.
+
+## UUID conversion
+
+Use `parseIdentityUUIDToHyphenated(value)` for lowercase, hyphenated hex.
+Use `identityUUIDFromBytes(bytes)` for compact base62. Pass a `Uint8Array`
+of 16 bytes in network order. Both functions throw on invalid input.

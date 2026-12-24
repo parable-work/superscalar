@@ -17,27 +17,6 @@ if TYPE_CHECKING:
 
 _NAME = "Identity.UUID"
 
-# base62 alphabet mirrors the shared core (core/src/scalars/uuid_scalar.rs:9). The
-# core owns encode/decode for cross-language parity; this Python copy exists only
-# to turn the core's compact-base62 output into a stdlib uuid.UUID for DB binding
-# (asyncpg), a Python-binding-only need Go/TS do not have. Guarded by the parity
-# vectors in tests/test_identity_uuid_to_uuid.py.
-_BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-_BASE62_INDEX = {ch: idx for idx, ch in enumerate(_BASE62_ALPHABET)}
-_MAX_UUID_VALUE = (1 << 128) - 1
-
-
-def _decode_base62(value: str) -> int:
-    result = 0
-    for ch in value:
-        idx = _BASE62_INDEX.get(ch)
-        if idx is None:
-            raise ValueError(f"invalid base62 character: {ch}")
-        result = result * 62 + idx
-    if result > _MAX_UUID_VALUE:
-        raise ValueError("base62 value exceeds UUID max value")
-    return result
-
 
 def normalize_identity_uuid(input_value: str) -> str:
     """Normalize a UUID (canonical or base62) to compact base62. Raises on bad input."""
@@ -58,9 +37,12 @@ def parse_identity_uuid_to_uuid(input_value: str | _uuidlib.UUID) -> _uuidlib.UU
     if not isinstance(input_value, str):
         raise ValueError("Identity.UUID input must be a string or uuid.UUID")
 
-    # parse_identity_uuid (native core) validates + normalizes to compact base62.
-    normalized = parse_identity_uuid(input_value)
-    return _uuidlib.UUID(int=_decode_base62(normalized))
+    return _uuidlib.UUID(_native.uuid_to_hyphenated(input_value.strip()))
+
+
+def identity_uuid_from_bytes(value: bytes) -> str:
+    """Return compact base62 for 16 UUID bytes in network order."""
+    return _native.uuid_from_bytes(value)
 
 
 def validate_identity_uuid(input_value: str) -> list[ValidationError]:

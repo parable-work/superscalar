@@ -221,6 +221,34 @@ where
     }
 }
 
+/// Parse an Identity.UUID and write lowercase, hyphenated hex.
+///
+/// # Safety
+/// `input` must be null or a valid NUL-terminated string for this call.
+pub unsafe fn run_uuid_to_hyphenated(input: *const c_char) -> ScalarResult {
+    let input = match decode_cstr(input) {
+        Ok(input) => input,
+        Err(err) => return err,
+    };
+    guard(|| ScalarValue::from_string(superscalar::scalars::uuid_scalar::to_hyphenated(input)?))
+}
+
+/// Convert UUID bytes to compact base62.
+///
+/// # Safety
+/// For a length of 16, `input` must be null or readable for 16 bytes.
+pub unsafe fn run_uuid_from_bytes(input: *const u8, len: usize) -> ScalarResult {
+    if input.is_null() {
+        return make_err(ErrorCategory::Parse, "null input pointer");
+    }
+    // Check the length before constructing a slice from caller memory.
+    if len != 16 {
+        return make_err(ErrorCategory::Length, "a UUID needs exactly 16 bytes");
+    }
+    let bytes = slice::from_raw_parts(input, len);
+    guard(|| ScalarValue::from_string(superscalar::scalars::uuid_scalar::from_bytes(bytes)?))
+}
+
 /// Which hook to run.
 #[derive(Clone, Copy)]
 pub enum Hook {

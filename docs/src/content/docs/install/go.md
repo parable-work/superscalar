@@ -95,3 +95,9 @@ methods.
 The FAQ explains [why the Go binding uses cgo](/superscalar/faq/#why-does-the-go-binding-use-cgo).
 A cgo-free backend that runs the WASM build from pure Go is planned as a
 follow-up after v0.1.0 and is not part of the first release.
+
+## UUID conversion
+
+Use `ParseUUID` for compact base62 or the text forms that `uuid.Parse`
+accepts. The compact parser and `UUID.String` use the core through the C ABI.
+Convert a parsed value to lowercase, hyphenated hex with `u.ToUUID().String()`.
