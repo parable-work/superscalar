@@ -294,10 +294,10 @@ type IdentityName string
 // Identity.Slug - "A URL friendly version of a string"
 type IdentitySlug string
 
-// Identity.UUID - "UUID v4 with automatic base62 encoding for client-facing APIs"
+// Identity.UUID - "UUID with a compact, case-sensitive base62 representation"
 type IdentityUUID = UUID
 
-// Identity.UserID - "UUID v4 string as base62"
+// Identity.UserID - "User UUID in compact base62"
 type IdentityUserID = UUID
 
 // Localization.Locale - "BCP 47 language tag (e.g., en-US, fr-FR)"
@@ -1232,7 +1232,7 @@ var SCALAR_METADATA = []ScalarMetadata{
 		CanonicalName:                "Identity.UUID",
 		Symbol:                       "IdentityUUID",
 		Primitive:                    "String",
-		Description:                  "UUID v4 with automatic base62 encoding for client-facing APIs",
+		Description:                  "UUID with a compact, case-sensitive base62 representation",
 		TypeScriptType:               "string",
 		PythonType:                   "uuid.UUID",
 		RustType:                     "uuid::Uuid",
@@ -1262,7 +1262,7 @@ var SCALAR_METADATA = []ScalarMetadata{
 		CanonicalName:                "Identity.UserID",
 		Symbol:                       "IdentityUserID",
 		Primitive:                    "String",
-		Description:                  "UUID v4 string as base62",
+		Description:                  "User UUID in compact base62",
 		TypeScriptType:               "string",
 		PythonType:                   "uuid.UUID",
 		RustType:                     "uuid::Uuid",
