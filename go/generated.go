@@ -306,7 +306,7 @@ type LocalizationLocale string
 // Network.DnsLabel - "Single DNS label (RFC 1035): one hostname segment, no dots"
 type NetworkDnsLabel string
 
-// Network.DomainName - "Valid domain name (RFC 1035 compliant)"
+// Network.DomainName - "DNS name without a trailing dot, up to 253 ASCII characters (RFC 1035)"
 type NetworkDomainName string
 
 // Network.IpAddress - "IPv4 or IPv6 address"
@@ -1352,7 +1352,7 @@ var SCALAR_METADATA = []ScalarMetadata{
 		CanonicalName:                "Network.DomainName",
 		Symbol:                       "NetworkDomainName",
 		Primitive:                    "String",
-		Description:                  "Valid domain name (RFC 1035 compliant)",
+		Description:                  "DNS name without a trailing dot, up to 253 ASCII characters (RFC 1035)",
 		TypeScriptType:               "string",
 		PythonType:                   "str",
 		RustType:                     "String",
@@ -1360,7 +1360,7 @@ var SCALAR_METADATA = []ScalarMetadata{
 		SQLType:                      "CITEXT",
 		JSONSchemaType:               "string",
 		Format:                       "",
-		MaxLength:                    255,
+		MaxLength:                    253,
 		MinLength:                    0,
 		Maximum:                      nil,
 		Minimum:                      nil,
