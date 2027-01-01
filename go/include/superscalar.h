@@ -78,6 +78,20 @@ extern "C" {
 // each be null or a valid NUL-terminated C string valid for the call.
 ScalarResult scalar_parse(const char *scalar, const char *input);
 
+// Parse an Identity.UUID and return lowercase, hyphenated hex.
+// Release the result with scalar_result_free.
+//
+// # Safety
+// `input` must be null or a valid NUL-terminated UTF-8 string for this call.
+ScalarResult scalar_uuid_to_hyphenated(const char *input);
+
+// Return compact base62 for exactly 16 UUID bytes in network order.
+// Release the result with scalar_result_free.
+//
+// # Safety
+// For a length of 16, `input` must be null or readable for 16 bytes.
+ScalarResult scalar_uuid_from_bytes(const uint8_t *input, size_t len);
+
 // Transform toward canonical form without enforcing shape.
 //
 // # Safety

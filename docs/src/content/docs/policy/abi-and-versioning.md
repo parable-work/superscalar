@@ -34,15 +34,18 @@ Everything below follows from that.
   deleted: a scalar under a different name is a new scalar. Within one
   assembly a name is declared once; assembly refuses a name that a built-in
   and an extension, or two extensions, both declare.
-- The C ABI shape. Every entry point takes the scalar's canonical name as a
-  NUL-terminated UTF-8 string, then its input, and returns a `ScalarResult`.
-  An unknown name returns a `Parse` error, `unknown scalar "<name>"`. The eleven generic entry points are
+- The C ABI shape. Generic operations take a canonical scalar name
+  as a NUL-terminated UTF-8 string. An unknown name returns a `Parse` error.
+  The generic entry points are
   `scalar_parse`, `scalar_normalize`, `scalar_validate`,
   `scalar_magnitude`, `scalar_parts`,
   `scalar_coerce_lenient`, `scalar_result_free`, `scalar_parse_batch`,
   `scalar_normalize_batch`, `scalar_validate_batch` and
-  `scalar_result_array_free`. Adding an entry point is a minor change;
-  changing or removing one is a major change.
+  `scalar_result_array_free`. Two operations name the scalar in the function.
+  `scalar_uuid_to_hyphenated` accepts a NUL-terminated UUID string.
+  `scalar_uuid_from_bytes` takes a pointer to 16 bytes in network order
+  and their length. Free each `ScalarResult` with `scalar_result_free`.
+  Adding an entry point is a minor change. Changing or removing one is a major change.
 
 ## Minor changes
 

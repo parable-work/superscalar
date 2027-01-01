@@ -1,6 +1,18 @@
 // JSONValue and isJSONValue are re-exported through ./generated, whose
 // Generic.JSON wrappers use them; the namespaces below use the type.
 import type { JSONValue } from './json-value';
+import type { IdentityUUID } from './generated';
+import { backend } from './backend';
+
+/** Parse an Identity.UUID and return lowercase, hyphenated hex. */
+export function parseIdentityUUIDToHyphenated(value: string): string {
+  return backend.uuidToHyphenated(value);
+}
+
+/** Return compact base62 for 16 UUID bytes in network order. */
+export function identityUUIDFromBytes(value: Uint8Array): IdentityUUID {
+  return backend.uuidFromBytes(value) as IdentityUUID;
+}
 
 export * as validation from './validation';
 export * from './generated';

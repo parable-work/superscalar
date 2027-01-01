@@ -2,7 +2,7 @@
 //!
 //! Two parts. The library (`resolve`, `run_*`) does the work over an explicit
 //! registry and carries no `#[pyfunction]` attribute. The `export_pymodule!`
-//! macro emits the six `#[pyfunction]`s and the `#[pymodule]` that registers
+//! macro emits the `#[pyfunction]`s and the `#[pymodule]` that registers
 //! them, over a registry constructor. With the default `builtin` feature this
 //! crate is also the built-in assembly: the macro is applied below to
 //! `Registry::builtin()` as module `_native`. A downstream applies it to its
@@ -40,6 +40,18 @@ fn unknown_scalar(scalar: &str) -> PyErr {
 pub fn run_parse(registry: &Registry, scalar: &str, value: &str) -> PyResult<String> {
     resolve(registry, scalar)?
         .parse(registry, value)
+        .map_err(|err| PyValueError::new_err(err.to_string()))
+}
+
+/// Parse an Identity.UUID and return lowercase, hyphenated hex.
+pub fn run_uuid_to_hyphenated(value: &str) -> PyResult<String> {
+    superscalar::scalars::uuid_scalar::to_hyphenated(value)
+        .map_err(|err| PyValueError::new_err(err.to_string()))
+}
+
+/// Return compact base62 for 16 UUID bytes in network order.
+pub fn run_uuid_from_bytes(value: &[u8]) -> PyResult<String> {
+    superscalar::scalars::uuid_scalar::from_bytes(value)
         .map_err(|err| PyValueError::new_err(err.to_string()))
 }
 
@@ -116,9 +128,9 @@ pub fn run_coerce_lenient<'py>(
 }
 
 /// Emit the Python module `$module` over the registry that `$registry()`
-/// returns, a path to a `fn() -> &'static Registry`. The module holds the six
+/// returns, a path to a `fn() -> &'static Registry`. The module holds the
 /// `#[pyfunction]`s `parse`, `normalize`, `validate`, `magnitude`, `parts`,
-/// `coerce_lenient`, plus
+/// `coerce_lenient`, `uuid_to_hyphenated`, `uuid_from_bytes`, plus
 /// every function named in the optional `extra = [f, g]` list, which must be
 /// `#[pyfunction]`s visible at the call site.
 ///
@@ -161,6 +173,18 @@ macro_rules! export_pymodule {
         #[::pyo3::pyfunction]
         fn parse(scalar: &str, value: &str) -> ::pyo3::PyResult<String> {
             $crate::run_parse($registry(), scalar, value)
+        }
+
+        /// Parse an Identity.UUID and return lowercase, hyphenated hex.
+        #[::pyo3::pyfunction]
+        fn uuid_to_hyphenated(value: &str) -> ::pyo3::PyResult<String> {
+            $crate::run_uuid_to_hyphenated(value)
+        }
+
+        /// Return compact base62 for 16 UUID bytes in network order.
+        #[::pyo3::pyfunction]
+        fn uuid_from_bytes(value: &[u8]) -> ::pyo3::PyResult<String> {
+            $crate::run_uuid_from_bytes(value)
         }
 
         /// Transform toward canonical form without enforcing shape.
@@ -212,6 +236,8 @@ macro_rules! export_pymodule {
         #[::pyo3::pymodule]
         fn $module(m: &::pyo3::Bound<'_, ::pyo3::types::PyModule>) -> ::pyo3::PyResult<()> {
             ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(parse, m)?)?;
+            ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(uuid_to_hyphenated, m)?)?;
+            ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(uuid_from_bytes, m)?)?;
             ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(normalize, m)?)?;
             ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(validate, m)?)?;
             ::pyo3::types::PyModuleMethods::add_function(m, ::pyo3::wrap_pyfunction!(magnitude, m)?)?;

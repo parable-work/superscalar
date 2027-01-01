@@ -4,19 +4,12 @@ import (
 	"database/sql/driver"
 	"encoding/json"
 	"fmt"
-	"math/big"
+	"strings"
 
 	uuid "github.com/google/uuid"
 )
 
-// UUID is a UUID v4 that marshals to compact base62 for clients and stores as standard hyphenated UUID in the DB.
-const base62Alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-
-var maxUUIDValue = func() *big.Int {
-	max := new(big.Int).Lsh(big.NewInt(1), 128)
-	return max.Sub(max, big.NewInt(1))
-}()
-
+// UUID stores 16 bytes and marshals as compact base62.
 type UUID uuid.UUID
 
 func NewUUID() UUID {
@@ -27,29 +20,25 @@ func FromUUID(u uuid.UUID) UUID {
 	return UUID(u)
 }
 
-// ParseUUID accepts either a 36-char standard UUID or a 1-22 char base62 string, disambiguating by length.
+// ParseUUID accepts compact base62 and the text formats supported by uuid.Parse.
 func ParseUUID(s string) (UUID, error) {
-	if len(s) == 36 {
-		stdUUID, err := uuid.Parse(s)
-		if err == nil {
-			return FromUUID(stdUUID), nil
-		}
-	}
-
+	// Keep the Go text parser's established treatment of non-compact inputs.
+	// Only the short form can be base62. A C string must never truncate it.
 	if len(s) >= 1 && len(s) <= 22 {
-		u, err := decodeBase62(s)
-		if err == nil {
-			return u, nil
+		if strings.IndexByte(s, 0) >= 0 {
+			return UUID{}, fmt.Errorf("invalid UUID with a NUL byte")
 		}
-		return UUID{}, fmt.Errorf("invalid base62 UUID format: %s, %w", s, err)
+		hex, err := callUUIDToHyphenated(s)
+		if err != nil {
+			return UUID{}, fmt.Errorf("invalid base62 UUID format: %w", err)
+		}
+		s = hex
 	}
-
-	stdUUID, err := uuid.Parse(s)
+	parsed, err := uuid.Parse(s)
 	if err != nil {
-		return UUID{}, fmt.Errorf("invalid UUID format: %s, %w", s, err)
+		return UUID{}, fmt.Errorf("invalid UUID format: %w", err)
 	}
-
-	return FromUUID(stdUUID), nil
+	return FromUUID(parsed), nil
 }
 
 func (u UUID) ToUUID() uuid.UUID {
@@ -57,7 +46,12 @@ func (u UUID) ToUUID() uuid.UUID {
 }
 
 func (u UUID) String() string {
-	return encodeBase62(u)
+	value, err := callUUIDFromBytes(u)
+	if err != nil {
+		// All 16-byte values are valid. A failure means the binding is broken.
+		panic(err)
+	}
+	return value
 }
 
 func (u UUID) MarshalJSON() ([]byte, error) {
@@ -118,76 +112,6 @@ func (u *UUID) Scan(src interface{}) error {
 	default:
 		return fmt.Errorf("unsupported type for UUID: %T", src)
 	}
-}
-
-func encodeBase62(u UUID) string {
-	stdUUID := u.ToUUID()
-	bytes := stdUUID[:]
-
-	num := new(big.Int).SetBytes(bytes)
-
-	if num.Sign() == 0 {
-		return "0"
-	}
-
-	var result []byte
-	base := big.NewInt(62)
-	zero := big.NewInt(0)
-
-	for num.Cmp(zero) > 0 {
-		mod := new(big.Int)
-		num.DivMod(num, base, mod)
-		result = append(result, base62Alphabet[mod.Int64()])
-	}
-
-	for i, j := 0, len(result)-1; i < j; i, j = i+1, j-1 {
-		result[i], result[j] = result[j], result[i]
-	}
-
-	return string(result)
-}
-
-func decodeBase62(s string) (UUID, error) {
-	num := new(big.Int)
-	base := big.NewInt(62)
-
-	for _, char := range s {
-		idx := -1
-		for i, c := range base62Alphabet {
-			if c == char {
-				idx = i
-				break
-			}
-		}
-
-		if idx == -1 {
-			return UUID{}, fmt.Errorf("invalid base62 character: %c", char)
-		}
-
-		num.Mul(num, base)
-		num.Add(num, big.NewInt(int64(idx)))
-	}
-
-	if num.Cmp(maxUUIDValue) > 0 {
-		return UUID{}, fmt.Errorf("base62 value exceeds UUID max value")
-	}
-
-	bytes := num.Bytes()
-
-	if len(bytes) < 16 {
-		padded := make([]byte, 16)
-		copy(padded[16-len(bytes):], bytes)
-		bytes = padded
-	}
-
-	if len(bytes) != 16 {
-		return UUID{}, fmt.Errorf("invalid UUID bytes length: %d", len(bytes))
-	}
-
-	var u uuid.UUID
-	copy(u[:], bytes)
-
-	return FromUUID(u), nil
 }
 
 func (u UUID) Validate() (bool, []ValidationError) {
