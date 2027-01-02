@@ -1,9 +1,9 @@
 //! Serde adapters for the existing `Generic.JSON` scalar and its containers.
 //!
 //! Public generated fields remain `serde_json::Value`, `Option`, `Vec`, and
-//! `HashMap`. Capturing JSON through `RawValue` distinguishes actual JSON objects
-//! from serde_json's internal number/raw-value map representation, including
-//! when the input deserializer is `serde_json::from_value`.
+//! `HashMap`. Capturing JSON as text (see `RawText`) distinguishes actual JSON
+//! objects from serde_json's internal number/raw-value map representation,
+//! including when the input deserializer is `serde_json::from_value`.
 
 use std::{collections::HashMap, hash::Hash};
 
@@ -11,7 +11,9 @@ use ::serde::{
     de::{DeserializeOwned, MapAccess, Visitor},
     Deserialize, Deserializer,
 };
-use serde_json::{value::RawValue, Map, Value};
+use serde_json::{Map, Value};
+
+use crate::raw_text::RawText;
 
 /// Deserialize a generated Generic.JSON field without changing its Rust type.
 pub fn deserialize<'de, D, T>(deserializer: D) -> Result<T, D::Error>
@@ -40,8 +42,8 @@ impl<'de, T: JsonField> Deserialize<'de> for Field<T> {
 
 impl JsonField for Value {
     fn deserialize_json<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let raw = Box::<RawValue>::deserialize(deserializer)?;
-        parse_raw(&raw, 0).map_err(::serde::de::Error::custom)
+        let raw = RawText::deserialize(deserializer)?;
+        parse_value(raw.get()).map_err(::serde::de::Error::custom)
     }
 }
 
@@ -82,8 +84,8 @@ pub fn parse_value(text: &str) -> serde_json::Result<Value> {
     if !may_spell_a_marker(text) {
         return serde_json::from_str(text);
     }
-    let raw = serde_json::from_str::<&RawValue>(text)?;
-    parse_raw(raw, 0)
+    let raw = serde_json::from_str::<RawText>(text)?;
+    parse_raw(&raw, 0)
 }
 
 /// Whether an object key in `text` could decode to one of serde_json's private
@@ -96,7 +98,7 @@ fn may_spell_a_marker(text: &str) -> bool {
     text.contains("serde_json::private") || text.contains("\\u")
 }
 
-fn parse_raw(raw: &RawValue, depth: usize) -> serde_json::Result<Value> {
+fn parse_raw(raw: &RawText<'_>, depth: usize) -> serde_json::Result<Value> {
     // Match serde_json's default recursion budget. This is independent of any
     // smaller depth or byte limit an application applies on top.
     if depth >= 127 && raw.get().starts_with(['{', '[']) {
@@ -109,7 +111,7 @@ fn parse_raw(raw: &RawValue, depth: usize) -> serde_json::Result<Value> {
             let mut deserializer = serde_json::Deserializer::from_str(raw.get());
             deserializer.deserialize_map(ObjectVisitor { depth })
         }
-        b'[' => serde_json::from_str::<Vec<Box<RawValue>>>(raw.get())?
+        b'[' => serde_json::from_str::<Vec<RawText>>(raw.get())?
             .into_iter()
             .map(|value| parse_raw(&value, depth + 1))
             .collect::<serde_json::Result<Vec<_>>>()
@@ -131,7 +133,7 @@ impl<'de> Visitor<'de> for ObjectVisitor {
 
     fn visit_map<M: MapAccess<'de>>(self, mut entries: M) -> Result<Value, M::Error> {
         let mut fields = Map::new();
-        while let Some((name, raw)) = entries.next_entry::<String, Box<RawValue>>()? {
+        while let Some((name, raw)) = entries.next_entry::<String, RawText>()? {
             // Retain serde_json's existing duplicate-key/ordering behavior.
             fields.insert(
                 name,
@@ -145,14 +147,15 @@ impl<'de> Visitor<'de> for ObjectVisitor {
 #[cfg(test)]
 mod tests {
     use super::{may_spell_a_marker, parse_raw, parse_value};
-    use serde_json::{value::RawValue, Value};
+    use crate::raw_text::RawText;
+    use serde_json::Value;
 
     fn single_pass(text: &str) -> serde_json::Result<Value> {
         serde_json::from_str(text)
     }
 
     fn marker_safe(text: &str) -> serde_json::Result<Value> {
-        parse_raw(serde_json::from_str::<&RawValue>(text)?, 0)
+        parse_raw(&serde_json::from_str::<RawText>(text)?, 0)
     }
 
     fn assert_paths_agree(text: &str) {

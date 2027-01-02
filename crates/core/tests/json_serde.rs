@@ -167,14 +167,19 @@ fn json_features_do_not_reinterpret_object_scalar_keys() {
         "$serde_json::private::Number",
         "$serde_json::private::RawValue",
     ] {
-        let input = json!({"lat": 1.5, "lon": -2.25, key: "literal string"}).to_string();
-        let error = scalar.parse(registry, &input).unwrap_err();
-        assert_eq!(error.kind, ErrorKind::Custom, "{error}");
-        assert!(
-            error.message.contains(&format!("unknown key {key:?}")),
-            "{error}"
-        );
-        assert_eq!(scalar.validate(registry, &input), Err(error));
+        for input in [
+            json!({"lat": 1.5, "lon": -2.25, key: "literal string"}),
+            json!({key: "literal string", "lat": 1.5, "lon": -2.25}),
+        ] {
+            let input = input.to_string();
+            let error = scalar.parse(registry, &input).unwrap_err();
+            assert_eq!(error.kind, ErrorKind::Custom, "{error}");
+            assert!(
+                error.message.contains(&format!("unknown key {key:?}")),
+                "{error}"
+            );
+            assert_eq!(scalar.validate(registry, &input), Err(error));
+        }
     }
 }
 
