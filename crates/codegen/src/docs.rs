@@ -250,6 +250,18 @@ fn frontmatter(title: &str, description: &str, order: usize) -> String {
     format!("---\ntitle: {title}\ndescription: {description}\nsidebar:\n  order: {order}\n---\n")
 }
 
+// Generated schemas embed the original UUID descriptions. Keep their text
+// stable, but do not imply a version restriction in the reference.
+pub(crate) fn reference_summary(def: &ScalarDef) -> &str {
+    match def.canonical {
+        superscalar::names::IDENTITY_UUID => {
+            "UUID with a compact, case-sensitive base62 representation"
+        }
+        superscalar::names::IDENTITY_USER_ID => "User UUID in compact base62",
+        _ => def.description,
+    }
+}
+
 /// One scalar's reference page.
 pub fn render_page(
     def: &ScalarDef,
@@ -262,10 +274,11 @@ pub fn render_page(
     let symbol = symbol_from_canonical(canonical);
     let snake = to_snake(&symbol);
     let owner = registry.owner(canonical).unwrap_or("builtin");
-    let mut out = frontmatter(canonical, def.description, order);
+    let summary = reference_summary(def);
+    let mut out = frontmatter(canonical, summary, order);
 
     out.push('\n');
-    out.push_str(&escape_prose(def.description.trim()));
+    out.push_str(&escape_prose(summary.trim()));
     out.push('\n');
     if !def.docstring.trim().is_empty() {
         out.push('\n');
@@ -453,7 +466,7 @@ pub fn render_index(registry: &Registry, config: &Config) -> String {
                 def.canonical,
                 page_slug(def.canonical),
                 def.primitive,
-                text_cell(def.description.trim())
+                text_cell(reference_summary(def).trim())
             ));
         }
     }

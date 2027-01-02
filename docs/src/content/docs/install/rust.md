@@ -90,3 +90,10 @@ extensions; see the guide on building an extension.
 `conformance/core-scalars.v2.json` against the core. If you depend on a
 specific canonical form, find the vector that pins it; if there is none, the
 form is not yet guaranteed. See [conformance](/superscalar/guides/conformance/).
+
+## UUID conversion
+
+Use `superscalar::scalars::uuid_scalar::to_hyphenated` to parse any
+`Identity.UUID` and return lowercase, hyphenated hex. The same module's
+`from_bytes` returns canonical base62 for exactly 16 bytes in network order.
+Both functions return `Result<String, ScalarError>`.

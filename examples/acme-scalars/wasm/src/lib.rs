@@ -1,5 +1,3 @@
-//! The six wasm exports (scalar_parse, scalar_normalize, scalar_validate,
-//! scalar_magnitude, scalar_parts, scalar_coerce_lenient) over the Acme
-//! assembly. Built with wasm-pack.
+//! wasm-pack builds the scalar exports over the example registry.
 
 superscalar_wasm::export_wasm!(acme_scalars::registry);

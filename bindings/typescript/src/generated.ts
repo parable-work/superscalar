@@ -2922,7 +2922,7 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     primitive: "String",
     tsType: "string",
     format: "",
-    maxLength: 255,
+    maxLength: 253,
     minLength: 0,
     pattern: "^[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$",
     hasValidator: true,

@@ -38,8 +38,8 @@ to write.
 Tag `CustomLogic`. A deep scalar needs code beyond a pattern: `Design.Color`
 converts CSS colour syntax to RGBA, `Contact.PhoneNumber` parses phone
 numbers with a phone-number library, `Temporal.Duration` and
-`Temporal.DateTime` parse grammars, `Identity.UUID` accepts hyphenated and
-base62 forms and canonicalises to base62, `Generic.Decimal` rewrites a decimal
+`Temporal.DateTime` parse grammars, `Identity.UUID` accepts base62 and hex
+forms and canonicalises to base62, `Generic.Decimal` rewrites a decimal
 number to its one canonical text, `Temporal.RecurrenceRule` parses recurrence
 rules. The rule lives in one Rust module under
 `crates/core/src/scalars/`, implemented once and called by every binding.

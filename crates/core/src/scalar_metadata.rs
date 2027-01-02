@@ -579,7 +579,7 @@ pub const SCALAR_METADATA: &[ScalarMetadata] = &[
         sql_type: "CITEXT",
         json_schema_type: Some("string"),
         format: None,
-        max_length: Some(255),
+        max_length: Some(253),
         min_length: None,
         pattern: Some("^[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)*$"),
         comparability_class: None,

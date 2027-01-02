@@ -2,11 +2,11 @@
 //!
 //! Two parts. The library (`resolve`, `run_*`) does the work over an explicit
 //! registry and carries no `#[wasm_bindgen]` attribute. The `export_wasm!`
-//! macro emits the six exported functions over a registry constructor. With
+//! macro emits the exported functions over a registry constructor. With
 //! the default `builtin` feature this crate is also the built-in assembly: the
 //! macro is applied below to `Registry::builtin()`. A downstream applies it to
 //! its own assembled registry, depends on this crate with
-//! `default-features = false`, and ships the same six exports; the macro
+//! `default-features = false`, and ships the same exports; the macro
 //! checks that at compile time through `BUILTIN_ASSEMBLY`.
 
 use superscalar::{Registry, Scalar};
@@ -47,6 +47,18 @@ pub fn run_parse(registry: &Registry, scalar: &str, input: &str) -> Result<Strin
         error.set_name(SCALAR_PARSE_ERROR_NAME);
         error.into()
     })
+}
+
+/// Parse an Identity.UUID and return lowercase, hyphenated hex.
+pub fn run_uuid_to_hyphenated(value: &str) -> Result<String, JsError> {
+    superscalar::scalars::uuid_scalar::to_hyphenated(value)
+        .map_err(|err| JsError::new(&err.to_string()))
+}
+
+/// Return compact base62 for 16 UUID bytes in network order.
+pub fn run_uuid_from_bytes(value: &[u8]) -> Result<String, JsError> {
+    superscalar::scalars::uuid_scalar::from_bytes(value)
+        .map_err(|err| JsError::new(&err.to_string()))
 }
 
 /// `normalize` over `registry`.
@@ -95,8 +107,9 @@ pub fn run_coerce_lenient(
     serde_json::to_string(&result).map_err(|err| JsError::new(&err.to_string()))
 }
 
-/// Emit the six `#[wasm_bindgen]` exports (`scalar_parse`, `scalar_normalize`,
+/// Emit the `#[wasm_bindgen]` exports (`scalar_parse`, `scalar_normalize`,
 /// `scalar_validate`, `scalar_magnitude`, `scalar_parts`,
+/// `scalar_uuid_to_hyphenated`, `scalar_uuid_from_bytes`, and
 /// `scalar_coerce_lenient`) over the registry that
 /// `$registry()` returns, a path to a `fn() -> &'static Registry`.
 ///
@@ -116,7 +129,7 @@ macro_rules! export_wasm {
     ($registry:path) => {
         const _: () = ::core::assert!(
             !$crate::BUILTIN_ASSEMBLY,
-            "superscalar-wasm was built with its `builtin` feature and already exports the six functions over Registry::builtin(); depend on it with default-features = false"
+            "superscalar-wasm was built with its `builtin` feature and already exports the functions over Registry::builtin(); depend on it with default-features = false"
         );
         $crate::export_wasm!(@emit $registry);
     };
@@ -129,6 +142,18 @@ macro_rules! export_wasm {
             input: &str,
         ) -> Result<String, ::wasm_bindgen::JsValue> {
             $crate::run_parse($registry(), scalar, input)
+        }
+
+        /// Parse an Identity.UUID and return lowercase, hyphenated hex.
+        #[::wasm_bindgen::prelude::wasm_bindgen]
+        pub fn scalar_uuid_to_hyphenated(value: &str) -> Result<String, ::wasm_bindgen::JsError> {
+            $crate::run_uuid_to_hyphenated(value)
+        }
+
+        /// Return compact base62 for 16 UUID bytes in network order.
+        #[::wasm_bindgen::prelude::wasm_bindgen]
+        pub fn scalar_uuid_from_bytes(value: &[u8]) -> Result<String, ::wasm_bindgen::JsError> {
+            $crate::run_uuid_from_bytes(value)
         }
 
         /// Transform toward canonical form without enforcing shape.

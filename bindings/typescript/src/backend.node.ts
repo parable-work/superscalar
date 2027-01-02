@@ -9,6 +9,8 @@ import { loadNativeAddon } from "./native-addon";
 const require = createRequire(import.meta.url);
 
 export interface ScalarBackend {
+  uuidToHyphenated(value: string): string;
+  uuidFromBytes(value: Uint8Array): string;
   parse(scalar: string, value: string): string;
   normalize(scalar: string, value: string): string;
   validate(scalar: string, value: string): void;
@@ -27,6 +29,8 @@ export interface ScalarBackend {
 }
 
 export interface WasmExports {
+  scalar_uuid_to_hyphenated(value: string): string;
+  scalar_uuid_from_bytes(value: Uint8Array): string;
   scalar_parse(scalar: string, value: string): string;
   scalar_normalize(scalar: string, value: string): string;
   scalar_validate(scalar: string, value: string): void;
@@ -37,6 +41,8 @@ export interface WasmExports {
 
 export function wrapWasm(wasm: WasmExports): ScalarBackend {
   return {
+    uuidToHyphenated: (value) => wasm.scalar_uuid_to_hyphenated(value),
+    uuidFromBytes: (value) => wasm.scalar_uuid_from_bytes(value),
     parse: (scalar: string, value: string): string => wasm.scalar_parse(scalar, value),
     normalize: (scalar: string, value: string): string => wasm.scalar_normalize(scalar, value),
     validate: (scalar: string, value: string): void => {

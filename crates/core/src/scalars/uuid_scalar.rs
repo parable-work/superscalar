@@ -63,6 +63,19 @@ fn parse_canonical(input: &str) -> Result<uuid::Uuid, ScalarError> {
         .map_err(|err| ScalarError::new(ErrorKind::Parse, format!("invalid UUID format: {err}")))
 }
 
+/// Parse an Identity.UUID and return lowercase, hyphenated hex.
+pub fn to_hyphenated(input: &str) -> Result<String, ScalarError> {
+    parse_canonical(input).map(|id| id.hyphenated().to_string())
+}
+
+/// Return canonical base62 for exactly 16 UUID bytes in network order.
+pub fn from_bytes(input: &[u8]) -> Result<String, ScalarError> {
+    let bytes = input
+        .try_into()
+        .map_err(|_| ScalarError::new(ErrorKind::Length, "a UUID needs exactly 16 bytes"))?;
+    Ok(encode_base62(uuid::Uuid::from_bytes(bytes)))
+}
+
 pub struct IdentityUuid;
 
 impl Scalar for IdentityUuid {
@@ -79,7 +92,8 @@ impl Scalar for IdentityUuid {
     }
 }
 
-/// Typed Identity.UUID newtype; renders/serializes in canonical base62 form (all-zero -> "0"), accepting base62 or hyphenated input.
+/// Identity.UUID accepts compact base62 and simple, hyphenated, braced or URN hex.
+/// Display and serialization use the shortest base62 form ("0" for nil).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Uuid(uuid::Uuid);
 
@@ -170,6 +184,23 @@ impl FromStr for Uuid {
 mod tests {
     use super::Uuid;
     use std::str::FromStr;
+
+    #[test]
+    fn conversions_preserve_byte_order_and_reject_invalid_input() {
+        let input = "123e4567-e89b-12d3-a456-426614174000";
+        let id = Uuid::from_str(input).unwrap();
+        let compact = super::from_bytes(id.as_uuid().as_bytes()).unwrap();
+        assert_eq!(compact, "YQJpYwUwvbaLOwTUr4thA");
+        assert_eq!(super::to_hyphenated(&compact).unwrap(), input);
+        assert_eq!(super::from_bytes(&[0; 16]).unwrap(), "0");
+        assert!(super::to_hyphenated("7n42DGM5Tflk9n8mt7Fhc8").is_err());
+        for len in [0, 15, 17] {
+            assert_eq!(
+                super::from_bytes(&[0; 17][..len]).unwrap_err().kind,
+                super::ErrorKind::Length
+            );
+        }
+    }
 
     #[test]
     fn parses_canonical_uuid() {

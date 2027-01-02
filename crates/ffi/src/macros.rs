@@ -4,9 +4,9 @@
 ///
 /// `$registry` is a path to a `fn() -> &'static Registry`, for example
 /// `superscalar::Registry::builtin` or a downstream `acme::registry`.
-/// The expansion is the eleven `extern "C"` functions declared in
+/// The expansion emits the `extern "C"` functions declared in
 /// `superscalar.h`: `scalar_parse`, `scalar_normalize`, `scalar_validate`,
-/// `scalar_magnitude`, `scalar_parts`,
+/// `scalar_uuid_to_hyphenated`, `scalar_uuid_from_bytes`, `scalar_magnitude`, `scalar_parts`,
 /// `scalar_coerce_lenient`, `scalar_result_free`, `scalar_parse_batch`,
 /// `scalar_normalize_batch`, `scalar_validate_batch`,
 /// `scalar_result_array_free`. Their names and signatures are the ABI and do
@@ -65,6 +65,31 @@ macro_rules! export_c_abi {
             input: *const ::std::os::raw::c_char,
         ) -> $crate::ScalarResult {
             $crate::run($registry(), scalar, input, $crate::Hook::Parse)
+        }
+
+        /// Parse an Identity.UUID and return lowercase, hyphenated hex.
+        /// Release the result with scalar_result_free.
+        ///
+        /// # Safety
+        /// `input` must be null or a valid NUL-terminated UTF-8 string for this call.
+        #[no_mangle]
+        pub unsafe extern "C" fn scalar_uuid_to_hyphenated(
+            input: *const ::std::os::raw::c_char,
+        ) -> $crate::ScalarResult {
+            $crate::run_uuid_to_hyphenated(input)
+        }
+
+        /// Return compact base62 for exactly 16 UUID bytes in network order.
+        /// Release the result with scalar_result_free.
+        ///
+        /// # Safety
+        /// For a length of 16, `input` must be null or readable for 16 bytes.
+        #[no_mangle]
+        pub unsafe extern "C" fn scalar_uuid_from_bytes(
+            input: *const u8,
+            len: usize,
+        ) -> $crate::ScalarResult {
+            $crate::run_uuid_from_bytes(input, len)
         }
 
         /// Transform toward canonical form without enforcing shape.

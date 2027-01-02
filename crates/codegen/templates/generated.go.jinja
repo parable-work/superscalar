@@ -91,7 +91,7 @@ var validScalarsMap = func() map[{{ go.scalar_list_type }}]struct{} {
 	return m
 }()
 
-{% for e in entries %}// {{ e.canonical }} - {{ e.description_literal }}
+{% for e in entries %}// {{ e.canonical }} - {{ go.summaries[e.canonical] }}
 {% if e.is_metadata_alias or e.is_alias_member %}type {{ e.camel }} = {{ e.go_type }}
 {% else %}type {{ e.camel }} {{ e.go_type }}
 {% endif %}

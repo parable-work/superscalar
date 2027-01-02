@@ -8,6 +8,7 @@ use crate::{
     GO_AFTER_PATTERNS, GO_BEFORE_SCALAR_LIST,
 };
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 use superscalar::{LegacyAlias, PrimitiveKind, Registry};
 
@@ -27,6 +28,7 @@ pub fn builtin_emitters() -> Vec<Box<dyn Emitter>> {
 struct GoView<'a> {
     package: &'a str,
     scalar_list_type: &'a str,
+    summaries: BTreeMap<&'a str, String>,
     /// Extension-rendered text for the two anchors, empty when unset.
     before_scalar_list: &'a str,
     after_patterns: &'a str,
@@ -200,6 +202,16 @@ impl Emitter for Go {
         view.go = Some(GoView {
             package: &go.package,
             scalar_list_type: &go.scalar_list_type,
+            summaries: ctx
+                .registry
+                .defs()
+                .map(|def| {
+                    (
+                        def.canonical,
+                        format!("{:?}", crate::docs::reference_summary(def)),
+                    )
+                })
+                .collect(),
             before_scalar_list: insert(GO_BEFORE_SCALAR_LIST),
             after_patterns: insert(GO_AFTER_PATTERNS),
         });

@@ -177,7 +177,7 @@ assembled catalog: your Go program links one static archive that answers for
 `Contact.Email` and `Acme.OrderNumber` alike. The C ABI is unchanged from the
 built-in packages (a canonical name and a UTF-8 string in, a `ScalarResult`
 out),
-so the same eleven entry points exist and the built-in header applies.
+so the same entry points exist and the built-in header applies.
 `Acme.ScalarRef` also implements `Scalar::parts`, which no built-in does: the
 parts of a reference are its namespace, its name and the extension that
 declared it. A scalar that states an amount with a unit implements
