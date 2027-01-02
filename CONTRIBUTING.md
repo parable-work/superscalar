@@ -106,7 +106,7 @@ of them; run them locally before pushing.
 
 | Target                | What it checks                                                     |
 | --------------------- | ------------------------------------------------------------------ |
-| `make test`           | `cargo test` for the core and ffi crates                           |
+| `make test`           | `cargo test` for the core, ffi and codegen crates; also runs `superscalar check` on this repository |
 | `make lint`           | `cargo fmt --check`, clippy with `-D warnings` (host and wasm32)   |
 | `make header`         | The committed C header matches cbindgen output                     |
 | `make c-smoke`        | A small C program compiles against the header and links the staticlib |

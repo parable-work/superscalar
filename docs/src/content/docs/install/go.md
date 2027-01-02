@@ -88,7 +88,9 @@ Every scalar has the same three generated functions: `Parse<Name>` returns
 removed, so `Contact.Email` becomes `ContactEmail` and `Identity.UUID` becomes
 `IdentityUUID`. The generated file also declares a named string type per
 scalar (`type ContactEmail string`) with `Validate` and `ValidateRequired`
-methods.
+methods, and `ScalarMetadataByCanonical`, which is keyed by canonical name.
+[`superscalar check`](/superscalar/guides/check-scalar-names/) finds a wrong
+name in a string, such as one of those keys.
 
 ## Why cgo, and the alternative
 

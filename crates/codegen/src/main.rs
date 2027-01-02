@@ -5,9 +5,10 @@
 //!   superscalar docs [--out DIR] [--check] [--config PATH]
 //!   superscalar check [PATH...] [--config PATH]
 //!
-//! The first three read this repository's `superscalar.toml` unless told
-//! otherwise. `check` runs in any project, so it reads the one it finds from
-//! the working directory upward, and needs none.
+//! `codegen` and `docs` read this repository's `superscalar.toml` unless told
+//! otherwise. `registry dump` and `check` run in any project and need none:
+//! the first reads only one it is given, and `check` the nearest one from the
+//! working directory upward.
 //!
 //! No subcommand means `codegen`, so the bare invocation and the bare
 //! `--check` that CI, the Makefile and the Dockerfiles run keep working.
@@ -29,7 +30,8 @@ const USAGE: &str = "usage:
   check          exit 1 when a file names a scalar the registry does not have
                  (default PATH: the working directory)
   --config PATH  superscalar.toml to read (default: the one at the workspace
-                 root; for check, the nearest one with a [check] section)
+                 root; for registry dump, none; for check, the nearest one
+                 with a [check] section)
   --check        codegen: report drift and exit 1 instead of writing
                  docs: exit 1 when a scalar has no vectors or no description
   --out DIR      docs: directory to write one Markdown page per scalar plus index.md";
@@ -171,6 +173,17 @@ fn docs_command(
     Ok(ExitCode::SUCCESS)
 }
 
+/// Without `--config` no file is read: the names are compiled in, and the
+/// folder an installed CLI was built from may be gone.
+fn registry_dump(config: Option<&Path>) -> Result<ExitCode, String> {
+    let registry = match config {
+        Some(path) => load_registry(&Config::load(path).map_err(|err| err.to_string())?),
+        None => Registry::builtin(),
+    };
+    print!("{}", dump_to_string(registry));
+    Ok(ExitCode::SUCCESS)
+}
+
 fn check_command(config: Option<&Path>, paths: &[PathBuf]) -> Result<ExitCode, String> {
     let config = match config {
         Some(path) => CheckConfig::load(path).map(Option::unwrap_or_default),
@@ -202,6 +215,7 @@ fn run(args: Args) -> Result<ExitCode, String> {
             println!("{USAGE}");
             return Ok(ExitCode::SUCCESS);
         }
+        Command::RegistryDump => return registry_dump(args.config.as_deref()),
         Command::Check { paths } => return check_command(args.config.as_deref(), paths),
         _ => {}
     }
@@ -210,12 +224,10 @@ fn run(args: Args) -> Result<ExitCode, String> {
     let registry = load_registry(&config);
     match args.command {
         Command::Codegen { check } => codegen(&config, registry, check),
-        Command::RegistryDump => {
-            print!("{}", dump_to_string(registry));
-            Ok(ExitCode::SUCCESS)
-        }
         Command::Docs { out, check } => docs_command(&config, registry, out.as_deref(), check),
-        Command::Check { .. } | Command::Help => unreachable!("handled above"),
+        Command::RegistryDump | Command::Check { .. } | Command::Help => {
+            unreachable!("handled above")
+        }
     }
 }
 

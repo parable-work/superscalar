@@ -136,6 +136,11 @@ Branded types are plain strings at runtime with a phantom `__brand` field, so
 a `ContactEmail` cannot be passed where an `IdentityUUID` is expected without
 going through a parse function.
 
+The compiler checks these functions and types, but not a name in a string,
+such as the key in `SCALAR_METADATA_BY_CANONICAL["Contact.Email"]`.
+[`superscalar check`](/superscalar/guides/check-scalar-names/) finds a wrong
+one.
+
 A scalar whose type is not a string comes back as that type on every path.
 A `number` scalar (`OrderingRank`, `FinanceMoney`) returns a number, and
 `EmbeddingVector` returns a `number[]`, from both the lenient and the strict
