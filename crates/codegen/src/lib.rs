@@ -165,8 +165,8 @@ pub fn ts_type(def: &ScalarDef, config: &Config) -> String {
 }
 
 fn ts_alias_type(canonical_literal: &str, ty: &str) -> String {
-    if ty == "string" {
-        format!("string & {{ readonly __brand: {canonical_literal} }}")
+    if matches!(ty, "string" | "number") {
+        format!("{ty} & {{ readonly __brand: {canonical_literal} }}")
     } else {
         ty.to_string()
     }

@@ -16,11 +16,14 @@
   },
   "metadata_excluded": [],
   "metadata": {
+    "AI.TokenCount": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "AgentSkill.Name": { "comparability_class": null, "is_sortable": true, "case_insensitive": true, "reserved_words": [], "reserved_words_case_insensitive": true, "reserved_words_match_partial": false, "large_text": false },
     "Auth.JWT": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Auth.Password": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Contact.Email": { "comparability_class": null, "is_sortable": true, "case_insensitive": true, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Contact.PhoneNumber": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Crypto.Ed25519SignatureBase64": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Crypto.PrefixedSHA256": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Crypto.RSAPrivateKey": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Crypto.RSAPublicKey": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Crypto.SHA256": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
@@ -29,11 +32,14 @@
     "File.MediaType": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "File.SizeBytes": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Finance.Currency": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Finance.MicroUSD": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Finance.Money": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Finance.SignedMoney": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.Boolean": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Generic.Count": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.Decimal": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.Float64": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Generic.Fraction": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.Int64": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.JSON": { "comparability_class": null, "is_sortable": false, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Generic.Probability": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
@@ -41,6 +47,7 @@
     "Generic.Text": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Geo.CountryCode": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Geo.Location": { "comparability_class": null, "is_sortable": false, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Git.ObjectID": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Git.PathPattern": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Identity.Name": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Identity.Slug": { "comparability_class": null, "is_sortable": true, "case_insensitive": true, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
@@ -54,11 +61,14 @@
     "Network.Uri": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Network.Url": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Ordering.Rank": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Pagination.Limit": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Pagination.Offset": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.CronExpression": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.Date": { "comparability_class": "temporal_instant", "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.DateTime": { "comparability_class": "temporal_instant", "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.Days": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.Duration": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Temporal.FractionalSeconds": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.Hours": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.LocalDateTime": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Temporal.Milliseconds": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
@@ -74,9 +84,202 @@
     "Temporal.Year": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Text.Markdown": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": true },
     "Text.Sql": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": true },
+    "Text.Utf16Offset": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Text.Utf8ByteOffset": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Version.MSIX": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
+    "Version.Revision": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false },
     "Version.SemVer": { "comparability_class": null, "is_sortable": true, "case_insensitive": false, "reserved_words": [], "reserved_words_case_insensitive": false, "reserved_words_match_partial": false, "large_text": false }
   },
   "scalars": {
+    "AI.TokenCount": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Crypto.Ed25519SignatureBase64": {
+      "accepted": [
+        { "input": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==", "normalized": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==" },
+        { "input": "/////////////////////////////////////////////////////////////////////////////////////w==", "normalized": "/////////////////////////////////////////////////////////////////////////////////////w==" }
+      ],
+      "rejected": [
+        { "input": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw", "validator": "length" },
+        { "input": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw===", "validator": "length" },
+        { "input": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+PB==", "validator": "pattern" },
+        { "input": "_AECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==", "validator": "pattern" },
+        { "input": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+PwAA", "validator": "pattern" }
+      ]
+    },
+    "Crypto.PrefixedSHA256": {
+      "accepted": [
+        { "input": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "normalized": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" }
+      ],
+      "rejected": [
+        { "input": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "validator": "length" },
+        { "input": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde", "validator": "length" },
+        { "input": "SHA256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "validator": "pattern" },
+        { "input": "sha256:0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF", "validator": "pattern" }
+      ]
+    },
+    "Finance.MicroUSD": {
+      "accepted": [
+        { "input": "-9007199254740991", "normalized": "-9007199254740991" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" },
+        { "input": "0", "normalized": "0" },
+        { "input": "-1", "normalized": "-1" }
+      ],
+      "rejected": [
+        { "input": "-9007199254740992", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Generic.Count": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Generic.Fraction": {
+      "accepted": [
+        { "input": "0.25", "normalized": "0.25" },
+        { "input": "0", "normalized": "0" },
+        { "input": "1", "normalized": "1" }
+      ],
+      "rejected": [
+        { "input": "-0.001", "validator": "range" },
+        { "input": "1.01", "validator": "range" },
+        { "input": "NaN", "validator": "parse" },
+        { "input": "inf", "validator": "parse" }
+      ]
+    },
+    "Git.ObjectID": {
+      "accepted": [
+        { "input": "0123456789abcdef0123456789abcdef01234567", "normalized": "0123456789abcdef0123456789abcdef01234567" },
+        { "input": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "normalized": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" }
+      ],
+      "rejected": [
+        { "input": "0123456789abcdef0123456789abcdef0123456", "validator": "length" },
+        { "input": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0", "validator": "length" },
+        { "input": "0123456789abcdef0123456789abcdef012345678", "validator": "pattern" },
+        { "input": "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF", "validator": "pattern" },
+        { "input": "g123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "validator": "pattern" }
+      ]
+    },
+    "Pagination.Limit": {
+      "accepted": [
+        { "input": "1", "normalized": "1" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "0", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Pagination.Offset": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Temporal.FractionalSeconds": {
+      "accepted": [
+        { "input": "0.001", "normalized": "0.001" },
+        { "input": "431.2", "normalized": "431.2" },
+        { "input": "0", "normalized": "0" },
+        { "input": "-1.25", "normalized": "-1.25" }
+      ],
+      "rejected": [
+        { "input": "NaN", "validator": "parse" },
+        { "input": "inf", "validator": "parse" },
+        { "input": "-inf", "validator": "parse" },
+        { "input": "1e309", "validator": "parse" },
+        { "input": "1s", "validator": "parse" }
+      ]
+    },
+    "Text.Utf16Offset": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Text.Utf8ByteOffset": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
+    "Version.MSIX": {
+      "accepted": [
+        { "input": "0.0.0.0", "normalized": "0.0.0.0" },
+        { "input": "65535.0.0.0", "normalized": "65535.0.0.0" },
+        { "input": "65535.65535.65535.65535", "normalized": "65535.65535.65535.65535" },
+        { "input": "9.10.64999.65529", "normalized": "9.10.64999.65529" }
+      ],
+      "rejected": [
+        { "input": "1.2.3", "validator": "length" },
+        { "input": "65535.65535.65535.655350", "validator": "length" },
+        { "input": "65536.0.0.0", "validator": "pattern" },
+        { "input": "1.2.3.65536", "validator": "pattern" },
+        { "input": "99999.0.0.0", "validator": "pattern" },
+        { "input": "1.01.0.0", "validator": "pattern" },
+        { "input": "1.2.3.4.5", "validator": "pattern" },
+        { "input": "1.2.3.-1", "validator": "pattern" }
+      ]
+    },
+    "Version.Revision": {
+      "accepted": [
+        { "input": "0", "normalized": "0" },
+        { "input": "42", "normalized": "42" },
+        { "input": "9007199254740991", "normalized": "9007199254740991" }
+      ],
+      "rejected": [
+        { "input": "-1", "validator": "range" },
+        { "input": "9007199254740992", "validator": "range" },
+        { "input": "1.5", "validator": "parse" },
+        { "input": "abc", "validator": "parse" }
+      ]
+    },
     "Contact.Email": {
       "accepted": [
         {

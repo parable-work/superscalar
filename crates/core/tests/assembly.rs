@@ -316,12 +316,15 @@ fn earlier_check_wins_when_two_violations_hold() {
 /// from the catalog.
 #[test]
 fn builtin_registry_is_frozen() {
-    const TABLE: [&str; 59] = [
+    const TABLE: [&str; 73] = [
+        "AI.TokenCount",
         "AgentSkill.Name",
         "Auth.JWT",
         "Auth.Password",
         "Contact.Email",
         "Contact.PhoneNumber",
+        "Crypto.Ed25519SignatureBase64",
+        "Crypto.PrefixedSHA256",
         "Crypto.RSAPrivateKey",
         "Crypto.RSAPublicKey",
         "Crypto.SHA256",
@@ -330,11 +333,14 @@ fn builtin_registry_is_frozen() {
         "File.MediaType",
         "File.SizeBytes",
         "Finance.Currency",
+        "Finance.MicroUSD",
         "Finance.Money",
         "Finance.SignedMoney",
         "Generic.Boolean",
+        "Generic.Count",
         "Generic.Decimal",
         "Generic.Float64",
+        "Generic.Fraction",
         "Generic.Int64",
         "Generic.JSON",
         "Generic.Probability",
@@ -342,6 +348,7 @@ fn builtin_registry_is_frozen() {
         "Generic.Text",
         "Geo.CountryCode",
         "Geo.Location",
+        "Git.ObjectID",
         "Git.PathPattern",
         "Identity.Name",
         "Identity.Slug",
@@ -355,11 +362,14 @@ fn builtin_registry_is_frozen() {
         "Network.Uri",
         "Network.Url",
         "Ordering.Rank",
+        "Pagination.Limit",
+        "Pagination.Offset",
         "Temporal.CronExpression",
         "Temporal.Date",
         "Temporal.DateTime",
         "Temporal.Days",
         "Temporal.Duration",
+        "Temporal.FractionalSeconds",
         "Temporal.Hours",
         "Temporal.LocalDateTime",
         "Temporal.Milliseconds",
@@ -375,6 +385,10 @@ fn builtin_registry_is_frozen() {
         "Temporal.Year",
         "Text.Markdown",
         "Text.Sql",
+        "Text.Utf16Offset",
+        "Text.Utf8ByteOffset",
+        "Version.MSIX",
+        "Version.Revision",
         "Version.SemVer",
     ];
     let registry = Registry::builtin();
@@ -499,7 +513,7 @@ fn dump_has_the_documented_shape() {
     assert_eq!(dump["dump_version"], 2);
     assert_eq!(dump["extensions"], serde_json::json!(["builtin"]));
     let scalars = dump["scalars"].as_array().expect("array");
-    assert_eq!(scalars.len(), 59);
+    assert_eq!(scalars.len(), 73);
     let email = scalars
         .iter()
         .find(|scalar| scalar["canonical"] == "Contact.Email")

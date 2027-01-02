@@ -40,8 +40,11 @@ fn assembly_adds_the_extension_after_the_builtins() {
     assert_eq!(registry.extensions(), ["builtin", "acme"]);
     assert_eq!(registry.owner(ORDER_NUMBER), Some("acme"));
     assert_eq!(registry.owner(names::CONTACT_EMAIL), Some("builtin"));
-    let all: Vec<&str> = registry.names().collect();
-    assert_eq!(all[..2], [ORDER_NUMBER, SCALAR_REF]);
+    let owned: Vec<_> = registry
+        .names()
+        .filter(|name| registry.owner(name) == Some("acme"))
+        .collect();
+    assert_eq!(owned, [ORDER_NUMBER, SCALAR_REF]);
 }
 
 #[test]
@@ -117,7 +120,7 @@ fn builtin_scalars_behave_the_same_through_the_assembly() {
 fn the_builtin_registry_is_untouched_by_an_assembly() {
     let _registry = assembled();
     let builtin = Registry::builtin();
-    assert_eq!(builtin.len(), 59);
+    assert_eq!(builtin.len(), 73);
     assert!(builtin.def(ORDER_NUMBER).is_none());
     assert!(builtin.scalar(ORDER_NUMBER).is_none());
 }
@@ -126,7 +129,7 @@ fn the_builtin_registry_is_untouched_by_an_assembly() {
 fn dump_attributes_extension_scalars_to_their_owner() {
     let dump = assembled().dump();
     let scalars = dump["scalars"].as_array().expect("array");
-    assert_eq!(scalars.len(), 61);
+    assert_eq!(scalars.len(), 75);
     let by_name = |name: &str| {
         scalars
             .iter()

@@ -4,11 +4,14 @@ from . import _native
 # Every canonical scalar name in the registry, sorted. The name is a scalar's
 # identity: every call into the core passes it.
 VALID_SCALARS = (
+    "AI.TokenCount",
     "AgentSkill.Name",
     "Auth.JWT",
     "Auth.Password",
     "Contact.Email",
     "Contact.PhoneNumber",
+    "Crypto.Ed25519SignatureBase64",
+    "Crypto.PrefixedSHA256",
     "Crypto.RSAPrivateKey",
     "Crypto.RSAPublicKey",
     "Crypto.SHA256",
@@ -17,11 +20,14 @@ VALID_SCALARS = (
     "File.MediaType",
     "File.SizeBytes",
     "Finance.Currency",
+    "Finance.MicroUSD",
     "Finance.Money",
     "Finance.SignedMoney",
     "Generic.Boolean",
+    "Generic.Count",
     "Generic.Decimal",
     "Generic.Float64",
+    "Generic.Fraction",
     "Generic.Int64",
     "Generic.JSON",
     "Generic.Probability",
@@ -29,6 +35,7 @@ VALID_SCALARS = (
     "Generic.Text",
     "Geo.CountryCode",
     "Geo.Location",
+    "Git.ObjectID",
     "Git.PathPattern",
     "Identity.Name",
     "Identity.Slug",
@@ -42,11 +49,14 @@ VALID_SCALARS = (
     "Network.Uri",
     "Network.Url",
     "Ordering.Rank",
+    "Pagination.Limit",
+    "Pagination.Offset",
     "Temporal.CronExpression",
     "Temporal.Date",
     "Temporal.DateTime",
     "Temporal.Days",
     "Temporal.Duration",
+    "Temporal.FractionalSeconds",
     "Temporal.Hours",
     "Temporal.LocalDateTime",
     "Temporal.Milliseconds",
@@ -62,6 +72,10 @@ VALID_SCALARS = (
     "Temporal.Year",
     "Text.Markdown",
     "Text.Sql",
+    "Text.Utf16Offset",
+    "Text.Utf8ByteOffset",
+    "Version.MSIX",
+    "Version.Revision",
     "Version.SemVer",
 )
 
@@ -87,6 +101,15 @@ VALID_SCALARS = (
 # third module-level name in a package that star-imports this module (A26,
 # F11). The row shape matches the parity corpus row shape exactly.
 SCALAR_METADATA = {
+    "AI.TokenCount": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "AgentSkill.Name": {
         "comparability_class": None,
         "is_sortable": True,
@@ -124,6 +147,24 @@ SCALAR_METADATA = {
         "large_text": False,
     },
     "Contact.PhoneNumber": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Crypto.Ed25519SignatureBase64": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Crypto.PrefixedSHA256": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -204,6 +245,15 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Finance.MicroUSD": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Finance.Money": {
         "comparability_class": None,
         "is_sortable": True,
@@ -231,6 +281,15 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Generic.Count": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Generic.Decimal": {
         "comparability_class": None,
         "is_sortable": True,
@@ -241,6 +300,15 @@ SCALAR_METADATA = {
         "large_text": False,
     },
     "Generic.Float64": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Generic.Fraction": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -306,6 +374,15 @@ SCALAR_METADATA = {
     "Geo.Location": {
         "comparability_class": None,
         "is_sortable": False,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Git.ObjectID": {
+        "comparability_class": None,
+        "is_sortable": True,
         "case_insensitive": False,
         "reserved_words": [],
         "reserved_words_case_insensitive": False,
@@ -429,6 +506,24 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Pagination.Limit": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Pagination.Offset": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Temporal.CronExpression": {
         "comparability_class": None,
         "is_sortable": True,
@@ -466,6 +561,15 @@ SCALAR_METADATA = {
         "large_text": False,
     },
     "Temporal.Duration": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Temporal.FractionalSeconds": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -609,6 +713,42 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": True,
     },
+    "Text.Utf16Offset": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Text.Utf8ByteOffset": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Version.MSIX": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Version.Revision": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Version.SemVer": {
         "comparability_class": None,
         "is_sortable": True,
@@ -667,6 +807,15 @@ def comparable_with(a: str, b: str) -> bool:
     class_a = meta_a["comparability_class"]
     return class_a is not None and class_a == meta_b["comparability_class"]
 
+def parse_ai_token_count(value: str) -> str:
+    return _native.parse("AI.TokenCount", value)
+
+def normalize_ai_token_count(value: str) -> str:
+    return _native.normalize("AI.TokenCount", value)
+
+def validate_ai_token_count(value: str) -> None:
+    _native.validate("AI.TokenCount", value)
+
 def parse_agent_skill_name(value: str) -> str:
     return _native.parse("AgentSkill.Name", value)
 
@@ -711,6 +860,24 @@ def normalize_contact_phone_number(value: str) -> str:
 
 def validate_contact_phone_number(value: str) -> None:
     _native.validate("Contact.PhoneNumber", value)
+
+def parse_crypto_ed25519_signature_base64(value: str) -> str:
+    return _native.parse("Crypto.Ed25519SignatureBase64", value)
+
+def normalize_crypto_ed25519_signature_base64(value: str) -> str:
+    return _native.normalize("Crypto.Ed25519SignatureBase64", value)
+
+def validate_crypto_ed25519_signature_base64(value: str) -> None:
+    _native.validate("Crypto.Ed25519SignatureBase64", value)
+
+def parse_crypto_prefixed_sha256(value: str) -> str:
+    return _native.parse("Crypto.PrefixedSHA256", value)
+
+def normalize_crypto_prefixed_sha256(value: str) -> str:
+    return _native.normalize("Crypto.PrefixedSHA256", value)
+
+def validate_crypto_prefixed_sha256(value: str) -> None:
+    _native.validate("Crypto.PrefixedSHA256", value)
 
 def parse_crypto_rsa_private_key(value: str) -> str:
     return _native.parse("Crypto.RSAPrivateKey", value)
@@ -784,6 +951,15 @@ def normalize_finance_currency(value: str) -> str:
 def validate_finance_currency(value: str) -> None:
     _native.validate("Finance.Currency", value)
 
+def parse_finance_micro_usd(value: str) -> str:
+    return _native.parse("Finance.MicroUSD", value)
+
+def normalize_finance_micro_usd(value: str) -> str:
+    return _native.normalize("Finance.MicroUSD", value)
+
+def validate_finance_micro_usd(value: str) -> None:
+    _native.validate("Finance.MicroUSD", value)
+
 def parse_finance_money(value: str) -> str:
     return _native.parse("Finance.Money", value)
 
@@ -811,6 +987,15 @@ def normalize_generic_boolean(value: str) -> str:
 def validate_generic_boolean(value: str) -> None:
     _native.validate("Generic.Boolean", value)
 
+def parse_generic_count(value: str) -> str:
+    return _native.parse("Generic.Count", value)
+
+def normalize_generic_count(value: str) -> str:
+    return _native.normalize("Generic.Count", value)
+
+def validate_generic_count(value: str) -> None:
+    _native.validate("Generic.Count", value)
+
 def parse_generic_decimal(value: str) -> str:
     return _native.parse("Generic.Decimal", value)
 
@@ -828,6 +1013,15 @@ def normalize_generic_float64(value: str) -> str:
 
 def validate_generic_float64(value: str) -> None:
     _native.validate("Generic.Float64", value)
+
+def parse_generic_fraction(value: str) -> str:
+    return _native.parse("Generic.Fraction", value)
+
+def normalize_generic_fraction(value: str) -> str:
+    return _native.normalize("Generic.Fraction", value)
+
+def validate_generic_fraction(value: str) -> None:
+    _native.validate("Generic.Fraction", value)
 
 def parse_generic_int64(value: str) -> str:
     return _native.parse("Generic.Int64", value)
@@ -891,6 +1085,15 @@ def normalize_geo_location(value: str) -> str:
 
 def validate_geo_location(value: str) -> None:
     _native.validate("Geo.Location", value)
+
+def parse_git_object_id(value: str) -> str:
+    return _native.parse("Git.ObjectID", value)
+
+def normalize_git_object_id(value: str) -> str:
+    return _native.normalize("Git.ObjectID", value)
+
+def validate_git_object_id(value: str) -> None:
+    _native.validate("Git.ObjectID", value)
 
 def parse_git_path_pattern(value: str) -> str:
     return _native.parse("Git.PathPattern", value)
@@ -1009,6 +1212,24 @@ def normalize_ordering_rank(value: str) -> str:
 def validate_ordering_rank(value: str) -> None:
     _native.validate("Ordering.Rank", value)
 
+def parse_pagination_limit(value: str) -> str:
+    return _native.parse("Pagination.Limit", value)
+
+def normalize_pagination_limit(value: str) -> str:
+    return _native.normalize("Pagination.Limit", value)
+
+def validate_pagination_limit(value: str) -> None:
+    _native.validate("Pagination.Limit", value)
+
+def parse_pagination_offset(value: str) -> str:
+    return _native.parse("Pagination.Offset", value)
+
+def normalize_pagination_offset(value: str) -> str:
+    return _native.normalize("Pagination.Offset", value)
+
+def validate_pagination_offset(value: str) -> None:
+    _native.validate("Pagination.Offset", value)
+
 def parse_temporal_cron_expression(value: str) -> str:
     return _native.parse("Temporal.CronExpression", value)
 
@@ -1053,6 +1274,15 @@ def normalize_temporal_duration(value: str) -> str:
 
 def validate_temporal_duration(value: str) -> None:
     _native.validate("Temporal.Duration", value)
+
+def parse_temporal_fractional_seconds(value: str) -> str:
+    return _native.parse("Temporal.FractionalSeconds", value)
+
+def normalize_temporal_fractional_seconds(value: str) -> str:
+    return _native.normalize("Temporal.FractionalSeconds", value)
+
+def validate_temporal_fractional_seconds(value: str) -> None:
+    _native.validate("Temporal.FractionalSeconds", value)
 
 def parse_temporal_hours(value: str) -> str:
     return _native.parse("Temporal.Hours", value)
@@ -1188,6 +1418,42 @@ def normalize_text_sql(value: str) -> str:
 
 def validate_text_sql(value: str) -> None:
     _native.validate("Text.Sql", value)
+
+def parse_text_utf16_offset(value: str) -> str:
+    return _native.parse("Text.Utf16Offset", value)
+
+def normalize_text_utf16_offset(value: str) -> str:
+    return _native.normalize("Text.Utf16Offset", value)
+
+def validate_text_utf16_offset(value: str) -> None:
+    _native.validate("Text.Utf16Offset", value)
+
+def parse_text_utf8_byte_offset(value: str) -> str:
+    return _native.parse("Text.Utf8ByteOffset", value)
+
+def normalize_text_utf8_byte_offset(value: str) -> str:
+    return _native.normalize("Text.Utf8ByteOffset", value)
+
+def validate_text_utf8_byte_offset(value: str) -> None:
+    _native.validate("Text.Utf8ByteOffset", value)
+
+def parse_version_msix(value: str) -> str:
+    return _native.parse("Version.MSIX", value)
+
+def normalize_version_msix(value: str) -> str:
+    return _native.normalize("Version.MSIX", value)
+
+def validate_version_msix(value: str) -> None:
+    _native.validate("Version.MSIX", value)
+
+def parse_version_revision(value: str) -> str:
+    return _native.parse("Version.Revision", value)
+
+def normalize_version_revision(value: str) -> str:
+    return _native.normalize("Version.Revision", value)
+
+def validate_version_revision(value: str) -> None:
+    _native.validate("Version.Revision", value)
 
 def parse_version_sem_ver(value: str) -> str:
     return _native.parse("Version.SemVer", value)
