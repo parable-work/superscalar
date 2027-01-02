@@ -5,9 +5,7 @@ mod common;
 
 use std::fs;
 use std::path::PathBuf;
-use superscalar::{
-    Extension, LegacyAlias, PrimitiveKind, Registry, Scalar, ScalarDef, ScalarHooks, ScalarTag,
-};
+use superscalar::{Extension, LegacyAlias, Registry, Scalar, ScalarDef};
 use superscalar_codegen::docs::{self, page_slug, Vectors};
 
 fn temp_dir(tag: &str) -> PathBuf {
@@ -139,50 +137,6 @@ fn full_registry_writes_one_page_per_scalar_plus_index() {
     fs::remove_dir_all(&out).expect("remove temp dir");
 }
 
-const fn acme_def(canonical: &'static str, description: &'static str) -> ScalarDef {
-    ScalarDef {
-        namespace: "Acme",
-        canonical,
-        primitive: PrimitiveKind::String,
-        sql_type: "TEXT",
-        metadata_primitive: "String",
-        json_schema_type: "string",
-        tag: ScalarTag::PatternOnly,
-        pattern: Some("^[a-z]+$"),
-        min_length: None,
-        max_length: None,
-        minimum: None,
-        maximum: None,
-        case_insensitive: false,
-        reserved_words: &[],
-        examples: &["widget"],
-        description,
-        type_mappings: &[
-            ("typescript", "string"),
-            ("python", "str"),
-            ("go", "string"),
-        ],
-        file_upload: None,
-        image_constraints: None,
-        docstring: "",
-        alias_of: None,
-        schema_primitive_override: None,
-        schema_omit: false,
-        format: None,
-        reserved_words_case_insensitive: false,
-        reserved_words_match_partial: false,
-        comparability_class: None,
-        hooks: ScalarHooks::NONE,
-        metadata_omit: false,
-        large_text: false,
-    }
-}
-
-static ACME_DEFS: [ScalarDef; 2] = [
-    acme_def("Acme.Widget", "A widget name"),
-    acme_def("Acme.Undescribed", ""),
-];
-
 struct Acme;
 
 impl Extension for Acme {
@@ -190,7 +144,7 @@ impl Extension for Acme {
         "acme"
     }
     fn defs(&self) -> &'static [ScalarDef] {
-        &ACME_DEFS
+        &common::ACME_DEFS
     }
     fn impls(&self) -> Vec<(&'static str, Box<dyn Scalar>)> {
         Vec::new()

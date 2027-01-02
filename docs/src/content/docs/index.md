@@ -29,8 +29,8 @@ stayed behind, so this repository starts from the extracted tree.
 Status: pre-release. Package and crate names are fixed (see the install pages)
 but nothing has been published to crates.io, npm, PyPI or as a Go module yet,
 and APIs may change until v0.1.0. The `superscalar` CLI (`codegen`, `docs`,
-`registry dump`) and the `Registry` API described on these pages are being
-implemented; where today's names differ, the page says so.
+`registry dump`, `check`) and the `Registry` API described on these pages are
+being implemented; where today's names differ, the page says so.
 
 ## What a scalar is
 
@@ -124,5 +124,7 @@ The same two scalars in the other languages are on the install pages:
   [build an extension](/superscalar/guides/build-an-extension/).
 - Checking that your own build behaves like the reference:
   [conformance](/superscalar/guides/conformance/).
+- Finding scalar names that do not exist, after every edit:
+  [check scalar names](/superscalar/guides/check-scalar-names/).
 - Why the bindings are shaped the way they are: the
   [FAQ](/superscalar/faq/).

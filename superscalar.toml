@@ -7,6 +7,7 @@
 #   cargo run -p superscalar-codegen -- --check       drift gate
 #   cargo run -p superscalar-codegen -- registry dump
 #   cargo run -p superscalar-codegen -- docs --out DIR [--check]
+#   cargo run -p superscalar-codegen -- check [PATH...]
 #
 # Emitters are enabled by the presence of their section; `enabled = false`
 # turns one off without deleting its settings. Maps (`type_overrides`,
@@ -63,3 +64,11 @@ out = "crates/core/src/scalar_metadata.rs"
 vectors = ["conformance/core-scalars.v2.json"]
 # Absolute link prefix for the generated reference pages, site base included.
 link_prefix = "/superscalar/reference"
+
+# `superscalar check` skips the files that hold wrong names on purpose.
+[check]
+exclude = [
+  "/crates/codegen/src/check.rs",
+  "/crates/codegen/tests/check.rs",
+  "/docs/src/content/docs/guides/check-scalar-names.md",
+]

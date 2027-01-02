@@ -3,6 +3,11 @@
 //!   superscalar [codegen] [--check] [--config PATH]
 //!   superscalar registry dump [--config PATH]
 //!   superscalar docs [--out DIR] [--check] [--config PATH]
+//!   superscalar check [PATH...] [--config PATH]
+//!
+//! The first three read this repository's `superscalar.toml` unless told
+//! otherwise. `check` runs in any project, so it reads the one it finds from
+//! the working directory upward, and needs none.
 //!
 //! No subcommand means `codegen`, so the bare invocation and the bare
 //! `--check` that CI, the Makefile and the Dockerfiles run keep working.
@@ -11,14 +16,20 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use superscalar::Registry;
 use superscalar_codegen::config::RegistrySource;
-use superscalar_codegen::{builtin_emitters, docs, dump_to_string, Config, Context, Emitter, Mode};
+use superscalar_codegen::{
+    builtin_emitters, check, docs, dump_to_string, CheckConfig, Config, Context, Emitter, Mode,
+};
 
 const USAGE: &str = "usage:
   superscalar [codegen] [--check] [--config PATH]
   superscalar registry dump [--config PATH]
   superscalar docs [--out DIR] [--check] [--config PATH]
+  superscalar check [PATH...] [--config PATH]
 
-  --config PATH  superscalar.toml to read (default: the one at the workspace root)
+  check          exit 1 when a file names a scalar the registry does not have
+                 (default PATH: the working directory)
+  --config PATH  superscalar.toml to read (default: the one at the workspace
+                 root; for check, the nearest one with a [check] section)
   --check        codegen: report drift and exit 1 instead of writing
                  docs: exit 1 when a scalar has no vectors or no description
   --out DIR      docs: directory to write one Markdown page per scalar plus index.md";
@@ -27,12 +38,13 @@ enum Command {
     Codegen { check: bool },
     RegistryDump,
     Docs { out: Option<PathBuf>, check: bool },
+    Check { paths: Vec<PathBuf> },
     Help,
 }
 
 struct Args {
     command: Command,
-    config: PathBuf,
+    config: Option<PathBuf>,
 }
 
 fn default_config_path() -> PathBuf {
@@ -44,7 +56,7 @@ fn default_config_path() -> PathBuf {
 }
 
 fn parse_args(args: &[String]) -> Result<Args, String> {
-    let mut config = default_config_path();
+    let mut config = None;
     let mut check = false;
     let mut out: Option<PathBuf> = None;
     let mut positional: Vec<&str> = Vec::new();
@@ -54,10 +66,10 @@ fn parse_args(args: &[String]) -> Result<Args, String> {
             "--check" => check = true,
             "--config" => {
                 i += 1;
-                config = PathBuf::from(
+                config = Some(PathBuf::from(
                     args.get(i)
                         .ok_or_else(|| "--config needs a path".to_string())?,
-                );
+                ));
             }
             "--out" => {
                 i += 1;
@@ -80,10 +92,16 @@ fn parse_args(args: &[String]) -> Result<Args, String> {
     if out.is_some() && positional.as_slice() != ["docs"] {
         return Err("--out only applies to docs".to_string());
     }
+    if check && positional.first() == Some(&"check") {
+        return Err("--check does not apply to check".to_string());
+    }
     let command = match positional.as_slice() {
         [] | ["codegen"] => Command::Codegen { check },
         ["registry", "dump"] => Command::RegistryDump,
         ["docs"] => Command::Docs { out, check },
+        ["check", paths @ ..] => Command::Check {
+            paths: paths.iter().map(PathBuf::from).collect(),
+        },
         other => return Err(format!("unknown command {}", other.join(" "))),
     };
     Ok(Args { command, config })
@@ -153,12 +171,42 @@ fn docs_command(
     Ok(ExitCode::SUCCESS)
 }
 
-fn run(args: Args) -> Result<ExitCode, String> {
-    if matches!(args.command, Command::Help) {
-        println!("{USAGE}");
-        return Ok(ExitCode::SUCCESS);
+fn check_command(config: Option<&Path>, paths: &[PathBuf]) -> Result<ExitCode, String> {
+    let config = match config {
+        Some(path) => CheckConfig::load(path).map(Option::unwrap_or_default),
+        None => {
+            let dir = std::env::current_dir().map_err(|err| err.to_string())?;
+            CheckConfig::find(&dir)
+        }
     }
-    let config = Config::load(&args.config).map_err(|err| err.to_string())?;
+    .map_err(|err| err.to_string())?;
+    let report = check::run(Registry::builtin().definitions(), &config, paths)
+        .map_err(|err| err.to_string())?;
+    for finding in &report.findings {
+        eprintln!("{finding}");
+    }
+    if !report.findings.is_empty() {
+        return Ok(ExitCode::FAILURE);
+    }
+    let plural = if report.files == 1 { "" } else { "s" };
+    println!(
+        "check: {} file{plural}, no unknown scalar names",
+        report.files
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn run(args: Args) -> Result<ExitCode, String> {
+    match &args.command {
+        Command::Help => {
+            println!("{USAGE}");
+            return Ok(ExitCode::SUCCESS);
+        }
+        Command::Check { paths } => return check_command(args.config.as_deref(), paths),
+        _ => {}
+    }
+    let config_path = args.config.unwrap_or_else(default_config_path);
+    let config = Config::load(&config_path).map_err(|err| err.to_string())?;
     let registry = load_registry(&config);
     match args.command {
         Command::Codegen { check } => codegen(&config, registry, check),
@@ -167,7 +215,7 @@ fn run(args: Args) -> Result<ExitCode, String> {
             Ok(ExitCode::SUCCESS)
         }
         Command::Docs { out, check } => docs_command(&config, registry, out.as_deref(), check),
-        Command::Help => unreachable!("handled above"),
+        Command::Check { .. } | Command::Help => unreachable!("handled above"),
     }
 }
 

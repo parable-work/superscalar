@@ -104,7 +104,11 @@ scalar. Do not write a validator, normalizer or codec for one.
   ParseContactEmail in Go or parseContactEmail in TypeScript.
 - If no scalar fits, add one to our extension crate with conformance
   vectors. Do not validate the value inline.
+- After an edit, run `superscalar check` and fix the names it reports.
 ```
+
+The last line can also be a hook, so that the check runs without being asked
+for; see [check scalar names](/superscalar/guides/check-scalar-names/).
 
 ## Your own components
 

@@ -36,6 +36,18 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
+fn read(path: &Path) -> Result<String, ConfigError> {
+    std::fs::read_to_string(path).map_err(|source| ConfigError::Read {
+        path: path.to_path_buf(),
+        source,
+    })
+}
+
+/// The directory a config file's relative paths resolve against.
+fn config_root(path: &Path) -> PathBuf {
+    path.parent().unwrap_or(Path::new(".")).to_path_buf()
+}
+
 fn default_gen_note() -> String {
     "@generated; do not edit".to_string()
 }
@@ -172,6 +184,57 @@ pub struct DocsConfig {
     pub link_prefix: String,
 }
 
+/// What `superscalar check` leaves alone. A project that generates nothing
+/// can keep a `superscalar.toml` with only this section.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct CheckConfig {
+    /// Names that look like scalars and are not.
+    pub allow: Vec<String>,
+    /// Paths to skip, in `.gitignore` syntax, relative to `root`.
+    pub exclude: Vec<String>,
+    /// Directory `exclude` is relative to: the config file's.
+    #[serde(skip)]
+    pub root: PathBuf,
+}
+
+impl CheckConfig {
+    /// The `[check]` section of the config file at `path`, if it has one. The
+    /// other sections are not read, so they may be missing.
+    pub fn load(path: &Path) -> Result<Option<CheckConfig>, ConfigError> {
+        #[derive(Deserialize)]
+        struct Sections {
+            check: Option<CheckConfig>,
+        }
+        let sections: Sections =
+            toml::from_str(&read(path)?).map_err(|err| ConfigError::Parse {
+                path: path.to_path_buf(),
+                message: err.to_string(),
+            })?;
+        Ok(sections.check.map(|check| CheckConfig {
+            root: config_root(path),
+            ..check
+        }))
+    }
+
+    /// The `[check]` section of the nearest `superscalar.toml` that has one,
+    /// from `dir` upward. Without one, nothing is allowed or excluded.
+    pub fn find(dir: &Path) -> Result<CheckConfig, ConfigError> {
+        for ancestor in dir.ancestors() {
+            let path = ancestor.join("superscalar.toml");
+            if path.is_file() {
+                if let Some(check) = CheckConfig::load(&path)? {
+                    return Ok(check);
+                }
+            }
+        }
+        Ok(CheckConfig {
+            root: dir.to_path_buf(),
+            ..CheckConfig::default()
+        })
+    }
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
@@ -187,6 +250,8 @@ pub struct Config {
     pub rust_metadata: Option<RustMetadataConfig>,
     #[serde(default)]
     pub docs: Option<DocsConfig>,
+    #[serde(default)]
+    pub check: Option<CheckConfig>,
     /// Settings an extension xtask owns, opaque to this library. An xtask
     /// deserializes the tables it defines from here and gets the same
     /// config-relative path handling as the sections above; the library
@@ -200,12 +265,7 @@ pub struct Config {
 
 impl Config {
     pub fn load(path: &Path) -> Result<Config, ConfigError> {
-        let text = std::fs::read_to_string(path).map_err(|source| ConfigError::Read {
-            path: path.to_path_buf(),
-            source,
-        })?;
-        let root = path.parent().unwrap_or(Path::new(".")).to_path_buf();
-        Config::parse(&text, root).map_err(|err| match err {
+        Config::parse(&read(path)?, config_root(path)).map_err(|err| match err {
             ConfigError::Parse { message, .. } => ConfigError::Parse {
                 path: path.to_path_buf(),
                 message,
@@ -220,6 +280,9 @@ impl Config {
             path: root.join("superscalar.toml"),
             message: err.to_string(),
         })?;
+        if let Some(check) = &mut config.check {
+            check.root.clone_from(&root);
+        }
         config.root = root;
         Ok(config)
     }
