@@ -102,5 +102,79 @@ pub(crate) fn impls() -> Vec<(&'static str, Box<dyn Scalar>)> {
             names::TEMPORAL_TIME,
             Box::new(scalars::temporal_time::TemporalTime),
         ),
+        (
+            names::AUTH_OTP_CODE,
+            Box::new(scalars::auth_otp_code::AuthOtpCode),
+        ),
+        (
+            names::AUTH_TOTP_SECRET,
+            Box::new(scalars::auth_totp_secret::AuthTotpSecret),
+        ),
+        (
+            names::CONTACT_EMAIL_MAILBOX,
+            Box::new(scalars::contact_email_mailbox::ContactEmailMailbox),
+        ),
+        (
+            names::CRYPTO_BASE64,
+            Box::new(scalars::crypto_base64::CryptoBase64),
+        ),
+        (names::FILE_NAME, Box::new(scalars::file_name::FileName)),
+        (
+            names::FILE_RELATIVE_PATH,
+            Box::new(scalars::file_relative_path::FileRelativePath),
+        ),
+        (
+            names::FINANCE_EXCHANGE_RATE,
+            Box::new(scalars::finance_rates::FinanceExchangeRate),
+        ),
+        (
+            names::FINANCE_PERCENTAGE,
+            Box::new(scalars::finance_rates::FinancePercentage),
+        ),
+        (
+            names::FINANCE_SIGNED_PERCENTAGE,
+            Box::new(scalars::finance_rates::FinanceSignedPercentage),
+        ),
+        (
+            names::GEO_POSTAL_CODE,
+            Box::new(scalars::geo_postal_code::GeoPostalCode),
+        ),
+        (
+            names::GEO_SUBDIVISION_CODE,
+            Box::new(scalars::geo_subdivision_code::GeoSubdivisionCode),
+        ),
+        (
+            names::NETWORK_HOST,
+            Box::new(scalars::network_host::NetworkHost),
+        ),
+        (
+            names::NETWORK_ORIGIN,
+            Box::new(scalars::network_host::NetworkOrigin),
+        ),
+        (
+            names::PAYMENT_CARD_CVV,
+            Box::new(scalars::payment_card::PaymentCardCvv),
+        ),
+        (
+            names::PAYMENT_CARD_NETWORK,
+            Box::new(scalars::payment_card::PaymentCardNetwork),
+        ),
+        (
+            names::PAYMENT_CARD_NUMBER,
+            Box::new(scalars::payment_card::PaymentCardNumber),
+        ),
+        (
+            names::TEMPORAL_MONTH_DAY,
+            Box::new(scalars::temporal_calendar::TemporalMonthDay),
+        ),
+        (
+            names::TEMPORAL_SIGNED_PERIOD,
+            Box::new(scalars::temporal_calendar::TemporalSignedPeriod),
+        ),
+        (
+            names::TEMPORAL_YEAR_MONTH,
+            Box::new(scalars::temporal_calendar::TemporalYearMonth),
+        ),
+        (names::TEXT_REGEX, Box::new(scalars::text_regex::TextRegex)),
     ]
 }
