@@ -2,13 +2,16 @@
 //! `render`, `run`) that an extension xtask can extend with its own emitters,
 //! plus the built-in emitters for Go, TypeScript, Python and the Rust metadata
 //! table. Every name, path and package literal comes from `superscalar.toml`
-//! (`Config`), never from a template.
+//! (`Config`), never from a template. `check` is the exception: it generates
+//! nothing and reads a project's own files for scalar names the registry does
+//! not have.
 
+pub mod check;
 pub mod config;
 pub mod docs;
 mod emitters;
 
-pub use config::{Config, ConfigError};
+pub use config::{CheckConfig, Config, ConfigError};
 pub use emitters::builtin_emitters;
 
 use minijinja::Environment;

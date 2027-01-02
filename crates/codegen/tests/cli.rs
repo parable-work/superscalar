@@ -1,6 +1,8 @@
 //! The CLI surface: the bare `--check` CI runs, the subcommands, and their
 //! exit codes. Nothing here writes into the tree.
 
+mod common;
+
 use std::fs;
 use std::path::PathBuf;
 use std::process::{Command, Output};
@@ -69,6 +71,16 @@ fn docs_check_passes_and_docs_out_writes_pages() {
 }
 
 #[test]
+fn this_repository_passes_its_own_check() {
+    let output = Command::new(env!("CARGO_BIN_EXE_superscalar"))
+        .arg("check")
+        .current_dir(common::config_path().parent().expect("workspace root"))
+        .output()
+        .expect("run superscalar");
+    assert!(output.status.success(), "{}", stderr(&output));
+}
+
+#[test]
 fn bad_invocations_fail_with_usage() {
     let no_target = cli(&["docs"]);
     assert!(!no_target.status.success());
@@ -81,6 +93,10 @@ fn bad_invocations_fail_with_usage() {
     let stray_out = cli(&["--out", "/nowhere"]);
     assert!(!stray_out.status.success());
     assert!(stderr(&stray_out).contains("--out only applies to docs"));
+
+    let drift_flag = cli(&["check", "--check"]);
+    assert!(!drift_flag.status.success());
+    assert!(stderr(&drift_flag).contains("--check does not apply to check"));
 
     let missing_config = cli(&["--check", "--config", "/nowhere/superscalar.toml"]);
     assert!(!missing_config.status.success());

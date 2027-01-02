@@ -243,9 +243,11 @@ native_module = "._native"
 An emitter runs when its section is present; `enabled = false` turns one off
 without deleting it. This repository's own config also has `[rust_metadata]`
 and `[docs]`, for the core crate's metadata table and the reference pages; an
-extension leaves them out. In `[go]`, `module`, `header` and `cgo_library`
-are informational: the generated file does not use them, but they should
-match your hand-written cgo file.
+extension leaves them out. `[check]` is for the
+[name check](/superscalar/guides/check-scalar-names/), which the xtask below
+can also run over your registry. In `[go]`, `module`, `header` and
+`cgo_library` are informational: the generated file does not use them, but
+they should match your hand-written cgo file.
 
 The generated TypeScript file imports three hand-written modules that your
 TypeScript package provides beside it: the backend that loads your native

@@ -13,6 +13,8 @@ name = "superscalar"
 path = "src/main.rs"
 
 [dependencies]
+aho-corasick = "1.1"
+ignore = "0.4"
 minijinja = { version = "3.0.1", features = ["serde"] }
 superscalar = { path = "../core", version = "0.1.0" }
 serde = { version = "1.0.228", features = ["derive"] }

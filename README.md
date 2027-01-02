@@ -40,6 +40,9 @@ writing it again.
   scalar's rules and types as JSON, each binding carries the same metadata
   as a table, and the generated reference lists accepted and rejected inputs
   per scalar. The agent looks a value type up instead of guessing at it.
+- Wrong names caught at once. No compiler sees a wrong scalar name inside a
+  string. `superscalar check` finds it in any file and lists the right ones,
+  fast enough to run after every edit.
 - Your own components. A value that belongs to your domain goes into an
   extension crate once and comes back as generated bindings in each
   language, so every later session reuses it.
