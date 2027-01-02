@@ -15,6 +15,7 @@ pub mod directive;
 pub mod error;
 pub mod extension;
 pub mod metadata;
+mod raw_text;
 pub mod registry;
 pub mod scalar_metadata;
 pub mod scalars;

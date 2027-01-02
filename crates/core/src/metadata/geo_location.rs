@@ -15,9 +15,9 @@ use std::str::FromStr;
 
 use serde::de::{MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::value::RawValue;
 
 use crate::error::{ErrorKind, ScalarError};
+use crate::raw_text::RawText;
 use crate::registry::{Registry, Scalar};
 
 /// A `Geo.Location` value. `Location::new`, `FromStr` and serde
@@ -103,7 +103,7 @@ fn write_number(f: &mut fmt::Formatter<'_>, value: f64) -> fmt::Result {
 }
 
 fn decode(input: &str) -> Result<Location, ScalarError> {
-    let root: &RawValue = serde_json::from_str(input).map_err(|e| {
+    let root: RawText = serde_json::from_str(input).map_err(|e| {
         if is_lat_lon_string(input) {
             ScalarError::new(
                 ErrorKind::Parse,
@@ -149,7 +149,7 @@ fn decode(input: &str) -> Result<Location, ScalarError> {
     }
     let lat = lat.ok_or_else(|| missing("lat"))?;
     let lon = lon.ok_or_else(|| missing("lon"))?;
-    Location::new(number("lat", lat)?, number("lon", lon)?)
+    Location::new(number("lat", &lat)?, number("lon", &lon)?)
 }
 
 fn missing(key: &str) -> ScalarError {
@@ -159,7 +159,7 @@ fn missing(key: &str) -> ScalarError {
 /// The member's value as an f64, refused unless it is a JSON number. Read
 /// from the raw text, so an object that spells one of serde_json's private
 /// number markers is still an object here.
-fn number(key: &str, value: &RawValue) -> Result<f64, ScalarError> {
+fn number(key: &str, value: &RawText<'_>) -> Result<f64, ScalarError> {
     let text = value.get();
     if !text.starts_with(|c: char| c == '-' || c.is_ascii_digit()) {
         return Err(ScalarError::new(
@@ -202,7 +202,7 @@ fn is_lat_lon_string(input: &str) -> bool {
 struct MembersVisitor;
 
 impl<'de> Visitor<'de> for MembersVisitor {
-    type Value = Vec<(String, &'de RawValue)>;
+    type Value = Vec<(String, RawText<'de>)>;
 
     fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str("a JSON object")
@@ -210,7 +210,7 @@ impl<'de> Visitor<'de> for MembersVisitor {
 
     fn visit_map<M: MapAccess<'de>>(self, mut entries: M) -> Result<Self::Value, M::Error> {
         let mut members = Vec::new();
-        while let Some(member) = entries.next_entry::<String, &'de RawValue>()? {
+        while let Some(member) = entries.next_entry::<String, RawText<'de>>()? {
             members.push(member);
         }
         Ok(members)
@@ -315,14 +315,18 @@ mod tests {
         }
     }
 
-    /// A nested object that spells serde_json's private number marker is an
+    /// A nested object that spells one of serde_json's private markers is an
     /// object to this scalar, never a number.
     #[test]
-    fn a_number_marker_is_not_a_number() {
-        let input = r#"{"lat":{"$serde_json::private::Number":"5"},"lon":1}"#;
-        let error = refusal(input);
-        assert_eq!(error.kind, ErrorKind::Custom);
-        assert!(error.message.contains("got an object"), "{error}");
+    fn a_marker_object_is_not_a_number() {
+        for input in [
+            r#"{"lat":{"$serde_json::private::Number":"5"},"lon":1}"#,
+            r#"{"lat":{"$serde_json::private::RawValue":"5"},"lon":1}"#,
+        ] {
+            let error = refusal(input);
+            assert_eq!(error.kind, ErrorKind::Custom, "{error}");
+            assert!(error.message.contains("got an object"), "{error}");
+        }
     }
 
     #[test]
