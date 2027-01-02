@@ -114,6 +114,21 @@ The same two scalars in the other languages are on the install pages:
 [Python](/superscalar/install/python/),
 [TypeScript](/superscalar/install/typescript/).
 
+## Check the names in strings
+
+A type checker finds a misspelled function, but not a misspelled scalar name
+in a string. `superscalar check` reads a project's files, in any language, and
+reports each name that does not exist, next to the ones that do:
+
+```
+$ superscalar check
+src/seed.ts:238: unknown scalar Finance.CurrencyCode; Finance has Currency, ExchangeRate, MicroUSD, Money, Percentage, SignedMoney, SignedPercentage
+```
+
+It reads one file in about 10 ms, so it can run after every edit a coding
+agent makes. [Check scalar names](/superscalar/guides/check-scalar-names/)
+covers the install, a hook for the agent, and what counts as a name.
+
 ## Where to go next
 
 - Working with a coding agent, and what to put in its instructions:
@@ -124,7 +139,5 @@ The same two scalars in the other languages are on the install pages:
   [build an extension](/superscalar/guides/build-an-extension/).
 - Checking that your own build behaves like the reference:
   [conformance](/superscalar/guides/conformance/).
-- Finding scalar names that do not exist, after every edit:
-  [check scalar names](/superscalar/guides/check-scalar-names/).
 - Why the bindings are shaped the way they are: the
   [FAQ](/superscalar/faq/).

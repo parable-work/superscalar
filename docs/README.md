@@ -31,7 +31,7 @@ docs/
     index.md              overview
     install/              per-language install and quickstart
     concepts/             data components for agents, registry, scalar kinds, comparability and sortability
-    guides/               add a built-in scalar, build an extension, conformance
+    guides/               add a built-in scalar, build an extension, conformance, check scalar names
     policy/               ABI and versioning, security
     reference/            generated per-scalar pages (see below)
     faq.md

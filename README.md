@@ -41,8 +41,8 @@ writing it again.
   as a table, and the generated reference lists accepted and rejected inputs
   per scalar. The agent looks a value type up instead of guessing at it.
 - Wrong names caught at once. No compiler sees a wrong scalar name inside a
-  string. `superscalar check` finds it in any file and lists the right ones,
-  fast enough to run after every edit.
+  string. [`superscalar check`](#check-scalar-names) finds it in any file and
+  lists the right ones, fast enough to run after every edit.
 - Your own components. A value that belongs to your domain goes into an
   extension crate once and comes back as generated bindings in each
   language, so every later session reuses it.
@@ -149,14 +149,49 @@ The Go module requires `CGO_ENABLED=1` and a C toolchain; the static archives
 are fetched from the matching GitHub release and verified against a
 commit-pinned manifest.
 
+## Check scalar names
+
+Compilers do not look inside strings. Code that says
+`"Finance.CurrencyCode"` builds and then fails when it runs, because the
+scalar is `Finance.Currency`. `superscalar check` reads your files, in any
+language, and reports each name that does not exist, next to the ones that do:
+
+```
+$ superscalar check
+src/seed.ts:238: unknown scalar Finance.CurrencyCode; Finance has Currency, ExchangeRate, MicroUSD, Money, Percentage, SignedMoney, SignedPercentage
+```
+
+Install the command-line tool with Cargo:
+
+```
+cargo install --locked --git https://github.com/parable-work/superscalar superscalar-codegen
+```
+
+Run it at two points. Both exit 1 when they report anything, and neither
+needs configuration:
+
+- After every edit: `superscalar check src/seed.ts` reads one file in about
+  10 ms, so a coding agent can run it as a hook.
+- Before a commit and in CI: `superscalar check` reads the whole project,
+  which takes about half a second for 40,000 files.
+
+The [guide](docs/src/content/docs/guides/check-scalar-names.md) has a hook
+for Claude Code, the rules for what counts as a name, and how to allow a name,
+skip a path or check the names of your own extension.
+
 ## Documentation
 
 Docs site: https://parable-work.github.io/superscalar/ (placeholder; the site
 is published from the release workflow and this URL is not live yet).
 
-Planned pages: install and quickstart per language, the scalar reference,
-adding a built-in scalar, building an extension, running the conformance
-vectors against your own build, and the ABI and versioning policy.
+Until then, read the pages in [docs/src/content/docs](docs/src/content/docs):
+install and quickstart per language, adding a built-in scalar, building an
+extension, checking scalar names, running the conformance vectors against your
+own build, and the ABI and versioning policy. `make docs` writes the scalar
+reference, one page per scalar, to `target/docs-reference/`.
+
+Coding agents start from [AGENTS.md](AGENTS.md). It says how to use the
+library in a project and how to change this repository.
 
 ## Versioning
 

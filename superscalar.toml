@@ -65,8 +65,10 @@ vectors = ["conformance/core-scalars.v2.json"]
 # Absolute link prefix for the generated reference pages, site base included.
 link_prefix = "/superscalar/reference"
 
-# `superscalar check` skips the files that hold wrong names on purpose.
+# Wrong names that are here on purpose: the one the README and the overview
+# page show, and the files that hold several.
 [check]
+allow = ["Finance.CurrencyCode"]
 exclude = [
   "/crates/codegen/src/check.rs",
   "/crates/codegen/tests/check.rs",

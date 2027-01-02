@@ -57,6 +57,8 @@ The module also exposes `VALID_SCALARS`, every canonical name in the
 registry, sorted. The native functions take that name
 (`_native.parse("Contact.Email", value)`), which is how the conformance runner
 routes vectors; see [conformance](/superscalar/guides/conformance/).
+[`superscalar check`](/superscalar/guides/check-scalar-names/) finds a wrong
+name in a string.
 
 ## UUID conversion
 

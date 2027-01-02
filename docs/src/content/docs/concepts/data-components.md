@@ -76,8 +76,9 @@ it too:
 
 - `superscalar registry dump` (`make dump`) prints the assembled registry as
   JSON: every scalar's canonical name, description, pattern and bounds,
-  primitive, SQL and JSON Schema types and per-language types. See
-  [the registry](/superscalar/concepts/registry/).
+  primitive, SQL and JSON Schema types and per-language types. It is
+  well over 100 KB, more than an agent should read at once, so the instructions
+  below filter it. See [the registry](/superscalar/concepts/registry/).
 - Every binding carries the same facts as a generated metadata table
   (`SCALAR_METADATA` in Rust, TypeScript and Python,
   `ScalarMetadataByCanonical` in Go), so a tool can look a scalar up at run
@@ -98,8 +99,8 @@ equivalent) are enough:
 ```
 Typed values (emails, IDs, dates, money, URLs, colors) use a SuperScalar
 scalar. Do not write a validator, normalizer or codec for one.
-- Find the scalar: run `superscalar registry dump` or read the scalar
-  reference.
+- Find the scalar. This lists every name with what it is for:
+  superscalar registry dump | jq -r '.scalars[] | "\(.canonical): \(.description)"'
 - Use the generated function for it in this language, for example
   ParseContactEmail in Go or parseContactEmail in TypeScript.
 - If no scalar fits, add one to our extension crate with conformance
@@ -107,8 +108,10 @@ scalar. Do not write a validator, normalizer or codec for one.
 - After an edit, run `superscalar check` and fix the names it reports.
 ```
 
-The last line can also be a hook, so that the check runs without being asked
-for; see [check scalar names](/superscalar/guides/check-scalar-names/).
+The `superscalar` command comes from this repository;
+[check scalar names](/superscalar/guides/check-scalar-names/) says how to
+install it, and how to make the last line a hook so that the check runs
+without being asked for.
 
 ## Your own components
 

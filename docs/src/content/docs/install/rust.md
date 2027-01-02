@@ -77,7 +77,9 @@ fn main() -> Result<(), superscalar::ScalarError> {
 each hook takes the registry as its first argument so a scalar can consult
 other scalars. The `names` module holds one constant per built-in scalar
 (`names::CONTACT_EMAIL` is `"Contact.Email"`), so a misspelled built-in fails
-to compile; any `&str` works too. The `scalar_for(name)` free function is a
+to compile; any `&str` works too, and
+[`superscalar check`](/superscalar/guides/check-scalar-names/) finds a wrong
+name in one. The `scalar_for(name)` free function is a
 convenience over the built-in registry that panics on an unknown name. `ScalarError` has two public fields, `kind: ErrorKind`
 and `message: String`, and implements `Display`.
 

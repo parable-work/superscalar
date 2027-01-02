@@ -13,8 +13,8 @@ registry does not have:
 
 ```
 $ superscalar check
-src/seed.ts:238: unknown scalar Finance.CurrencyCode; Finance has Currency, MicroUSD, Money, SignedMoney
-src/seed.ts:241: unknown scalar Text.Slug; Text has Markdown, Sql, Utf16Offset, Utf8ByteOffset; see also Identity.Slug
+src/seed.ts:238: unknown scalar Finance.CurrencyCode; Finance has Currency, ExchangeRate, MicroUSD, Money, Percentage, SignedMoney, SignedPercentage
+src/seed.ts:241: unknown scalar Text.Slug; Text has Markdown, Regex, Sql, Utf16Offset, Utf8ByteOffset; see also Identity.Slug
 ```
 
 The command exits 1 if it reports anything. Each line lists the names to
@@ -28,6 +28,10 @@ Install the CLI from the repository; nothing is on crates.io yet:
 ```
 cargo install --locked --git https://github.com/parable-work/superscalar superscalar-codegen
 ```
+
+The CLI knows the names of the version it was built from. If your project
+uses an older version of the library, add `--rev` or `--tag` to install that
+one; a newer CLI accepts names your version does not have.
 
 `superscalar check` reads every text file under the working directory that
 `.gitignore` does not match. Name files or folders to read only those:
@@ -60,6 +64,11 @@ exit code 2 is what shows the report to the agent:
 
 Run it over the whole project before a commit and in CI. A repository of
 40,000 files takes about half a second.
+
+The check corrects a wrong name. To have an agent reach for a scalar in the
+first place, add the lines in
+[telling an agent to use it](/superscalar/concepts/data-components/#telling-an-agent-to-use-it)
+to your project's `AGENTS.md`.
 
 ## What counts as a name
 
