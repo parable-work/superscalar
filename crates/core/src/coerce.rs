@@ -599,8 +599,7 @@ mod tests {
         assert_eq!(error.kind, ErrorKind::Enum);
         assert!(
             error.message.contains("Acme.SecretRef"),
-            "{}",
-            error.message
+            "expected error message to name Acme.SecretRef"
         );
     }
 

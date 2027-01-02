@@ -58,9 +58,13 @@ export const VALID_SCALARS: readonly string[] = [
   "AI.TokenCount",
   "AgentSkill.Name",
   "Auth.JWT",
+  "Auth.OtpCode",
   "Auth.Password",
+  "Auth.TotpSecret",
   "Contact.Email",
+  "Contact.EmailMailbox",
   "Contact.PhoneNumber",
+  "Crypto.Base64",
   "Crypto.Ed25519SignatureBase64",
   "Crypto.PrefixedSHA256",
   "Crypto.RSAPrivateKey",
@@ -69,11 +73,16 @@ export const VALID_SCALARS: readonly string[] = [
   "Design.Color",
   "Embedding.Vector",
   "File.MediaType",
+  "File.Name",
+  "File.RelativePath",
   "File.SizeBytes",
   "Finance.Currency",
+  "Finance.ExchangeRate",
   "Finance.MicroUSD",
   "Finance.Money",
+  "Finance.Percentage",
   "Finance.SignedMoney",
+  "Finance.SignedPercentage",
   "Generic.Boolean",
   "Generic.Count",
   "Generic.Decimal",
@@ -86,6 +95,8 @@ export const VALID_SCALARS: readonly string[] = [
   "Generic.Text",
   "Geo.CountryCode",
   "Geo.Location",
+  "Geo.PostalCode",
+  "Geo.SubdivisionCode",
   "Git.ObjectID",
   "Git.PathPattern",
   "Identity.Name",
@@ -95,16 +106,23 @@ export const VALID_SCALARS: readonly string[] = [
   "Localization.Locale",
   "Network.DnsLabel",
   "Network.DomainName",
+  "Network.Host",
   "Network.IpAddress",
+  "Network.Origin",
   "Network.Port",
   "Network.Uri",
   "Network.Url",
   "Ordering.Rank",
   "Pagination.Limit",
   "Pagination.Offset",
+  "Payment.CardCvv",
+  "Payment.CardLast4",
+  "Payment.CardNetwork",
+  "Payment.CardNumber",
   "Temporal.CronExpression",
   "Temporal.Date",
   "Temporal.DateTime",
+  "Temporal.DayOfMonth",
   "Temporal.Days",
   "Temporal.Duration",
   "Temporal.FractionalSeconds",
@@ -113,15 +131,21 @@ export const VALID_SCALARS: readonly string[] = [
   "Temporal.Milliseconds",
   "Temporal.Minutes",
   "Temporal.Month",
+  "Temporal.MonthDay",
+  "Temporal.Months",
   "Temporal.Period",
   "Temporal.Quarter",
   "Temporal.QuarterYear",
   "Temporal.RecurrenceRule",
   "Temporal.Seconds",
+  "Temporal.SignedPeriod",
   "Temporal.Time",
   "Temporal.TimeZone",
   "Temporal.Year",
+  "Temporal.YearMonth",
+  "Temporal.Years",
   "Text.Markdown",
+  "Text.Regex",
   "Text.Sql",
   "Text.Utf16Offset",
   "Text.Utf8ByteOffset",
@@ -343,6 +367,38 @@ export function validateAuthJWT(value: unknown | null | undefined): ScalarValida
   return validateWithBackend("Auth.JWT", value);
 }
 
+export type AuthOtpCode = string & { readonly __brand: "Auth.OtpCode" };
+function convertAuthOtpCodeValue(value: unknown | null): AuthOtpCode | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as AuthOtpCode;
+}
+export function parseAuthOtpCode(value: unknown): AuthOtpCode | null {
+  return convertAuthOtpCodeValue(coerceValue("Auth.OtpCode", value));
+}
+export function normalizeAuthOtpCode(value: unknown): AuthOtpCode | null {
+  return convertAuthOtpCodeValue(coerceValue("Auth.OtpCode", value));
+}
+export function parseAuthOtpCodeStrict(value: string): AuthOtpCode {
+  const parsed = convertAuthOtpCodeValue(backend.parse("Auth.OtpCode", value));
+  if (parsed === null) {
+    throw new Error("invalid Auth.OtpCode");
+  }
+  return parsed;
+}
+export function normalizeAuthOtpCodeStrict(value: string): AuthOtpCode {
+  const normalized = convertAuthOtpCodeValue(backend.normalize("Auth.OtpCode", value));
+  if (normalized === null) {
+    throw new Error("invalid Auth.OtpCode");
+  }
+  return normalized;
+}
+export function validateAuthOtpCode(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Auth.OtpCode", value);
+}
+
 export type AuthPassword = string & { readonly __brand: "Auth.Password" };
 function convertAuthPasswordValue(value: unknown | null): AuthPassword | null {
   if (value === null || value === undefined) {
@@ -373,6 +429,38 @@ export function normalizeAuthPasswordStrict(value: string): AuthPassword {
 }
 export function validateAuthPassword(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Auth.Password", value);
+}
+
+export type AuthTotpSecret = string & { readonly __brand: "Auth.TotpSecret" };
+function convertAuthTotpSecretValue(value: unknown | null): AuthTotpSecret | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as AuthTotpSecret;
+}
+export function parseAuthTotpSecret(value: unknown): AuthTotpSecret | null {
+  return convertAuthTotpSecretValue(coerceValue("Auth.TotpSecret", value));
+}
+export function normalizeAuthTotpSecret(value: unknown): AuthTotpSecret | null {
+  return convertAuthTotpSecretValue(coerceValue("Auth.TotpSecret", value));
+}
+export function parseAuthTotpSecretStrict(value: string): AuthTotpSecret {
+  const parsed = convertAuthTotpSecretValue(backend.parse("Auth.TotpSecret", value));
+  if (parsed === null) {
+    throw new Error("invalid Auth.TotpSecret");
+  }
+  return parsed;
+}
+export function normalizeAuthTotpSecretStrict(value: string): AuthTotpSecret {
+  const normalized = convertAuthTotpSecretValue(backend.normalize("Auth.TotpSecret", value));
+  if (normalized === null) {
+    throw new Error("invalid Auth.TotpSecret");
+  }
+  return normalized;
+}
+export function validateAuthTotpSecret(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Auth.TotpSecret", value);
 }
 
 export type ContactEmail = string & { readonly __brand: "Contact.Email" };
@@ -407,6 +495,38 @@ export function validateContactEmail(value: unknown | null | undefined): ScalarV
   return validateWithBackend("Contact.Email", value);
 }
 
+export type ContactEmailMailbox = string & { readonly __brand: "Contact.EmailMailbox" };
+function convertContactEmailMailboxValue(value: unknown | null): ContactEmailMailbox | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as ContactEmailMailbox;
+}
+export function parseContactEmailMailbox(value: unknown): ContactEmailMailbox | null {
+  return convertContactEmailMailboxValue(coerceValue("Contact.EmailMailbox", value));
+}
+export function normalizeContactEmailMailbox(value: unknown): ContactEmailMailbox | null {
+  return convertContactEmailMailboxValue(coerceValue("Contact.EmailMailbox", value));
+}
+export function parseContactEmailMailboxStrict(value: string): ContactEmailMailbox {
+  const parsed = convertContactEmailMailboxValue(backend.parse("Contact.EmailMailbox", value));
+  if (parsed === null) {
+    throw new Error("invalid Contact.EmailMailbox");
+  }
+  return parsed;
+}
+export function normalizeContactEmailMailboxStrict(value: string): ContactEmailMailbox {
+  const normalized = convertContactEmailMailboxValue(backend.normalize("Contact.EmailMailbox", value));
+  if (normalized === null) {
+    throw new Error("invalid Contact.EmailMailbox");
+  }
+  return normalized;
+}
+export function validateContactEmailMailbox(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Contact.EmailMailbox", value);
+}
+
 export type ContactPhoneNumber = string & { readonly __brand: "Contact.PhoneNumber" };
 function convertContactPhoneNumberValue(value: unknown | null): ContactPhoneNumber | null {
   if (value === null || value === undefined) {
@@ -437,6 +557,38 @@ export function normalizeContactPhoneNumberStrict(value: string): ContactPhoneNu
 }
 export function validateContactPhoneNumber(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Contact.PhoneNumber", value);
+}
+
+export type CryptoBase64 = string & { readonly __brand: "Crypto.Base64" };
+function convertCryptoBase64Value(value: unknown | null): CryptoBase64 | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as CryptoBase64;
+}
+export function parseCryptoBase64(value: unknown): CryptoBase64 | null {
+  return convertCryptoBase64Value(coerceValue("Crypto.Base64", value));
+}
+export function normalizeCryptoBase64(value: unknown): CryptoBase64 | null {
+  return convertCryptoBase64Value(coerceValue("Crypto.Base64", value));
+}
+export function parseCryptoBase64Strict(value: string): CryptoBase64 {
+  const parsed = convertCryptoBase64Value(backend.parse("Crypto.Base64", value));
+  if (parsed === null) {
+    throw new Error("invalid Crypto.Base64");
+  }
+  return parsed;
+}
+export function normalizeCryptoBase64Strict(value: string): CryptoBase64 {
+  const normalized = convertCryptoBase64Value(backend.normalize("Crypto.Base64", value));
+  if (normalized === null) {
+    throw new Error("invalid Crypto.Base64");
+  }
+  return normalized;
+}
+export function validateCryptoBase64(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Crypto.Base64", value);
 }
 
 export type CryptoEd25519SignatureBase64 = string & { readonly __brand: "Crypto.Ed25519SignatureBase64" };
@@ -705,6 +857,70 @@ export function validateFileMediaType(value: unknown | null | undefined): Scalar
   return validateWithBackend("File.MediaType", value);
 }
 
+export type FileName = string & { readonly __brand: "File.Name" };
+function convertFileNameValue(value: unknown | null): FileName | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as FileName;
+}
+export function parseFileName(value: unknown): FileName | null {
+  return convertFileNameValue(coerceValue("File.Name", value));
+}
+export function normalizeFileName(value: unknown): FileName | null {
+  return convertFileNameValue(coerceValue("File.Name", value));
+}
+export function parseFileNameStrict(value: string): FileName {
+  const parsed = convertFileNameValue(backend.parse("File.Name", value));
+  if (parsed === null) {
+    throw new Error("invalid File.Name");
+  }
+  return parsed;
+}
+export function normalizeFileNameStrict(value: string): FileName {
+  const normalized = convertFileNameValue(backend.normalize("File.Name", value));
+  if (normalized === null) {
+    throw new Error("invalid File.Name");
+  }
+  return normalized;
+}
+export function validateFileName(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("File.Name", value);
+}
+
+export type FileRelativePath = string & { readonly __brand: "File.RelativePath" };
+function convertFileRelativePathValue(value: unknown | null): FileRelativePath | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as FileRelativePath;
+}
+export function parseFileRelativePath(value: unknown): FileRelativePath | null {
+  return convertFileRelativePathValue(coerceValue("File.RelativePath", value));
+}
+export function normalizeFileRelativePath(value: unknown): FileRelativePath | null {
+  return convertFileRelativePathValue(coerceValue("File.RelativePath", value));
+}
+export function parseFileRelativePathStrict(value: string): FileRelativePath {
+  const parsed = convertFileRelativePathValue(backend.parse("File.RelativePath", value));
+  if (parsed === null) {
+    throw new Error("invalid File.RelativePath");
+  }
+  return parsed;
+}
+export function normalizeFileRelativePathStrict(value: string): FileRelativePath {
+  const normalized = convertFileRelativePathValue(backend.normalize("File.RelativePath", value));
+  if (normalized === null) {
+    throw new Error("invalid File.RelativePath");
+  }
+  return normalized;
+}
+export function validateFileRelativePath(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("File.RelativePath", value);
+}
+
 export type FileSizeBytes = number & { readonly __brand: "File.SizeBytes" };
 function convertFileSizeBytesValue(value: unknown | null): FileSizeBytes | null {
   if (value === null || value === undefined) {
@@ -779,6 +995,38 @@ export function normalizeFinanceCurrencyStrict(value: string): FinanceCurrency {
 }
 export function validateFinanceCurrency(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Finance.Currency", value);
+}
+
+export type FinanceExchangeRate = string & { readonly __brand: "Finance.ExchangeRate" };
+function convertFinanceExchangeRateValue(value: unknown | null): FinanceExchangeRate | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as FinanceExchangeRate;
+}
+export function parseFinanceExchangeRate(value: unknown): FinanceExchangeRate | null {
+  return convertFinanceExchangeRateValue(coerceValue("Finance.ExchangeRate", value));
+}
+export function normalizeFinanceExchangeRate(value: unknown): FinanceExchangeRate | null {
+  return convertFinanceExchangeRateValue(coerceValue("Finance.ExchangeRate", value));
+}
+export function parseFinanceExchangeRateStrict(value: string): FinanceExchangeRate {
+  const parsed = convertFinanceExchangeRateValue(backend.parse("Finance.ExchangeRate", value));
+  if (parsed === null) {
+    throw new Error("invalid Finance.ExchangeRate");
+  }
+  return parsed;
+}
+export function normalizeFinanceExchangeRateStrict(value: string): FinanceExchangeRate {
+  const normalized = convertFinanceExchangeRateValue(backend.normalize("Finance.ExchangeRate", value));
+  if (normalized === null) {
+    throw new Error("invalid Finance.ExchangeRate");
+  }
+  return normalized;
+}
+export function validateFinanceExchangeRate(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Finance.ExchangeRate", value);
 }
 
 export type FinanceMicroUSD = number & { readonly __brand: "Finance.MicroUSD" };
@@ -869,6 +1117,38 @@ export function validateFinanceMoney(value: unknown | null | undefined): ScalarV
   return validateWithBackend("Finance.Money", value);
 }
 
+export type FinancePercentage = string & { readonly __brand: "Finance.Percentage" };
+function convertFinancePercentageValue(value: unknown | null): FinancePercentage | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as FinancePercentage;
+}
+export function parseFinancePercentage(value: unknown): FinancePercentage | null {
+  return convertFinancePercentageValue(coerceValue("Finance.Percentage", value));
+}
+export function normalizeFinancePercentage(value: unknown): FinancePercentage | null {
+  return convertFinancePercentageValue(coerceValue("Finance.Percentage", value));
+}
+export function parseFinancePercentageStrict(value: string): FinancePercentage {
+  const parsed = convertFinancePercentageValue(backend.parse("Finance.Percentage", value));
+  if (parsed === null) {
+    throw new Error("invalid Finance.Percentage");
+  }
+  return parsed;
+}
+export function normalizeFinancePercentageStrict(value: string): FinancePercentage {
+  const normalized = convertFinancePercentageValue(backend.normalize("Finance.Percentage", value));
+  if (normalized === null) {
+    throw new Error("invalid Finance.Percentage");
+  }
+  return normalized;
+}
+export function validateFinancePercentage(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Finance.Percentage", value);
+}
+
 export type FinanceSignedMoney = number & { readonly __brand: "Finance.SignedMoney" };
 function convertFinanceSignedMoneyValue(value: unknown | null): FinanceSignedMoney | null {
   if (value === null || value === undefined) {
@@ -911,6 +1191,38 @@ export function normalizeFinanceSignedMoneyStrict(value: string): FinanceSignedM
 }
 export function validateFinanceSignedMoney(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Finance.SignedMoney", value);
+}
+
+export type FinanceSignedPercentage = string & { readonly __brand: "Finance.SignedPercentage" };
+function convertFinanceSignedPercentageValue(value: unknown | null): FinanceSignedPercentage | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as FinanceSignedPercentage;
+}
+export function parseFinanceSignedPercentage(value: unknown): FinanceSignedPercentage | null {
+  return convertFinanceSignedPercentageValue(coerceValue("Finance.SignedPercentage", value));
+}
+export function normalizeFinanceSignedPercentage(value: unknown): FinanceSignedPercentage | null {
+  return convertFinanceSignedPercentageValue(coerceValue("Finance.SignedPercentage", value));
+}
+export function parseFinanceSignedPercentageStrict(value: string): FinanceSignedPercentage {
+  const parsed = convertFinanceSignedPercentageValue(backend.parse("Finance.SignedPercentage", value));
+  if (parsed === null) {
+    throw new Error("invalid Finance.SignedPercentage");
+  }
+  return parsed;
+}
+export function normalizeFinanceSignedPercentageStrict(value: string): FinanceSignedPercentage {
+  const normalized = convertFinanceSignedPercentageValue(backend.normalize("Finance.SignedPercentage", value));
+  if (normalized === null) {
+    throw new Error("invalid Finance.SignedPercentage");
+  }
+  return normalized;
+}
+export function validateFinanceSignedPercentage(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Finance.SignedPercentage", value);
 }
 
 export type GenericBoolean = boolean;
@@ -1380,6 +1692,70 @@ export function validateGeoLocation(value: unknown | null | undefined): ScalarVa
   return validateWithBackend("Geo.Location", value);
 }
 
+export type GeoPostalCode = string & { readonly __brand: "Geo.PostalCode" };
+function convertGeoPostalCodeValue(value: unknown | null): GeoPostalCode | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as GeoPostalCode;
+}
+export function parseGeoPostalCode(value: unknown): GeoPostalCode | null {
+  return convertGeoPostalCodeValue(coerceValue("Geo.PostalCode", value));
+}
+export function normalizeGeoPostalCode(value: unknown): GeoPostalCode | null {
+  return convertGeoPostalCodeValue(coerceValue("Geo.PostalCode", value));
+}
+export function parseGeoPostalCodeStrict(value: string): GeoPostalCode {
+  const parsed = convertGeoPostalCodeValue(backend.parse("Geo.PostalCode", value));
+  if (parsed === null) {
+    throw new Error("invalid Geo.PostalCode");
+  }
+  return parsed;
+}
+export function normalizeGeoPostalCodeStrict(value: string): GeoPostalCode {
+  const normalized = convertGeoPostalCodeValue(backend.normalize("Geo.PostalCode", value));
+  if (normalized === null) {
+    throw new Error("invalid Geo.PostalCode");
+  }
+  return normalized;
+}
+export function validateGeoPostalCode(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Geo.PostalCode", value);
+}
+
+export type GeoSubdivisionCode = string & { readonly __brand: "Geo.SubdivisionCode" };
+function convertGeoSubdivisionCodeValue(value: unknown | null): GeoSubdivisionCode | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as GeoSubdivisionCode;
+}
+export function parseGeoSubdivisionCode(value: unknown): GeoSubdivisionCode | null {
+  return convertGeoSubdivisionCodeValue(coerceValue("Geo.SubdivisionCode", value));
+}
+export function normalizeGeoSubdivisionCode(value: unknown): GeoSubdivisionCode | null {
+  return convertGeoSubdivisionCodeValue(coerceValue("Geo.SubdivisionCode", value));
+}
+export function parseGeoSubdivisionCodeStrict(value: string): GeoSubdivisionCode {
+  const parsed = convertGeoSubdivisionCodeValue(backend.parse("Geo.SubdivisionCode", value));
+  if (parsed === null) {
+    throw new Error("invalid Geo.SubdivisionCode");
+  }
+  return parsed;
+}
+export function normalizeGeoSubdivisionCodeStrict(value: string): GeoSubdivisionCode {
+  const normalized = convertGeoSubdivisionCodeValue(backend.normalize("Geo.SubdivisionCode", value));
+  if (normalized === null) {
+    throw new Error("invalid Geo.SubdivisionCode");
+  }
+  return normalized;
+}
+export function validateGeoSubdivisionCode(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Geo.SubdivisionCode", value);
+}
+
 export type GitObjectID = string & { readonly __brand: "Git.ObjectID" };
 function convertGitObjectIDValue(value: unknown | null): GitObjectID | null {
   if (value === null || value === undefined) {
@@ -1668,6 +2044,38 @@ export function validateNetworkDomainName(value: unknown | null | undefined): Sc
   return validateWithBackend("Network.DomainName", value);
 }
 
+export type NetworkHost = string & { readonly __brand: "Network.Host" };
+function convertNetworkHostValue(value: unknown | null): NetworkHost | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as NetworkHost;
+}
+export function parseNetworkHost(value: unknown): NetworkHost | null {
+  return convertNetworkHostValue(coerceValue("Network.Host", value));
+}
+export function normalizeNetworkHost(value: unknown): NetworkHost | null {
+  return convertNetworkHostValue(coerceValue("Network.Host", value));
+}
+export function parseNetworkHostStrict(value: string): NetworkHost {
+  const parsed = convertNetworkHostValue(backend.parse("Network.Host", value));
+  if (parsed === null) {
+    throw new Error("invalid Network.Host");
+  }
+  return parsed;
+}
+export function normalizeNetworkHostStrict(value: string): NetworkHost {
+  const normalized = convertNetworkHostValue(backend.normalize("Network.Host", value));
+  if (normalized === null) {
+    throw new Error("invalid Network.Host");
+  }
+  return normalized;
+}
+export function validateNetworkHost(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Network.Host", value);
+}
+
 export type NetworkIpAddress = string & { readonly __brand: "Network.IpAddress" };
 function convertNetworkIpAddressValue(value: unknown | null): NetworkIpAddress | null {
   if (value === null || value === undefined) {
@@ -1698,6 +2106,38 @@ export function normalizeNetworkIpAddressStrict(value: string): NetworkIpAddress
 }
 export function validateNetworkIpAddress(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Network.IpAddress", value);
+}
+
+export type NetworkOrigin = string & { readonly __brand: "Network.Origin" };
+function convertNetworkOriginValue(value: unknown | null): NetworkOrigin | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as NetworkOrigin;
+}
+export function parseNetworkOrigin(value: unknown): NetworkOrigin | null {
+  return convertNetworkOriginValue(coerceValue("Network.Origin", value));
+}
+export function normalizeNetworkOrigin(value: unknown): NetworkOrigin | null {
+  return convertNetworkOriginValue(coerceValue("Network.Origin", value));
+}
+export function parseNetworkOriginStrict(value: string): NetworkOrigin {
+  const parsed = convertNetworkOriginValue(backend.parse("Network.Origin", value));
+  if (parsed === null) {
+    throw new Error("invalid Network.Origin");
+  }
+  return parsed;
+}
+export function normalizeNetworkOriginStrict(value: string): NetworkOrigin {
+  const normalized = convertNetworkOriginValue(backend.normalize("Network.Origin", value));
+  if (normalized === null) {
+    throw new Error("invalid Network.Origin");
+  }
+  return normalized;
+}
+export function validateNetworkOrigin(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Network.Origin", value);
 }
 
 export type NetworkPort = number & { readonly __brand: "Network.Port" };
@@ -1940,6 +2380,134 @@ export function validatePaginationOffset(value: unknown | null | undefined): Sca
   return validateWithBackend("Pagination.Offset", value);
 }
 
+export type PaymentCardCvv = string & { readonly __brand: "Payment.CardCvv" };
+function convertPaymentCardCvvValue(value: unknown | null): PaymentCardCvv | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as PaymentCardCvv;
+}
+export function parsePaymentCardCvv(value: unknown): PaymentCardCvv | null {
+  return convertPaymentCardCvvValue(coerceValue("Payment.CardCvv", value));
+}
+export function normalizePaymentCardCvv(value: unknown): PaymentCardCvv | null {
+  return convertPaymentCardCvvValue(coerceValue("Payment.CardCvv", value));
+}
+export function parsePaymentCardCvvStrict(value: string): PaymentCardCvv {
+  const parsed = convertPaymentCardCvvValue(backend.parse("Payment.CardCvv", value));
+  if (parsed === null) {
+    throw new Error("invalid Payment.CardCvv");
+  }
+  return parsed;
+}
+export function normalizePaymentCardCvvStrict(value: string): PaymentCardCvv {
+  const normalized = convertPaymentCardCvvValue(backend.normalize("Payment.CardCvv", value));
+  if (normalized === null) {
+    throw new Error("invalid Payment.CardCvv");
+  }
+  return normalized;
+}
+export function validatePaymentCardCvv(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Payment.CardCvv", value);
+}
+
+export type PaymentCardLast4 = string & { readonly __brand: "Payment.CardLast4" };
+function convertPaymentCardLast4Value(value: unknown | null): PaymentCardLast4 | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as PaymentCardLast4;
+}
+export function parsePaymentCardLast4(value: unknown): PaymentCardLast4 | null {
+  return convertPaymentCardLast4Value(coerceValue("Payment.CardLast4", value));
+}
+export function normalizePaymentCardLast4(value: unknown): PaymentCardLast4 | null {
+  return convertPaymentCardLast4Value(coerceValue("Payment.CardLast4", value));
+}
+export function parsePaymentCardLast4Strict(value: string): PaymentCardLast4 {
+  const parsed = convertPaymentCardLast4Value(backend.parse("Payment.CardLast4", value));
+  if (parsed === null) {
+    throw new Error("invalid Payment.CardLast4");
+  }
+  return parsed;
+}
+export function normalizePaymentCardLast4Strict(value: string): PaymentCardLast4 {
+  const normalized = convertPaymentCardLast4Value(backend.normalize("Payment.CardLast4", value));
+  if (normalized === null) {
+    throw new Error("invalid Payment.CardLast4");
+  }
+  return normalized;
+}
+export function validatePaymentCardLast4(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Payment.CardLast4", value);
+}
+
+export type PaymentCardNetwork = string & { readonly __brand: "Payment.CardNetwork" };
+function convertPaymentCardNetworkValue(value: unknown | null): PaymentCardNetwork | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as PaymentCardNetwork;
+}
+export function parsePaymentCardNetwork(value: unknown): PaymentCardNetwork | null {
+  return convertPaymentCardNetworkValue(coerceValue("Payment.CardNetwork", value));
+}
+export function normalizePaymentCardNetwork(value: unknown): PaymentCardNetwork | null {
+  return convertPaymentCardNetworkValue(coerceValue("Payment.CardNetwork", value));
+}
+export function parsePaymentCardNetworkStrict(value: string): PaymentCardNetwork {
+  const parsed = convertPaymentCardNetworkValue(backend.parse("Payment.CardNetwork", value));
+  if (parsed === null) {
+    throw new Error("invalid Payment.CardNetwork");
+  }
+  return parsed;
+}
+export function normalizePaymentCardNetworkStrict(value: string): PaymentCardNetwork {
+  const normalized = convertPaymentCardNetworkValue(backend.normalize("Payment.CardNetwork", value));
+  if (normalized === null) {
+    throw new Error("invalid Payment.CardNetwork");
+  }
+  return normalized;
+}
+export function validatePaymentCardNetwork(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Payment.CardNetwork", value);
+}
+
+export type PaymentCardNumber = string & { readonly __brand: "Payment.CardNumber" };
+function convertPaymentCardNumberValue(value: unknown | null): PaymentCardNumber | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as PaymentCardNumber;
+}
+export function parsePaymentCardNumber(value: unknown): PaymentCardNumber | null {
+  return convertPaymentCardNumberValue(coerceValue("Payment.CardNumber", value));
+}
+export function normalizePaymentCardNumber(value: unknown): PaymentCardNumber | null {
+  return convertPaymentCardNumberValue(coerceValue("Payment.CardNumber", value));
+}
+export function parsePaymentCardNumberStrict(value: string): PaymentCardNumber {
+  const parsed = convertPaymentCardNumberValue(backend.parse("Payment.CardNumber", value));
+  if (parsed === null) {
+    throw new Error("invalid Payment.CardNumber");
+  }
+  return parsed;
+}
+export function normalizePaymentCardNumberStrict(value: string): PaymentCardNumber {
+  const normalized = convertPaymentCardNumberValue(backend.normalize("Payment.CardNumber", value));
+  if (normalized === null) {
+    throw new Error("invalid Payment.CardNumber");
+  }
+  return normalized;
+}
+export function validatePaymentCardNumber(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Payment.CardNumber", value);
+}
+
 export type TemporalCronExpression = string & { readonly __brand: "Temporal.CronExpression" };
 function convertTemporalCronExpressionValue(value: unknown | null): TemporalCronExpression | null {
   if (value === null || value === undefined) {
@@ -2041,6 +2609,50 @@ export function normalizeTemporalDateTimeStrict(value: string): TemporalDateTime
 }
 export function validateTemporalDateTime(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Temporal.DateTime", value);
+}
+
+export type TemporalDayOfMonth = number & { readonly __brand: "Temporal.DayOfMonth" };
+function convertTemporalDayOfMonthValue(value: unknown | null): TemporalDayOfMonth | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TemporalDayOfMonth;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TemporalDayOfMonth;
+}
+export function parseTemporalDayOfMonth(value: unknown): TemporalDayOfMonth | null {
+  return convertTemporalDayOfMonthValue(coerceValue("Temporal.DayOfMonth", value));
+}
+export function normalizeTemporalDayOfMonth(value: unknown): TemporalDayOfMonth | null {
+  return convertTemporalDayOfMonthValue(coerceValue("Temporal.DayOfMonth", value));
+}
+export function parseTemporalDayOfMonthStrict(value: string): TemporalDayOfMonth {
+  const parsed = convertTemporalDayOfMonthValue(backend.parse("Temporal.DayOfMonth", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.DayOfMonth");
+  }
+  return parsed;
+}
+export function normalizeTemporalDayOfMonthStrict(value: string): TemporalDayOfMonth {
+  const normalized = convertTemporalDayOfMonthValue(backend.normalize("Temporal.DayOfMonth", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.DayOfMonth");
+  }
+  return normalized;
+}
+export function validateTemporalDayOfMonth(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.DayOfMonth", value);
 }
 
 export type TemporalDays = number & { readonly __brand: "Temporal.Days" };
@@ -2359,6 +2971,82 @@ export function validateTemporalMonth(value: unknown | null | undefined): Scalar
   return validateWithBackend("Temporal.Month", value);
 }
 
+export type TemporalMonthDay = string & { readonly __brand: "Temporal.MonthDay" };
+function convertTemporalMonthDayValue(value: unknown | null): TemporalMonthDay | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as TemporalMonthDay;
+}
+export function parseTemporalMonthDay(value: unknown): TemporalMonthDay | null {
+  return convertTemporalMonthDayValue(coerceValue("Temporal.MonthDay", value));
+}
+export function normalizeTemporalMonthDay(value: unknown): TemporalMonthDay | null {
+  return convertTemporalMonthDayValue(coerceValue("Temporal.MonthDay", value));
+}
+export function parseTemporalMonthDayStrict(value: string): TemporalMonthDay {
+  const parsed = convertTemporalMonthDayValue(backend.parse("Temporal.MonthDay", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.MonthDay");
+  }
+  return parsed;
+}
+export function normalizeTemporalMonthDayStrict(value: string): TemporalMonthDay {
+  const normalized = convertTemporalMonthDayValue(backend.normalize("Temporal.MonthDay", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.MonthDay");
+  }
+  return normalized;
+}
+export function validateTemporalMonthDay(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.MonthDay", value);
+}
+
+export type TemporalMonths = number & { readonly __brand: "Temporal.Months" };
+function convertTemporalMonthsValue(value: unknown | null): TemporalMonths | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TemporalMonths;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TemporalMonths;
+}
+export function parseTemporalMonths(value: unknown): TemporalMonths | null {
+  return convertTemporalMonthsValue(coerceValue("Temporal.Months", value));
+}
+export function normalizeTemporalMonths(value: unknown): TemporalMonths | null {
+  return convertTemporalMonthsValue(coerceValue("Temporal.Months", value));
+}
+export function parseTemporalMonthsStrict(value: string): TemporalMonths {
+  const parsed = convertTemporalMonthsValue(backend.parse("Temporal.Months", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.Months");
+  }
+  return parsed;
+}
+export function normalizeTemporalMonthsStrict(value: string): TemporalMonths {
+  const normalized = convertTemporalMonthsValue(backend.normalize("Temporal.Months", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.Months");
+  }
+  return normalized;
+}
+export function validateTemporalMonths(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.Months", value);
+}
+
 export type TemporalPeriod = string & { readonly __brand: "Temporal.Period" };
 function convertTemporalPeriodValue(value: unknown | null): TemporalPeriod | null {
   if (value === null || value === undefined) {
@@ -2531,6 +3219,38 @@ export function validateTemporalSeconds(value: unknown | null | undefined): Scal
   return validateWithBackend("Temporal.Seconds", value);
 }
 
+export type TemporalSignedPeriod = string & { readonly __brand: "Temporal.SignedPeriod" };
+function convertTemporalSignedPeriodValue(value: unknown | null): TemporalSignedPeriod | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as TemporalSignedPeriod;
+}
+export function parseTemporalSignedPeriod(value: unknown): TemporalSignedPeriod | null {
+  return convertTemporalSignedPeriodValue(coerceValue("Temporal.SignedPeriod", value));
+}
+export function normalizeTemporalSignedPeriod(value: unknown): TemporalSignedPeriod | null {
+  return convertTemporalSignedPeriodValue(coerceValue("Temporal.SignedPeriod", value));
+}
+export function parseTemporalSignedPeriodStrict(value: string): TemporalSignedPeriod {
+  const parsed = convertTemporalSignedPeriodValue(backend.parse("Temporal.SignedPeriod", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.SignedPeriod");
+  }
+  return parsed;
+}
+export function normalizeTemporalSignedPeriodStrict(value: string): TemporalSignedPeriod {
+  const normalized = convertTemporalSignedPeriodValue(backend.normalize("Temporal.SignedPeriod", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.SignedPeriod");
+  }
+  return normalized;
+}
+export function validateTemporalSignedPeriod(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.SignedPeriod", value);
+}
+
 export type TemporalTime = string & { readonly __brand: "Temporal.Time" };
 function convertTemporalTimeValue(value: unknown | null): TemporalTime | null {
   if (value === null || value === undefined) {
@@ -2627,6 +3347,82 @@ export function validateTemporalYear(value: unknown | null | undefined): ScalarV
   return validateWithBackend("Temporal.Year", value);
 }
 
+export type TemporalYearMonth = string & { readonly __brand: "Temporal.YearMonth" };
+function convertTemporalYearMonthValue(value: unknown | null): TemporalYearMonth | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as TemporalYearMonth;
+}
+export function parseTemporalYearMonth(value: unknown): TemporalYearMonth | null {
+  return convertTemporalYearMonthValue(coerceValue("Temporal.YearMonth", value));
+}
+export function normalizeTemporalYearMonth(value: unknown): TemporalYearMonth | null {
+  return convertTemporalYearMonthValue(coerceValue("Temporal.YearMonth", value));
+}
+export function parseTemporalYearMonthStrict(value: string): TemporalYearMonth {
+  const parsed = convertTemporalYearMonthValue(backend.parse("Temporal.YearMonth", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.YearMonth");
+  }
+  return parsed;
+}
+export function normalizeTemporalYearMonthStrict(value: string): TemporalYearMonth {
+  const normalized = convertTemporalYearMonthValue(backend.normalize("Temporal.YearMonth", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.YearMonth");
+  }
+  return normalized;
+}
+export function validateTemporalYearMonth(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.YearMonth", value);
+}
+
+export type TemporalYears = number & { readonly __brand: "Temporal.Years" };
+function convertTemporalYearsValue(value: unknown | null): TemporalYears | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TemporalYears;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TemporalYears;
+}
+export function parseTemporalYears(value: unknown): TemporalYears | null {
+  return convertTemporalYearsValue(coerceValue("Temporal.Years", value));
+}
+export function normalizeTemporalYears(value: unknown): TemporalYears | null {
+  return convertTemporalYearsValue(coerceValue("Temporal.Years", value));
+}
+export function parseTemporalYearsStrict(value: string): TemporalYears {
+  const parsed = convertTemporalYearsValue(backend.parse("Temporal.Years", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.Years");
+  }
+  return parsed;
+}
+export function normalizeTemporalYearsStrict(value: string): TemporalYears {
+  const normalized = convertTemporalYearsValue(backend.normalize("Temporal.Years", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.Years");
+  }
+  return normalized;
+}
+export function validateTemporalYears(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.Years", value);
+}
+
 export type TextMarkdown = string & { readonly __brand: "Text.Markdown" };
 function convertTextMarkdownValue(value: unknown | null): TextMarkdown | null {
   if (value === null || value === undefined) {
@@ -2657,6 +3453,38 @@ export function normalizeTextMarkdownStrict(value: string): TextMarkdown {
 }
 export function validateTextMarkdown(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Text.Markdown", value);
+}
+
+export type TextRegex = string & { readonly __brand: "Text.Regex" };
+function convertTextRegexValue(value: unknown | null): TextRegex | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as TextRegex;
+}
+export function parseTextRegex(value: unknown): TextRegex | null {
+  return convertTextRegexValue(coerceValue("Text.Regex", value));
+}
+export function normalizeTextRegex(value: unknown): TextRegex | null {
+  return convertTextRegexValue(coerceValue("Text.Regex", value));
+}
+export function parseTextRegexStrict(value: string): TextRegex {
+  const parsed = convertTextRegexValue(backend.parse("Text.Regex", value));
+  if (parsed === null) {
+    throw new Error("invalid Text.Regex");
+  }
+  return parsed;
+}
+export function normalizeTextRegexStrict(value: string): TextRegex {
+  const normalized = convertTextRegexValue(backend.normalize("Text.Regex", value));
+  if (normalized === null) {
+    throw new Error("invalid Text.Regex");
+  }
+  return normalized;
+}
+export function validateTextRegex(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Text.Regex", value);
 }
 
 export type TextSql = string & { readonly __brand: "Text.Sql" };
@@ -2948,6 +3776,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Auth.OtpCode",
+    symbol: "AuthOtpCode",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["123456", "12345678"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Auth.Password",
     symbol: "AuthPassword",
     primitive: "String",
@@ -2958,6 +3805,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "",
     hasValidator: true,
     examples: [],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Auth.TotpSecret",
+    symbol: "AuthTotpSecret",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["JBSWY3DPEHPK3PXP", "otpauth://totp/Example:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -2986,6 +3852,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Contact.EmailMailbox",
+    symbol: "ContactEmailMailbox",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["Ada Lovelace <ada@example.com>", "ada@example.com"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Contact.PhoneNumber",
     symbol: "ContactPhoneNumber",
     primitive: "String",
@@ -2996,6 +3881,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "^\\+[1-9]\\d{1,14}$",
     hasValidator: true,
     examples: ["+14155552671"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Crypto.Base64",
+    symbol: "CryptoBase64",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["AQ==", "aGVsbG8gd29ybGQ="],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -3157,6 +4061,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "File.Name",
+    symbol: "FileName",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["report-2026.pdf", "invoice.png"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "File.RelativePath",
+    symbol: "FileRelativePath",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["scripts/run.ts", "docs/readme.md"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "File.SizeBytes",
     symbol: "FileSizeBytes",
     primitive: "Int",
@@ -3186,6 +4128,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "^[A-Z]{3}$",
     hasValidator: true,
     examples: ["USD", "EUR", "JPY"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Finance.ExchangeRate",
+    symbol: "FinanceExchangeRate",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["1.3542", "0.006712345"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -3233,6 +4194,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Finance.Percentage",
+    symbol: "FinancePercentage",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["6.375", "100", "0"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Finance.SignedMoney",
     symbol: "FinanceSignedMoney",
     primitive: "Int",
@@ -3243,6 +4223,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "",
     hasValidator: true,
     examples: ["-1250", "1000"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Finance.SignedPercentage",
+    symbol: "FinanceSignedPercentage",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["-2.5", "3.25", "0"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -3480,6 +4479,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Geo.PostalCode",
+    symbol: "GeoPostalCode",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["10001", "10001-1234", "M5V 2T6", "SW1A 1AA"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Geo.SubdivisionCode",
+    symbol: "GeoSubdivisionCode",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 6,
+    minLength: 4,
+    pattern: "^[A-Z]{2}-[A-Z0-9]{1,3}$",
+    hasValidator: true,
+    examples: ["US-NY", "CA-ON", "GB-ENG", "JP-13"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Git.ObjectID",
     symbol: "GitObjectID",
     primitive: "String",
@@ -3651,6 +4688,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Network.Host",
+    symbol: "NetworkHost",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["example.com", "localhost", "127.0.0.1", "2001:db8::1"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: true,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Network.IpAddress",
     symbol: "NetworkIpAddress",
     primitive: "String",
@@ -3661,6 +4717,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "^(((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)|([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$",
     hasValidator: true,
     examples: ["192.168.1.1"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Network.Origin",
+    symbol: "NetworkOrigin",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["https://example.com", "http://localhost:8080", "http://[::1]:3000"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -3784,6 +4859,82 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Payment.CardCvv",
+    symbol: "PaymentCardCvv",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["123", "1234"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Payment.CardLast4",
+    symbol: "PaymentCardLast4",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 4,
+    minLength: 4,
+    pattern: "^[0-9]{4}$",
+    hasValidator: true,
+    examples: ["4242", "0005"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Payment.CardNetwork",
+    symbol: "PaymentCardNetwork",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["visa", "mastercard", "amex", "discover"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: true,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Payment.CardNumber",
+    symbol: "PaymentCardNumber",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["4111111111111111", "378282246310005"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Temporal.CronExpression",
     symbol: "TemporalCronExpression",
     primitive: "String",
@@ -3833,6 +4984,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     hasValidator: true,
     examples: ["2025-01-01T12:00:00Z"],
     comparabilityClass: "temporal_instant",
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Temporal.DayOfMonth",
+    symbol: "TemporalDayOfMonth",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["1", "15", "31"],
+    comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
     reservedWords: [],
@@ -3993,6 +5163,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Temporal.MonthDay",
+    symbol: "TemporalMonthDay",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["--12-31", "--02-29", "--04-15"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Temporal.Months",
+    symbol: "TemporalMonths",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["12", "360", "0"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Temporal.Period",
     symbol: "TemporalPeriod",
     primitive: "String",
@@ -4088,6 +5296,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Temporal.SignedPeriod",
+    symbol: "TemporalSignedPeriod",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["-P60D", "P30D", "P1Y6M", "PT0S"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Temporal.Time",
     symbol: "TemporalTime",
     primitive: "String",
@@ -4145,6 +5372,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Temporal.YearMonth",
+    symbol: "TemporalYearMonth",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["2029-08", "2026-01"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Temporal.Years",
+    symbol: "TemporalYears",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["5", "30", "0"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Text.Markdown",
     symbol: "TextMarkdown",
     primitive: "String",
@@ -4162,6 +5427,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     reservedWordsCaseInsensitive: false,
     reservedWordsMatchPartial: false,
     largeText: true,
+  },
+  {
+    canonicalName: "Text.Regex",
+    symbol: "TextRegex",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["^[a-z]+$", "(?i)receipt|invoice"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
   },
   {
     canonicalName: "Text.Sql",

@@ -7,9 +7,13 @@ VALID_SCALARS = (
     "AI.TokenCount",
     "AgentSkill.Name",
     "Auth.JWT",
+    "Auth.OtpCode",
     "Auth.Password",
+    "Auth.TotpSecret",
     "Contact.Email",
+    "Contact.EmailMailbox",
     "Contact.PhoneNumber",
+    "Crypto.Base64",
     "Crypto.Ed25519SignatureBase64",
     "Crypto.PrefixedSHA256",
     "Crypto.RSAPrivateKey",
@@ -18,11 +22,16 @@ VALID_SCALARS = (
     "Design.Color",
     "Embedding.Vector",
     "File.MediaType",
+    "File.Name",
+    "File.RelativePath",
     "File.SizeBytes",
     "Finance.Currency",
+    "Finance.ExchangeRate",
     "Finance.MicroUSD",
     "Finance.Money",
+    "Finance.Percentage",
     "Finance.SignedMoney",
+    "Finance.SignedPercentage",
     "Generic.Boolean",
     "Generic.Count",
     "Generic.Decimal",
@@ -35,6 +44,8 @@ VALID_SCALARS = (
     "Generic.Text",
     "Geo.CountryCode",
     "Geo.Location",
+    "Geo.PostalCode",
+    "Geo.SubdivisionCode",
     "Git.ObjectID",
     "Git.PathPattern",
     "Identity.Name",
@@ -44,16 +55,23 @@ VALID_SCALARS = (
     "Localization.Locale",
     "Network.DnsLabel",
     "Network.DomainName",
+    "Network.Host",
     "Network.IpAddress",
+    "Network.Origin",
     "Network.Port",
     "Network.Uri",
     "Network.Url",
     "Ordering.Rank",
     "Pagination.Limit",
     "Pagination.Offset",
+    "Payment.CardCvv",
+    "Payment.CardLast4",
+    "Payment.CardNetwork",
+    "Payment.CardNumber",
     "Temporal.CronExpression",
     "Temporal.Date",
     "Temporal.DateTime",
+    "Temporal.DayOfMonth",
     "Temporal.Days",
     "Temporal.Duration",
     "Temporal.FractionalSeconds",
@@ -62,15 +80,21 @@ VALID_SCALARS = (
     "Temporal.Milliseconds",
     "Temporal.Minutes",
     "Temporal.Month",
+    "Temporal.MonthDay",
+    "Temporal.Months",
     "Temporal.Period",
     "Temporal.Quarter",
     "Temporal.QuarterYear",
     "Temporal.RecurrenceRule",
     "Temporal.Seconds",
+    "Temporal.SignedPeriod",
     "Temporal.Time",
     "Temporal.TimeZone",
     "Temporal.Year",
+    "Temporal.YearMonth",
+    "Temporal.Years",
     "Text.Markdown",
+    "Text.Regex",
     "Text.Sql",
     "Text.Utf16Offset",
     "Text.Utf8ByteOffset",
@@ -128,7 +152,25 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Auth.OtpCode": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Auth.Password": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Auth.TotpSecret": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -146,7 +188,25 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Contact.EmailMailbox": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Contact.PhoneNumber": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Crypto.Base64": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -227,6 +287,24 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "File.Name": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "File.RelativePath": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "File.SizeBytes": {
         "comparability_class": None,
         "is_sortable": True,
@@ -237,6 +315,15 @@ SCALAR_METADATA = {
         "large_text": False,
     },
     "Finance.Currency": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Finance.ExchangeRate": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -263,7 +350,25 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Finance.Percentage": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Finance.SignedMoney": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Finance.SignedPercentage": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -380,6 +485,24 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Geo.PostalCode": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Geo.SubdivisionCode": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Git.ObjectID": {
         "comparability_class": None,
         "is_sortable": True,
@@ -461,7 +584,25 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Network.Host": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": True,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Network.IpAddress": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Network.Origin": {
         "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
@@ -524,6 +665,42 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Payment.CardCvv": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Payment.CardLast4": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Payment.CardNetwork": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": True,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Payment.CardNumber": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Temporal.CronExpression": {
         "comparability_class": None,
         "is_sortable": True,
@@ -544,6 +721,15 @@ SCALAR_METADATA = {
     },
     "Temporal.DateTime": {
         "comparability_class": "temporal_instant",
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Temporal.DayOfMonth": {
+        "comparability_class": None,
         "is_sortable": True,
         "case_insensitive": False,
         "reserved_words": [],
@@ -623,6 +809,24 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Temporal.MonthDay": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Temporal.Months": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Temporal.Period": {
         "comparability_class": None,
         "is_sortable": True,
@@ -668,6 +872,15 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Temporal.SignedPeriod": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Temporal.Time": {
         "comparability_class": None,
         "is_sortable": True,
@@ -695,6 +908,24 @@ SCALAR_METADATA = {
         "reserved_words_match_partial": False,
         "large_text": False,
     },
+    "Temporal.YearMonth": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
+    "Temporal.Years": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
+    },
     "Text.Markdown": {
         "comparability_class": None,
         "is_sortable": True,
@@ -703,6 +934,15 @@ SCALAR_METADATA = {
         "reserved_words_case_insensitive": False,
         "reserved_words_match_partial": False,
         "large_text": True,
+    },
+    "Text.Regex": {
+        "comparability_class": None,
+        "is_sortable": True,
+        "case_insensitive": False,
+        "reserved_words": [],
+        "reserved_words_case_insensitive": False,
+        "reserved_words_match_partial": False,
+        "large_text": False,
     },
     "Text.Sql": {
         "comparability_class": None,
@@ -834,6 +1074,15 @@ def normalize_auth_jwt(value: str) -> str:
 def validate_auth_jwt(value: str) -> None:
     _native.validate("Auth.JWT", value)
 
+def parse_auth_otp_code(value: str) -> str:
+    return _native.parse("Auth.OtpCode", value)
+
+def normalize_auth_otp_code(value: str) -> str:
+    return _native.normalize("Auth.OtpCode", value)
+
+def validate_auth_otp_code(value: str) -> None:
+    _native.validate("Auth.OtpCode", value)
+
 def parse_auth_password(value: str) -> str:
     return _native.parse("Auth.Password", value)
 
@@ -842,6 +1091,15 @@ def normalize_auth_password(value: str) -> str:
 
 def validate_auth_password(value: str) -> None:
     _native.validate("Auth.Password", value)
+
+def parse_auth_totp_secret(value: str) -> str:
+    return _native.parse("Auth.TotpSecret", value)
+
+def normalize_auth_totp_secret(value: str) -> str:
+    return _native.normalize("Auth.TotpSecret", value)
+
+def validate_auth_totp_secret(value: str) -> None:
+    _native.validate("Auth.TotpSecret", value)
 
 def parse_contact_email(value: str) -> str:
     return _native.parse("Contact.Email", value)
@@ -852,6 +1110,15 @@ def normalize_contact_email(value: str) -> str:
 def validate_contact_email(value: str) -> None:
     _native.validate("Contact.Email", value)
 
+def parse_contact_email_mailbox(value: str) -> str:
+    return _native.parse("Contact.EmailMailbox", value)
+
+def normalize_contact_email_mailbox(value: str) -> str:
+    return _native.normalize("Contact.EmailMailbox", value)
+
+def validate_contact_email_mailbox(value: str) -> None:
+    _native.validate("Contact.EmailMailbox", value)
+
 def parse_contact_phone_number(value: str) -> str:
     return _native.parse("Contact.PhoneNumber", value)
 
@@ -860,6 +1127,15 @@ def normalize_contact_phone_number(value: str) -> str:
 
 def validate_contact_phone_number(value: str) -> None:
     _native.validate("Contact.PhoneNumber", value)
+
+def parse_crypto_base64(value: str) -> str:
+    return _native.parse("Crypto.Base64", value)
+
+def normalize_crypto_base64(value: str) -> str:
+    return _native.normalize("Crypto.Base64", value)
+
+def validate_crypto_base64(value: str) -> None:
+    _native.validate("Crypto.Base64", value)
 
 def parse_crypto_ed25519_signature_base64(value: str) -> str:
     return _native.parse("Crypto.Ed25519SignatureBase64", value)
@@ -933,6 +1209,24 @@ def normalize_file_media_type(value: str) -> str:
 def validate_file_media_type(value: str) -> None:
     _native.validate("File.MediaType", value)
 
+def parse_file_name(value: str) -> str:
+    return _native.parse("File.Name", value)
+
+def normalize_file_name(value: str) -> str:
+    return _native.normalize("File.Name", value)
+
+def validate_file_name(value: str) -> None:
+    _native.validate("File.Name", value)
+
+def parse_file_relative_path(value: str) -> str:
+    return _native.parse("File.RelativePath", value)
+
+def normalize_file_relative_path(value: str) -> str:
+    return _native.normalize("File.RelativePath", value)
+
+def validate_file_relative_path(value: str) -> None:
+    _native.validate("File.RelativePath", value)
+
 def parse_file_size_bytes(value: str) -> str:
     return _native.parse("File.SizeBytes", value)
 
@@ -950,6 +1244,15 @@ def normalize_finance_currency(value: str) -> str:
 
 def validate_finance_currency(value: str) -> None:
     _native.validate("Finance.Currency", value)
+
+def parse_finance_exchange_rate(value: str) -> str:
+    return _native.parse("Finance.ExchangeRate", value)
+
+def normalize_finance_exchange_rate(value: str) -> str:
+    return _native.normalize("Finance.ExchangeRate", value)
+
+def validate_finance_exchange_rate(value: str) -> None:
+    _native.validate("Finance.ExchangeRate", value)
 
 def parse_finance_micro_usd(value: str) -> str:
     return _native.parse("Finance.MicroUSD", value)
@@ -969,6 +1272,15 @@ def normalize_finance_money(value: str) -> str:
 def validate_finance_money(value: str) -> None:
     _native.validate("Finance.Money", value)
 
+def parse_finance_percentage(value: str) -> str:
+    return _native.parse("Finance.Percentage", value)
+
+def normalize_finance_percentage(value: str) -> str:
+    return _native.normalize("Finance.Percentage", value)
+
+def validate_finance_percentage(value: str) -> None:
+    _native.validate("Finance.Percentage", value)
+
 def parse_finance_signed_money(value: str) -> str:
     return _native.parse("Finance.SignedMoney", value)
 
@@ -977,6 +1289,15 @@ def normalize_finance_signed_money(value: str) -> str:
 
 def validate_finance_signed_money(value: str) -> None:
     _native.validate("Finance.SignedMoney", value)
+
+def parse_finance_signed_percentage(value: str) -> str:
+    return _native.parse("Finance.SignedPercentage", value)
+
+def normalize_finance_signed_percentage(value: str) -> str:
+    return _native.normalize("Finance.SignedPercentage", value)
+
+def validate_finance_signed_percentage(value: str) -> None:
+    _native.validate("Finance.SignedPercentage", value)
 
 def parse_generic_boolean(value: str) -> str:
     return _native.parse("Generic.Boolean", value)
@@ -1086,6 +1407,24 @@ def normalize_geo_location(value: str) -> str:
 def validate_geo_location(value: str) -> None:
     _native.validate("Geo.Location", value)
 
+def parse_geo_postal_code(value: str) -> str:
+    return _native.parse("Geo.PostalCode", value)
+
+def normalize_geo_postal_code(value: str) -> str:
+    return _native.normalize("Geo.PostalCode", value)
+
+def validate_geo_postal_code(value: str) -> None:
+    _native.validate("Geo.PostalCode", value)
+
+def parse_geo_subdivision_code(value: str) -> str:
+    return _native.parse("Geo.SubdivisionCode", value)
+
+def normalize_geo_subdivision_code(value: str) -> str:
+    return _native.normalize("Geo.SubdivisionCode", value)
+
+def validate_geo_subdivision_code(value: str) -> None:
+    _native.validate("Geo.SubdivisionCode", value)
+
 def parse_git_object_id(value: str) -> str:
     return _native.parse("Git.ObjectID", value)
 
@@ -1167,6 +1506,15 @@ def normalize_network_domain_name(value: str) -> str:
 def validate_network_domain_name(value: str) -> None:
     _native.validate("Network.DomainName", value)
 
+def parse_network_host(value: str) -> str:
+    return _native.parse("Network.Host", value)
+
+def normalize_network_host(value: str) -> str:
+    return _native.normalize("Network.Host", value)
+
+def validate_network_host(value: str) -> None:
+    _native.validate("Network.Host", value)
+
 def parse_network_ip_address(value: str) -> str:
     return _native.parse("Network.IpAddress", value)
 
@@ -1175,6 +1523,15 @@ def normalize_network_ip_address(value: str) -> str:
 
 def validate_network_ip_address(value: str) -> None:
     _native.validate("Network.IpAddress", value)
+
+def parse_network_origin(value: str) -> str:
+    return _native.parse("Network.Origin", value)
+
+def normalize_network_origin(value: str) -> str:
+    return _native.normalize("Network.Origin", value)
+
+def validate_network_origin(value: str) -> None:
+    _native.validate("Network.Origin", value)
 
 def parse_network_port(value: str) -> str:
     return _native.parse("Network.Port", value)
@@ -1230,6 +1587,42 @@ def normalize_pagination_offset(value: str) -> str:
 def validate_pagination_offset(value: str) -> None:
     _native.validate("Pagination.Offset", value)
 
+def parse_payment_card_cvv(value: str) -> str:
+    return _native.parse("Payment.CardCvv", value)
+
+def normalize_payment_card_cvv(value: str) -> str:
+    return _native.normalize("Payment.CardCvv", value)
+
+def validate_payment_card_cvv(value: str) -> None:
+    _native.validate("Payment.CardCvv", value)
+
+def parse_payment_card_last4(value: str) -> str:
+    return _native.parse("Payment.CardLast4", value)
+
+def normalize_payment_card_last4(value: str) -> str:
+    return _native.normalize("Payment.CardLast4", value)
+
+def validate_payment_card_last4(value: str) -> None:
+    _native.validate("Payment.CardLast4", value)
+
+def parse_payment_card_network(value: str) -> str:
+    return _native.parse("Payment.CardNetwork", value)
+
+def normalize_payment_card_network(value: str) -> str:
+    return _native.normalize("Payment.CardNetwork", value)
+
+def validate_payment_card_network(value: str) -> None:
+    _native.validate("Payment.CardNetwork", value)
+
+def parse_payment_card_number(value: str) -> str:
+    return _native.parse("Payment.CardNumber", value)
+
+def normalize_payment_card_number(value: str) -> str:
+    return _native.normalize("Payment.CardNumber", value)
+
+def validate_payment_card_number(value: str) -> None:
+    _native.validate("Payment.CardNumber", value)
+
 def parse_temporal_cron_expression(value: str) -> str:
     return _native.parse("Temporal.CronExpression", value)
 
@@ -1256,6 +1649,15 @@ def normalize_temporal_date_time(value: str) -> str:
 
 def validate_temporal_date_time(value: str) -> None:
     _native.validate("Temporal.DateTime", value)
+
+def parse_temporal_day_of_month(value: str) -> str:
+    return _native.parse("Temporal.DayOfMonth", value)
+
+def normalize_temporal_day_of_month(value: str) -> str:
+    return _native.normalize("Temporal.DayOfMonth", value)
+
+def validate_temporal_day_of_month(value: str) -> None:
+    _native.validate("Temporal.DayOfMonth", value)
 
 def parse_temporal_days(value: str) -> str:
     return _native.parse("Temporal.Days", value)
@@ -1329,6 +1731,24 @@ def normalize_temporal_month(value: str) -> str:
 def validate_temporal_month(value: str) -> None:
     _native.validate("Temporal.Month", value)
 
+def parse_temporal_month_day(value: str) -> str:
+    return _native.parse("Temporal.MonthDay", value)
+
+def normalize_temporal_month_day(value: str) -> str:
+    return _native.normalize("Temporal.MonthDay", value)
+
+def validate_temporal_month_day(value: str) -> None:
+    _native.validate("Temporal.MonthDay", value)
+
+def parse_temporal_months(value: str) -> str:
+    return _native.parse("Temporal.Months", value)
+
+def normalize_temporal_months(value: str) -> str:
+    return _native.normalize("Temporal.Months", value)
+
+def validate_temporal_months(value: str) -> None:
+    _native.validate("Temporal.Months", value)
+
 def parse_temporal_period(value: str) -> str:
     return _native.parse("Temporal.Period", value)
 
@@ -1374,6 +1794,15 @@ def normalize_temporal_seconds(value: str) -> str:
 def validate_temporal_seconds(value: str) -> None:
     _native.validate("Temporal.Seconds", value)
 
+def parse_temporal_signed_period(value: str) -> str:
+    return _native.parse("Temporal.SignedPeriod", value)
+
+def normalize_temporal_signed_period(value: str) -> str:
+    return _native.normalize("Temporal.SignedPeriod", value)
+
+def validate_temporal_signed_period(value: str) -> None:
+    _native.validate("Temporal.SignedPeriod", value)
+
 def parse_temporal_time(value: str) -> str:
     return _native.parse("Temporal.Time", value)
 
@@ -1401,6 +1830,24 @@ def normalize_temporal_year(value: str) -> str:
 def validate_temporal_year(value: str) -> None:
     _native.validate("Temporal.Year", value)
 
+def parse_temporal_year_month(value: str) -> str:
+    return _native.parse("Temporal.YearMonth", value)
+
+def normalize_temporal_year_month(value: str) -> str:
+    return _native.normalize("Temporal.YearMonth", value)
+
+def validate_temporal_year_month(value: str) -> None:
+    _native.validate("Temporal.YearMonth", value)
+
+def parse_temporal_years(value: str) -> str:
+    return _native.parse("Temporal.Years", value)
+
+def normalize_temporal_years(value: str) -> str:
+    return _native.normalize("Temporal.Years", value)
+
+def validate_temporal_years(value: str) -> None:
+    _native.validate("Temporal.Years", value)
+
 def parse_text_markdown(value: str) -> str:
     return _native.parse("Text.Markdown", value)
 
@@ -1409,6 +1856,15 @@ def normalize_text_markdown(value: str) -> str:
 
 def validate_text_markdown(value: str) -> None:
     _native.validate("Text.Markdown", value)
+
+def parse_text_regex(value: str) -> str:
+    return _native.parse("Text.Regex", value)
+
+def normalize_text_regex(value: str) -> str:
+    return _native.normalize("Text.Regex", value)
+
+def validate_text_regex(value: str) -> None:
+    _native.validate("Text.Regex", value)
 
 def parse_text_sql(value: str) -> str:
     return _native.parse("Text.Sql", value)
