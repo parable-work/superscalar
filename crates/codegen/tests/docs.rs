@@ -27,7 +27,7 @@ fn full_registry_writes_one_page_per_scalar_plus_index() {
 
     let report = docs::write(registry, &config, &vectors, &out).expect("write docs");
 
-    assert_eq!(report.pages, 59, "one page per registered scalar");
+    assert_eq!(report.pages, 73, "one page per registered scalar");
     assert_eq!(report.pages, registry.len());
     let mut files: Vec<String> = fs::read_dir(&out)
         .expect("read out dir")
@@ -40,14 +40,14 @@ fn full_registry_writes_one_page_per_scalar_plus_index() {
         })
         .collect();
     files.sort();
-    assert_eq!(files.len(), 60, "pages plus index.md");
+    assert_eq!(files.len(), 74, "pages plus index.md");
     assert!(files.contains(&"index.md".to_string()));
     assert!(files.contains(&"contact-email.md".to_string()));
     assert!(files.contains(&"crypto-rsa-private-key.md".to_string()));
 
     let email = fs::read_to_string(out.join("contact-email.md")).expect("page");
     assert!(email.starts_with(
-        "---\ntitle: Contact.Email\ndescription: \"An email address\"\nsidebar:\n  order: 4\n---\n"
+        "---\ntitle: Contact.Email\ndescription: \"An email address\"\nsidebar:\n  order: 5\n---\n"
     ));
     assert!(email.contains("| Canonical name | `Contact.Email` |"));
     assert!(email.contains("| Namespace | Contact |"));
@@ -103,6 +103,7 @@ fn full_registry_writes_one_page_per_scalar_plus_index() {
     // Prose from the registry renders literally: emphasis and raw-HTML
     // characters are escaped outside code spans, code spans keep their text.
     let size = fs::read_to_string(out.join("file-size-bytes.md")).expect("page");
+    assert!(size.contains("| TypeScript | `number` branded as `FileSizeBytes` |"));
     assert!(size.contains("Number.MAX\\_SAFE\\_INTEGER"));
     let slug = fs::read_to_string(out.join("identity-slug.md")).expect("page");
     assert!(slug.contains("| Pattern | `^[a-z0-9]+(?:[-_][a-z0-9]+)*$` |"));
@@ -130,7 +131,7 @@ fn full_registry_writes_one_page_per_scalar_plus_index() {
             "index links {slug}"
         );
     }
-    assert_eq!(index.matches("](/superscalar/reference/").count(), 59);
+    assert_eq!(index.matches("](/superscalar/reference/").count(), 73);
 
     // The corpus documents every built-in scalar today, so the check is clean.
     assert_eq!(docs::check(registry, &vectors), Vec::<String>::new());
@@ -203,7 +204,7 @@ impl Extension for Acme {
 fn check_fails_a_scalar_with_no_vectors_or_no_description() {
     let config = common::config();
     let registry = Registry::assemble(&[&Acme]);
-    assert_eq!(registry.len(), 61);
+    assert_eq!(registry.len(), 75);
     let vectors = docs::load_vectors(&config).expect("vectors");
 
     let problems = docs::check(&registry, &vectors);
@@ -249,7 +250,7 @@ fn check_fails_a_scalar_with_no_vectors_or_no_description() {
     // Pages are still written for the assembled registry, with the owner named.
     let out = temp_dir("acme-pages");
     let report = docs::write(&registry, &config, &merged, &out).expect("write");
-    assert_eq!(report.pages, 61);
+    assert_eq!(report.pages, 75);
     let widget = fs::read_to_string(out.join("acme-widget.md")).expect("page");
     assert!(widget.contains("| Owner | acme |"));
     assert!(widget.contains("| Canonical name | `Acme.Widget` |"));

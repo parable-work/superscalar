@@ -29,6 +29,7 @@ npx napi build --platform --release --manifest-path ../../crates/napi/Cargo.toml
 # (dist/esm), and the browser and workerd builds (dist/browser, dist/workerd):
 # the same passes as build:ts.
 npx tsc -p tsconfig.json
+npx tsc --ignoreConfig --noEmit --strict --skipLibCheck test/number-brands.ts
 npx tsc -p tsconfig.esm.json
 node scripts/fix-esm-extensions.mjs
 npx tsc -p tsconfig.browser.json

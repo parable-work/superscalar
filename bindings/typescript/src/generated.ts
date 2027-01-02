@@ -55,11 +55,14 @@ export function flatScalarName(canonicalName: string): string {
  * identity: every call into the core passes it.
  */
 export const VALID_SCALARS: readonly string[] = [
+  "AI.TokenCount",
   "AgentSkill.Name",
   "Auth.JWT",
   "Auth.Password",
   "Contact.Email",
   "Contact.PhoneNumber",
+  "Crypto.Ed25519SignatureBase64",
+  "Crypto.PrefixedSHA256",
   "Crypto.RSAPrivateKey",
   "Crypto.RSAPublicKey",
   "Crypto.SHA256",
@@ -68,11 +71,14 @@ export const VALID_SCALARS: readonly string[] = [
   "File.MediaType",
   "File.SizeBytes",
   "Finance.Currency",
+  "Finance.MicroUSD",
   "Finance.Money",
   "Finance.SignedMoney",
   "Generic.Boolean",
+  "Generic.Count",
   "Generic.Decimal",
   "Generic.Float64",
+  "Generic.Fraction",
   "Generic.Int64",
   "Generic.JSON",
   "Generic.Probability",
@@ -80,6 +86,7 @@ export const VALID_SCALARS: readonly string[] = [
   "Generic.Text",
   "Geo.CountryCode",
   "Geo.Location",
+  "Git.ObjectID",
   "Git.PathPattern",
   "Identity.Name",
   "Identity.Slug",
@@ -93,11 +100,14 @@ export const VALID_SCALARS: readonly string[] = [
   "Network.Uri",
   "Network.Url",
   "Ordering.Rank",
+  "Pagination.Limit",
+  "Pagination.Offset",
   "Temporal.CronExpression",
   "Temporal.Date",
   "Temporal.DateTime",
   "Temporal.Days",
   "Temporal.Duration",
+  "Temporal.FractionalSeconds",
   "Temporal.Hours",
   "Temporal.LocalDateTime",
   "Temporal.Milliseconds",
@@ -113,6 +123,10 @@ export const VALID_SCALARS: readonly string[] = [
   "Temporal.Year",
   "Text.Markdown",
   "Text.Sql",
+  "Text.Utf16Offset",
+  "Text.Utf8ByteOffset",
+  "Version.MSIX",
+  "Version.Revision",
   "Version.SemVer",
 ];
 
@@ -219,6 +233,50 @@ function validateJSONValueWithBackend(scalar: string, value: unknown): ScalarVal
   } catch (error) {
     return [false, [validationErrorFromLenient(scalarErrorFromUnknown(error))]];
   }
+}
+
+export type AITokenCount = number & { readonly __brand: "AI.TokenCount" };
+function convertAITokenCountValue(value: unknown | null): AITokenCount | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as AITokenCount;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as AITokenCount;
+}
+export function parseAITokenCount(value: unknown): AITokenCount | null {
+  return convertAITokenCountValue(coerceValue("AI.TokenCount", value));
+}
+export function normalizeAITokenCount(value: unknown): AITokenCount | null {
+  return convertAITokenCountValue(coerceValue("AI.TokenCount", value));
+}
+export function parseAITokenCountStrict(value: string): AITokenCount {
+  const parsed = convertAITokenCountValue(backend.parse("AI.TokenCount", value));
+  if (parsed === null) {
+    throw new Error("invalid AI.TokenCount");
+  }
+  return parsed;
+}
+export function normalizeAITokenCountStrict(value: string): AITokenCount {
+  const normalized = convertAITokenCountValue(backend.normalize("AI.TokenCount", value));
+  if (normalized === null) {
+    throw new Error("invalid AI.TokenCount");
+  }
+  return normalized;
+}
+export function validateAITokenCount(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("AI.TokenCount", value);
 }
 
 export type AgentSkillName = string & { readonly __brand: "AgentSkill.Name" };
@@ -379,6 +437,70 @@ export function normalizeContactPhoneNumberStrict(value: string): ContactPhoneNu
 }
 export function validateContactPhoneNumber(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Contact.PhoneNumber", value);
+}
+
+export type CryptoEd25519SignatureBase64 = string & { readonly __brand: "Crypto.Ed25519SignatureBase64" };
+function convertCryptoEd25519SignatureBase64Value(value: unknown | null): CryptoEd25519SignatureBase64 | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as CryptoEd25519SignatureBase64;
+}
+export function parseCryptoEd25519SignatureBase64(value: unknown): CryptoEd25519SignatureBase64 | null {
+  return convertCryptoEd25519SignatureBase64Value(coerceValue("Crypto.Ed25519SignatureBase64", value));
+}
+export function normalizeCryptoEd25519SignatureBase64(value: unknown): CryptoEd25519SignatureBase64 | null {
+  return convertCryptoEd25519SignatureBase64Value(coerceValue("Crypto.Ed25519SignatureBase64", value));
+}
+export function parseCryptoEd25519SignatureBase64Strict(value: string): CryptoEd25519SignatureBase64 {
+  const parsed = convertCryptoEd25519SignatureBase64Value(backend.parse("Crypto.Ed25519SignatureBase64", value));
+  if (parsed === null) {
+    throw new Error("invalid Crypto.Ed25519SignatureBase64");
+  }
+  return parsed;
+}
+export function normalizeCryptoEd25519SignatureBase64Strict(value: string): CryptoEd25519SignatureBase64 {
+  const normalized = convertCryptoEd25519SignatureBase64Value(backend.normalize("Crypto.Ed25519SignatureBase64", value));
+  if (normalized === null) {
+    throw new Error("invalid Crypto.Ed25519SignatureBase64");
+  }
+  return normalized;
+}
+export function validateCryptoEd25519SignatureBase64(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Crypto.Ed25519SignatureBase64", value);
+}
+
+export type CryptoPrefixedSHA256 = string & { readonly __brand: "Crypto.PrefixedSHA256" };
+function convertCryptoPrefixedSHA256Value(value: unknown | null): CryptoPrefixedSHA256 | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as CryptoPrefixedSHA256;
+}
+export function parseCryptoPrefixedSHA256(value: unknown): CryptoPrefixedSHA256 | null {
+  return convertCryptoPrefixedSHA256Value(coerceValue("Crypto.PrefixedSHA256", value));
+}
+export function normalizeCryptoPrefixedSHA256(value: unknown): CryptoPrefixedSHA256 | null {
+  return convertCryptoPrefixedSHA256Value(coerceValue("Crypto.PrefixedSHA256", value));
+}
+export function parseCryptoPrefixedSHA256Strict(value: string): CryptoPrefixedSHA256 {
+  const parsed = convertCryptoPrefixedSHA256Value(backend.parse("Crypto.PrefixedSHA256", value));
+  if (parsed === null) {
+    throw new Error("invalid Crypto.PrefixedSHA256");
+  }
+  return parsed;
+}
+export function normalizeCryptoPrefixedSHA256Strict(value: string): CryptoPrefixedSHA256 {
+  const normalized = convertCryptoPrefixedSHA256Value(backend.normalize("Crypto.PrefixedSHA256", value));
+  if (normalized === null) {
+    throw new Error("invalid Crypto.PrefixedSHA256");
+  }
+  return normalized;
+}
+export function validateCryptoPrefixedSHA256(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Crypto.PrefixedSHA256", value);
 }
 
 export type CryptoRSAPrivateKey = string & { readonly __brand: "Crypto.RSAPrivateKey" };
@@ -583,7 +705,7 @@ export function validateFileMediaType(value: unknown | null | undefined): Scalar
   return validateWithBackend("File.MediaType", value);
 }
 
-export type FileSizeBytes = number;
+export type FileSizeBytes = number & { readonly __brand: "File.SizeBytes" };
 function convertFileSizeBytesValue(value: unknown | null): FileSizeBytes | null {
   if (value === null || value === undefined) {
     return null;
@@ -659,7 +781,51 @@ export function validateFinanceCurrency(value: unknown | null | undefined): Scal
   return validateWithBackend("Finance.Currency", value);
 }
 
-export type FinanceMoney = number;
+export type FinanceMicroUSD = number & { readonly __brand: "Finance.MicroUSD" };
+function convertFinanceMicroUSDValue(value: unknown | null): FinanceMicroUSD | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as FinanceMicroUSD;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as FinanceMicroUSD;
+}
+export function parseFinanceMicroUSD(value: unknown): FinanceMicroUSD | null {
+  return convertFinanceMicroUSDValue(coerceValue("Finance.MicroUSD", value));
+}
+export function normalizeFinanceMicroUSD(value: unknown): FinanceMicroUSD | null {
+  return convertFinanceMicroUSDValue(coerceValue("Finance.MicroUSD", value));
+}
+export function parseFinanceMicroUSDStrict(value: string): FinanceMicroUSD {
+  const parsed = convertFinanceMicroUSDValue(backend.parse("Finance.MicroUSD", value));
+  if (parsed === null) {
+    throw new Error("invalid Finance.MicroUSD");
+  }
+  return parsed;
+}
+export function normalizeFinanceMicroUSDStrict(value: string): FinanceMicroUSD {
+  const normalized = convertFinanceMicroUSDValue(backend.normalize("Finance.MicroUSD", value));
+  if (normalized === null) {
+    throw new Error("invalid Finance.MicroUSD");
+  }
+  return normalized;
+}
+export function validateFinanceMicroUSD(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Finance.MicroUSD", value);
+}
+
+export type FinanceMoney = number & { readonly __brand: "Finance.Money" };
 function convertFinanceMoneyValue(value: unknown | null): FinanceMoney | null {
   if (value === null || value === undefined) {
     return null;
@@ -703,7 +869,7 @@ export function validateFinanceMoney(value: unknown | null | undefined): ScalarV
   return validateWithBackend("Finance.Money", value);
 }
 
-export type FinanceSignedMoney = number;
+export type FinanceSignedMoney = number & { readonly __brand: "Finance.SignedMoney" };
 function convertFinanceSignedMoneyValue(value: unknown | null): FinanceSignedMoney | null {
   if (value === null || value === undefined) {
     return null;
@@ -779,6 +945,50 @@ export function validateGenericBoolean(value: unknown | null | undefined): Scala
   return validateWithBackend("Generic.Boolean", value);
 }
 
+export type GenericCount = number & { readonly __brand: "Generic.Count" };
+function convertGenericCountValue(value: unknown | null): GenericCount | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as GenericCount;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as GenericCount;
+}
+export function parseGenericCount(value: unknown): GenericCount | null {
+  return convertGenericCountValue(coerceValue("Generic.Count", value));
+}
+export function normalizeGenericCount(value: unknown): GenericCount | null {
+  return convertGenericCountValue(coerceValue("Generic.Count", value));
+}
+export function parseGenericCountStrict(value: string): GenericCount {
+  const parsed = convertGenericCountValue(backend.parse("Generic.Count", value));
+  if (parsed === null) {
+    throw new Error("invalid Generic.Count");
+  }
+  return parsed;
+}
+export function normalizeGenericCountStrict(value: string): GenericCount {
+  const normalized = convertGenericCountValue(backend.normalize("Generic.Count", value));
+  if (normalized === null) {
+    throw new Error("invalid Generic.Count");
+  }
+  return normalized;
+}
+export function validateGenericCount(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Generic.Count", value);
+}
+
 export type GenericDecimal = string & { readonly __brand: "Generic.Decimal" };
 function convertGenericDecimalValue(value: unknown | null): GenericDecimal | null {
   if (value === null || value === undefined) {
@@ -811,7 +1021,7 @@ export function validateGenericDecimal(value: unknown | null | undefined): Scala
   return validateWithBackend("Generic.Decimal", value);
 }
 
-export type GenericFloat64 = number;
+export type GenericFloat64 = number & { readonly __brand: "Generic.Float64" };
 function convertGenericFloat64Value(value: unknown | null): GenericFloat64 | null {
   if (value === null || value === undefined) {
     return null;
@@ -855,7 +1065,51 @@ export function validateGenericFloat64(value: unknown | null | undefined): Scala
   return validateWithBackend("Generic.Float64", value);
 }
 
-export type GenericInt64 = number;
+export type GenericFraction = number & { readonly __brand: "Generic.Fraction" };
+function convertGenericFractionValue(value: unknown | null): GenericFraction | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as GenericFraction;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as GenericFraction;
+}
+export function parseGenericFraction(value: unknown): GenericFraction | null {
+  return convertGenericFractionValue(coerceValue("Generic.Fraction", value));
+}
+export function normalizeGenericFraction(value: unknown): GenericFraction | null {
+  return convertGenericFractionValue(coerceValue("Generic.Fraction", value));
+}
+export function parseGenericFractionStrict(value: string): GenericFraction {
+  const parsed = convertGenericFractionValue(backend.parse("Generic.Fraction", value));
+  if (parsed === null) {
+    throw new Error("invalid Generic.Fraction");
+  }
+  return parsed;
+}
+export function normalizeGenericFractionStrict(value: string): GenericFraction {
+  const normalized = convertGenericFractionValue(backend.normalize("Generic.Fraction", value));
+  if (normalized === null) {
+    throw new Error("invalid Generic.Fraction");
+  }
+  return normalized;
+}
+export function validateGenericFraction(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Generic.Fraction", value);
+}
+
+export type GenericInt64 = number & { readonly __brand: "Generic.Int64" };
 function convertGenericInt64Value(value: unknown | null): GenericInt64 | null {
   if (value === null || value === undefined) {
     return null;
@@ -940,7 +1194,7 @@ export function validateGenericJSON(value: unknown | null | undefined): ScalarVa
   return validateJSONValueWithBackend("Generic.JSON", value);
 }
 
-export type GenericProbability = number;
+export type GenericProbability = number & { readonly __brand: "Generic.Probability" };
 function convertGenericProbabilityValue(value: unknown | null): GenericProbability | null {
   if (value === null || value === undefined) {
     return null;
@@ -1124,6 +1378,38 @@ export function normalizeGeoLocationStrict(value: string): GeoLocation {
 }
 export function validateGeoLocation(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Geo.Location", value);
+}
+
+export type GitObjectID = string & { readonly __brand: "Git.ObjectID" };
+function convertGitObjectIDValue(value: unknown | null): GitObjectID | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as GitObjectID;
+}
+export function parseGitObjectID(value: unknown): GitObjectID | null {
+  return convertGitObjectIDValue(coerceValue("Git.ObjectID", value));
+}
+export function normalizeGitObjectID(value: unknown): GitObjectID | null {
+  return convertGitObjectIDValue(coerceValue("Git.ObjectID", value));
+}
+export function parseGitObjectIDStrict(value: string): GitObjectID {
+  const parsed = convertGitObjectIDValue(backend.parse("Git.ObjectID", value));
+  if (parsed === null) {
+    throw new Error("invalid Git.ObjectID");
+  }
+  return parsed;
+}
+export function normalizeGitObjectIDStrict(value: string): GitObjectID {
+  const normalized = convertGitObjectIDValue(backend.normalize("Git.ObjectID", value));
+  if (normalized === null) {
+    throw new Error("invalid Git.ObjectID");
+  }
+  return normalized;
+}
+export function validateGitObjectID(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Git.ObjectID", value);
 }
 
 export type GitPathPattern = string & { readonly __brand: "Git.PathPattern" };
@@ -1414,7 +1700,7 @@ export function validateNetworkIpAddress(value: unknown | null | undefined): Sca
   return validateWithBackend("Network.IpAddress", value);
 }
 
-export type NetworkPort = number;
+export type NetworkPort = number & { readonly __brand: "Network.Port" };
 function convertNetworkPortValue(value: unknown | null): NetworkPort | null {
   if (value === null || value === undefined) {
     return null;
@@ -1522,7 +1808,7 @@ export function validateNetworkUrl(value: unknown | null | undefined): ScalarVal
   return validateWithBackend("Network.Url", value);
 }
 
-export type OrderingRank = number;
+export type OrderingRank = number & { readonly __brand: "Ordering.Rank" };
 function convertOrderingRankValue(value: unknown | null): OrderingRank | null {
   if (value === null || value === undefined) {
     return null;
@@ -1564,6 +1850,94 @@ export function normalizeOrderingRankStrict(value: string): OrderingRank {
 }
 export function validateOrderingRank(value: unknown | null | undefined): ScalarValidationResult {
   return validateWithBackend("Ordering.Rank", value);
+}
+
+export type PaginationLimit = number & { readonly __brand: "Pagination.Limit" };
+function convertPaginationLimitValue(value: unknown | null): PaginationLimit | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as PaginationLimit;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as PaginationLimit;
+}
+export function parsePaginationLimit(value: unknown): PaginationLimit | null {
+  return convertPaginationLimitValue(coerceValue("Pagination.Limit", value));
+}
+export function normalizePaginationLimit(value: unknown): PaginationLimit | null {
+  return convertPaginationLimitValue(coerceValue("Pagination.Limit", value));
+}
+export function parsePaginationLimitStrict(value: string): PaginationLimit {
+  const parsed = convertPaginationLimitValue(backend.parse("Pagination.Limit", value));
+  if (parsed === null) {
+    throw new Error("invalid Pagination.Limit");
+  }
+  return parsed;
+}
+export function normalizePaginationLimitStrict(value: string): PaginationLimit {
+  const normalized = convertPaginationLimitValue(backend.normalize("Pagination.Limit", value));
+  if (normalized === null) {
+    throw new Error("invalid Pagination.Limit");
+  }
+  return normalized;
+}
+export function validatePaginationLimit(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Pagination.Limit", value);
+}
+
+export type PaginationOffset = number & { readonly __brand: "Pagination.Offset" };
+function convertPaginationOffsetValue(value: unknown | null): PaginationOffset | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as PaginationOffset;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as PaginationOffset;
+}
+export function parsePaginationOffset(value: unknown): PaginationOffset | null {
+  return convertPaginationOffsetValue(coerceValue("Pagination.Offset", value));
+}
+export function normalizePaginationOffset(value: unknown): PaginationOffset | null {
+  return convertPaginationOffsetValue(coerceValue("Pagination.Offset", value));
+}
+export function parsePaginationOffsetStrict(value: string): PaginationOffset {
+  const parsed = convertPaginationOffsetValue(backend.parse("Pagination.Offset", value));
+  if (parsed === null) {
+    throw new Error("invalid Pagination.Offset");
+  }
+  return parsed;
+}
+export function normalizePaginationOffsetStrict(value: string): PaginationOffset {
+  const normalized = convertPaginationOffsetValue(backend.normalize("Pagination.Offset", value));
+  if (normalized === null) {
+    throw new Error("invalid Pagination.Offset");
+  }
+  return normalized;
+}
+export function validatePaginationOffset(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Pagination.Offset", value);
 }
 
 export type TemporalCronExpression = string & { readonly __brand: "Temporal.CronExpression" };
@@ -1669,7 +2043,7 @@ export function validateTemporalDateTime(value: unknown | null | undefined): Sca
   return validateWithBackend("Temporal.DateTime", value);
 }
 
-export type TemporalDays = number;
+export type TemporalDays = number & { readonly __brand: "Temporal.Days" };
 function convertTemporalDaysValue(value: unknown | null): TemporalDays | null {
   if (value === null || value === undefined) {
     return null;
@@ -1745,7 +2119,51 @@ export function validateTemporalDuration(value: unknown | null | undefined): Sca
   return validateWithBackend("Temporal.Duration", value);
 }
 
-export type TemporalHours = number;
+export type TemporalFractionalSeconds = number & { readonly __brand: "Temporal.FractionalSeconds" };
+function convertTemporalFractionalSecondsValue(value: unknown | null): TemporalFractionalSeconds | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TemporalFractionalSeconds;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TemporalFractionalSeconds;
+}
+export function parseTemporalFractionalSeconds(value: unknown): TemporalFractionalSeconds | null {
+  return convertTemporalFractionalSecondsValue(coerceValue("Temporal.FractionalSeconds", value));
+}
+export function normalizeTemporalFractionalSeconds(value: unknown): TemporalFractionalSeconds | null {
+  return convertTemporalFractionalSecondsValue(coerceValue("Temporal.FractionalSeconds", value));
+}
+export function parseTemporalFractionalSecondsStrict(value: string): TemporalFractionalSeconds {
+  const parsed = convertTemporalFractionalSecondsValue(backend.parse("Temporal.FractionalSeconds", value));
+  if (parsed === null) {
+    throw new Error("invalid Temporal.FractionalSeconds");
+  }
+  return parsed;
+}
+export function normalizeTemporalFractionalSecondsStrict(value: string): TemporalFractionalSeconds {
+  const normalized = convertTemporalFractionalSecondsValue(backend.normalize("Temporal.FractionalSeconds", value));
+  if (normalized === null) {
+    throw new Error("invalid Temporal.FractionalSeconds");
+  }
+  return normalized;
+}
+export function validateTemporalFractionalSeconds(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Temporal.FractionalSeconds", value);
+}
+
+export type TemporalHours = number & { readonly __brand: "Temporal.Hours" };
 function convertTemporalHoursValue(value: unknown | null): TemporalHours | null {
   if (value === null || value === undefined) {
     return null;
@@ -1821,7 +2239,7 @@ export function validateTemporalLocalDateTime(value: unknown | null | undefined)
   return validateWithBackend("Temporal.LocalDateTime", value);
 }
 
-export type TemporalMilliseconds = number;
+export type TemporalMilliseconds = number & { readonly __brand: "Temporal.Milliseconds" };
 function convertTemporalMillisecondsValue(value: unknown | null): TemporalMilliseconds | null {
   if (value === null || value === undefined) {
     return null;
@@ -1865,7 +2283,7 @@ export function validateTemporalMilliseconds(value: unknown | null | undefined):
   return validateWithBackend("Temporal.Milliseconds", value);
 }
 
-export type TemporalMinutes = number;
+export type TemporalMinutes = number & { readonly __brand: "Temporal.Minutes" };
 function convertTemporalMinutesValue(value: unknown | null): TemporalMinutes | null {
   if (value === null || value === undefined) {
     return null;
@@ -2069,7 +2487,7 @@ export function validateTemporalRecurrenceRule(value: unknown | null | undefined
   return validateWithBackend("Temporal.RecurrenceRule", value);
 }
 
-export type TemporalSeconds = number;
+export type TemporalSeconds = number & { readonly __brand: "Temporal.Seconds" };
 function convertTemporalSecondsValue(value: unknown | null): TemporalSeconds | null {
   if (value === null || value === undefined) {
     return null;
@@ -2273,6 +2691,170 @@ export function validateTextSql(value: unknown | null | undefined): ScalarValida
   return validateWithBackend("Text.Sql", value);
 }
 
+export type TextUtf16Offset = number & { readonly __brand: "Text.Utf16Offset" };
+function convertTextUtf16OffsetValue(value: unknown | null): TextUtf16Offset | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TextUtf16Offset;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TextUtf16Offset;
+}
+export function parseTextUtf16Offset(value: unknown): TextUtf16Offset | null {
+  return convertTextUtf16OffsetValue(coerceValue("Text.Utf16Offset", value));
+}
+export function normalizeTextUtf16Offset(value: unknown): TextUtf16Offset | null {
+  return convertTextUtf16OffsetValue(coerceValue("Text.Utf16Offset", value));
+}
+export function parseTextUtf16OffsetStrict(value: string): TextUtf16Offset {
+  const parsed = convertTextUtf16OffsetValue(backend.parse("Text.Utf16Offset", value));
+  if (parsed === null) {
+    throw new Error("invalid Text.Utf16Offset");
+  }
+  return parsed;
+}
+export function normalizeTextUtf16OffsetStrict(value: string): TextUtf16Offset {
+  const normalized = convertTextUtf16OffsetValue(backend.normalize("Text.Utf16Offset", value));
+  if (normalized === null) {
+    throw new Error("invalid Text.Utf16Offset");
+  }
+  return normalized;
+}
+export function validateTextUtf16Offset(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Text.Utf16Offset", value);
+}
+
+export type TextUtf8ByteOffset = number & { readonly __brand: "Text.Utf8ByteOffset" };
+function convertTextUtf8ByteOffsetValue(value: unknown | null): TextUtf8ByteOffset | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as TextUtf8ByteOffset;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as TextUtf8ByteOffset;
+}
+export function parseTextUtf8ByteOffset(value: unknown): TextUtf8ByteOffset | null {
+  return convertTextUtf8ByteOffsetValue(coerceValue("Text.Utf8ByteOffset", value));
+}
+export function normalizeTextUtf8ByteOffset(value: unknown): TextUtf8ByteOffset | null {
+  return convertTextUtf8ByteOffsetValue(coerceValue("Text.Utf8ByteOffset", value));
+}
+export function parseTextUtf8ByteOffsetStrict(value: string): TextUtf8ByteOffset {
+  const parsed = convertTextUtf8ByteOffsetValue(backend.parse("Text.Utf8ByteOffset", value));
+  if (parsed === null) {
+    throw new Error("invalid Text.Utf8ByteOffset");
+  }
+  return parsed;
+}
+export function normalizeTextUtf8ByteOffsetStrict(value: string): TextUtf8ByteOffset {
+  const normalized = convertTextUtf8ByteOffsetValue(backend.normalize("Text.Utf8ByteOffset", value));
+  if (normalized === null) {
+    throw new Error("invalid Text.Utf8ByteOffset");
+  }
+  return normalized;
+}
+export function validateTextUtf8ByteOffset(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Text.Utf8ByteOffset", value);
+}
+
+export type VersionMSIX = string & { readonly __brand: "Version.MSIX" };
+function convertVersionMSIXValue(value: unknown | null): VersionMSIX | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  return value as VersionMSIX;
+}
+export function parseVersionMSIX(value: unknown): VersionMSIX | null {
+  return convertVersionMSIXValue(coerceValue("Version.MSIX", value));
+}
+export function normalizeVersionMSIX(value: unknown): VersionMSIX | null {
+  return convertVersionMSIXValue(coerceValue("Version.MSIX", value));
+}
+export function parseVersionMSIXStrict(value: string): VersionMSIX {
+  const parsed = convertVersionMSIXValue(backend.parse("Version.MSIX", value));
+  if (parsed === null) {
+    throw new Error("invalid Version.MSIX");
+  }
+  return parsed;
+}
+export function normalizeVersionMSIXStrict(value: string): VersionMSIX {
+  const normalized = convertVersionMSIXValue(backend.normalize("Version.MSIX", value));
+  if (normalized === null) {
+    throw new Error("invalid Version.MSIX");
+  }
+  return normalized;
+}
+export function validateVersionMSIX(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Version.MSIX", value);
+}
+
+export type VersionRevision = number & { readonly __brand: "Version.Revision" };
+function convertVersionRevisionValue(value: unknown | null): VersionRevision | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  // The lenient path already decodes a JSON number; the strict path hands back
+  // the core's canonical text, which must become the number this type declares.
+  if (typeof value === "number") {
+    return value as VersionRevision;
+  }
+  if (typeof value !== "string") {
+    return null;
+  }
+  const parsed = Number(value);
+  if (value.trim() === "" || !Number.isFinite(parsed)) {
+    return null;
+  }
+  return parsed as VersionRevision;
+}
+export function parseVersionRevision(value: unknown): VersionRevision | null {
+  return convertVersionRevisionValue(coerceValue("Version.Revision", value));
+}
+export function normalizeVersionRevision(value: unknown): VersionRevision | null {
+  return convertVersionRevisionValue(coerceValue("Version.Revision", value));
+}
+export function parseVersionRevisionStrict(value: string): VersionRevision {
+  const parsed = convertVersionRevisionValue(backend.parse("Version.Revision", value));
+  if (parsed === null) {
+    throw new Error("invalid Version.Revision");
+  }
+  return parsed;
+}
+export function normalizeVersionRevisionStrict(value: string): VersionRevision {
+  const normalized = convertVersionRevisionValue(backend.normalize("Version.Revision", value));
+  if (normalized === null) {
+    throw new Error("invalid Version.Revision");
+  }
+  return normalized;
+}
+export function validateVersionRevision(value: unknown | null | undefined): ScalarValidationResult {
+  return validateWithBackend("Version.Revision", value);
+}
+
 export type VersionSemVer = string & { readonly __brand: "Version.SemVer" };
 function convertVersionSemVerValue(value: unknown | null): VersionSemVer | null {
   if (value === null || value === undefined) {
@@ -2308,6 +2890,25 @@ export function validateVersionSemVer(value: unknown | null | undefined): Scalar
 
 
 export const SCALAR_METADATA: ScalarMetadata[] = [
+  {
+    canonicalName: "AI.TokenCount",
+    symbol: "AITokenCount",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
   {
     canonicalName: "AgentSkill.Name",
     symbol: "AgentSkillName",
@@ -2395,6 +2996,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "^\\+[1-9]\\d{1,14}$",
     hasValidator: true,
     examples: ["+14155552671"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Crypto.Ed25519SignatureBase64",
+    symbol: "CryptoEd25519SignatureBase64",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 88,
+    minLength: 88,
+    pattern: "^[A-Za-z0-9+/]{85}[AQgw]==$",
+    hasValidator: true,
+    examples: ["AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==", "/////////////////////////////////////////////////////////////////////////////////////w=="],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Crypto.PrefixedSHA256",
+    symbol: "CryptoPrefixedSHA256",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 71,
+    minLength: 71,
+    pattern: "^sha256:[0-9a-f]{64}$",
+    hasValidator: true,
+    examples: ["sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -2556,6 +3195,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Finance.MicroUSD",
+    symbol: "FinanceMicroUSD",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["-9007199254740991", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Finance.Money",
     symbol: "FinanceMoney",
     primitive: "Int",
@@ -2613,6 +3271,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Generic.Count",
+    symbol: "GenericCount",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Generic.Decimal",
     symbol: "GenericDecimal",
     primitive: "String",
@@ -2642,6 +3319,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "",
     hasValidator: true,
     examples: ["3.5", "-0.25"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Generic.Fraction",
+    symbol: "GenericFraction",
+    primitive: "Float",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0.25", "0"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -2777,6 +3473,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     examples: ["{\"lat\":37.7749,\"lon\":-122.4194}"],
     comparabilityClass: null,
     isSortable: false,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Git.ObjectID",
+    symbol: "GitObjectID",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 64,
+    minLength: 40,
+    pattern: "^[0-9a-f]{40}([0-9a-f]{24})?$",
+    hasValidator: true,
+    examples: ["0123456789abcdef0123456789abcdef01234567", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"],
+    comparabilityClass: null,
+    isSortable: true,
     caseInsensitive: false,
     reservedWords: [],
     reservedWordsCaseInsensitive: false,
@@ -3031,6 +3746,44 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     largeText: false,
   },
   {
+    canonicalName: "Pagination.Limit",
+    symbol: "PaginationLimit",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["1", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Pagination.Offset",
+    symbol: "PaginationOffset",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
     canonicalName: "Temporal.CronExpression",
     symbol: "TemporalCronExpression",
     primitive: "String",
@@ -3117,6 +3870,25 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     pattern: "^(\\d+(\\.\\d+)?(ns|us|µs|ms|s|m|h))+$",
     hasValidator: true,
     examples: ["30s"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Temporal.FractionalSeconds",
+    symbol: "TemporalFractionalSeconds",
+    primitive: "Float",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0.001", "431.2"],
     comparabilityClass: null,
     isSortable: true,
     caseInsensitive: false,
@@ -3409,6 +4181,82 @@ export const SCALAR_METADATA: ScalarMetadata[] = [
     reservedWordsCaseInsensitive: false,
     reservedWordsMatchPartial: false,
     largeText: true,
+  },
+  {
+    canonicalName: "Text.Utf16Offset",
+    symbol: "TextUtf16Offset",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Text.Utf8ByteOffset",
+    symbol: "TextUtf8ByteOffset",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Version.MSIX",
+    symbol: "VersionMSIX",
+    primitive: "String",
+    tsType: "string",
+    format: "",
+    maxLength: 23,
+    minLength: 7,
+    pattern: "^(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])([.](0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}$",
+    hasValidator: true,
+    examples: ["0.0.0.0", "65535.0.0.0"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
+  },
+  {
+    canonicalName: "Version.Revision",
+    symbol: "VersionRevision",
+    primitive: "Int",
+    tsType: "number",
+    format: "",
+    maxLength: 0,
+    minLength: 0,
+    pattern: "",
+    hasValidator: true,
+    examples: ["0", "42"],
+    comparabilityClass: null,
+    isSortable: true,
+    caseInsensitive: false,
+    reservedWords: [],
+    reservedWordsCaseInsensitive: false,
+    reservedWordsMatchPartial: false,
+    largeText: false,
   },
   {
     canonicalName: "Version.SemVer",

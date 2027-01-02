@@ -75,74 +75,91 @@ func (p ScalarPattern) MatchString(value string) bool {
 // Canonical scalar names, one constant per registry entry. A scalar's name is
 // its identity: every call into the core passes it.
 const (
-	scalarNameAgentSkillName         = "AgentSkill.Name"
-	scalarNameAuthJWT                = "Auth.JWT"
-	scalarNameAuthPassword           = "Auth.Password"
-	scalarNameContactEmail           = "Contact.Email"
-	scalarNameContactPhoneNumber     = "Contact.PhoneNumber"
-	scalarNameCryptoRSAPrivateKey    = "Crypto.RSAPrivateKey"
-	scalarNameCryptoRSAPublicKey     = "Crypto.RSAPublicKey"
-	scalarNameCryptoSHA256           = "Crypto.SHA256"
-	scalarNameDesignColor            = "Design.Color"
-	scalarNameEmbeddingVector        = "Embedding.Vector"
-	scalarNameFileMediaType          = "File.MediaType"
-	scalarNameFileSizeBytes          = "File.SizeBytes"
-	scalarNameFinanceCurrency        = "Finance.Currency"
-	scalarNameFinanceMoney           = "Finance.Money"
-	scalarNameFinanceSignedMoney     = "Finance.SignedMoney"
-	scalarNameGenericBoolean         = "Generic.Boolean"
-	scalarNameGenericDecimal         = "Generic.Decimal"
-	scalarNameGenericFloat64         = "Generic.Float64"
-	scalarNameGenericInt64           = "Generic.Int64"
-	scalarNameGenericJSON            = "Generic.JSON"
-	scalarNameGenericProbability     = "Generic.Probability"
-	scalarNameGenericStringMap       = "Generic.StringMap"
-	scalarNameGenericText            = "Generic.Text"
-	scalarNameGeoCountryCode         = "Geo.CountryCode"
-	scalarNameGeoLocation            = "Geo.Location"
-	scalarNameGitPathPattern         = "Git.PathPattern"
-	scalarNameIdentityName           = "Identity.Name"
-	scalarNameIdentitySlug           = "Identity.Slug"
-	scalarNameIdentityUUID           = "Identity.UUID"
-	scalarNameIdentityUserID         = "Identity.UserID"
-	scalarNameLocalizationLocale     = "Localization.Locale"
-	scalarNameNetworkDnsLabel        = "Network.DnsLabel"
-	scalarNameNetworkDomainName      = "Network.DomainName"
-	scalarNameNetworkIpAddress       = "Network.IpAddress"
-	scalarNameNetworkPort            = "Network.Port"
-	scalarNameNetworkUri             = "Network.Uri"
-	scalarNameNetworkUrl             = "Network.Url"
-	scalarNameOrderingRank           = "Ordering.Rank"
-	scalarNameTemporalCronExpression = "Temporal.CronExpression"
-	scalarNameTemporalDate           = "Temporal.Date"
-	scalarNameTemporalDateTime       = "Temporal.DateTime"
-	scalarNameTemporalDays           = "Temporal.Days"
-	scalarNameTemporalDuration       = "Temporal.Duration"
-	scalarNameTemporalHours          = "Temporal.Hours"
-	scalarNameTemporalLocalDateTime  = "Temporal.LocalDateTime"
-	scalarNameTemporalMilliseconds   = "Temporal.Milliseconds"
-	scalarNameTemporalMinutes        = "Temporal.Minutes"
-	scalarNameTemporalMonth          = "Temporal.Month"
-	scalarNameTemporalPeriod         = "Temporal.Period"
-	scalarNameTemporalQuarter        = "Temporal.Quarter"
-	scalarNameTemporalQuarterYear    = "Temporal.QuarterYear"
-	scalarNameTemporalRecurrenceRule = "Temporal.RecurrenceRule"
-	scalarNameTemporalSeconds        = "Temporal.Seconds"
-	scalarNameTemporalTime           = "Temporal.Time"
-	scalarNameTemporalTimeZone       = "Temporal.TimeZone"
-	scalarNameTemporalYear           = "Temporal.Year"
-	scalarNameTextMarkdown           = "Text.Markdown"
-	scalarNameTextSql                = "Text.Sql"
-	scalarNameVersionSemVer          = "Version.SemVer"
+	scalarNameAITokenCount                 = "AI.TokenCount"
+	scalarNameAgentSkillName               = "AgentSkill.Name"
+	scalarNameAuthJWT                      = "Auth.JWT"
+	scalarNameAuthPassword                 = "Auth.Password"
+	scalarNameContactEmail                 = "Contact.Email"
+	scalarNameContactPhoneNumber           = "Contact.PhoneNumber"
+	scalarNameCryptoEd25519SignatureBase64 = "Crypto.Ed25519SignatureBase64"
+	scalarNameCryptoPrefixedSHA256         = "Crypto.PrefixedSHA256"
+	scalarNameCryptoRSAPrivateKey          = "Crypto.RSAPrivateKey"
+	scalarNameCryptoRSAPublicKey           = "Crypto.RSAPublicKey"
+	scalarNameCryptoSHA256                 = "Crypto.SHA256"
+	scalarNameDesignColor                  = "Design.Color"
+	scalarNameEmbeddingVector              = "Embedding.Vector"
+	scalarNameFileMediaType                = "File.MediaType"
+	scalarNameFileSizeBytes                = "File.SizeBytes"
+	scalarNameFinanceCurrency              = "Finance.Currency"
+	scalarNameFinanceMicroUSD              = "Finance.MicroUSD"
+	scalarNameFinanceMoney                 = "Finance.Money"
+	scalarNameFinanceSignedMoney           = "Finance.SignedMoney"
+	scalarNameGenericBoolean               = "Generic.Boolean"
+	scalarNameGenericCount                 = "Generic.Count"
+	scalarNameGenericDecimal               = "Generic.Decimal"
+	scalarNameGenericFloat64               = "Generic.Float64"
+	scalarNameGenericFraction              = "Generic.Fraction"
+	scalarNameGenericInt64                 = "Generic.Int64"
+	scalarNameGenericJSON                  = "Generic.JSON"
+	scalarNameGenericProbability           = "Generic.Probability"
+	scalarNameGenericStringMap             = "Generic.StringMap"
+	scalarNameGenericText                  = "Generic.Text"
+	scalarNameGeoCountryCode               = "Geo.CountryCode"
+	scalarNameGeoLocation                  = "Geo.Location"
+	scalarNameGitObjectID                  = "Git.ObjectID"
+	scalarNameGitPathPattern               = "Git.PathPattern"
+	scalarNameIdentityName                 = "Identity.Name"
+	scalarNameIdentitySlug                 = "Identity.Slug"
+	scalarNameIdentityUUID                 = "Identity.UUID"
+	scalarNameIdentityUserID               = "Identity.UserID"
+	scalarNameLocalizationLocale           = "Localization.Locale"
+	scalarNameNetworkDnsLabel              = "Network.DnsLabel"
+	scalarNameNetworkDomainName            = "Network.DomainName"
+	scalarNameNetworkIpAddress             = "Network.IpAddress"
+	scalarNameNetworkPort                  = "Network.Port"
+	scalarNameNetworkUri                   = "Network.Uri"
+	scalarNameNetworkUrl                   = "Network.Url"
+	scalarNameOrderingRank                 = "Ordering.Rank"
+	scalarNamePaginationLimit              = "Pagination.Limit"
+	scalarNamePaginationOffset             = "Pagination.Offset"
+	scalarNameTemporalCronExpression       = "Temporal.CronExpression"
+	scalarNameTemporalDate                 = "Temporal.Date"
+	scalarNameTemporalDateTime             = "Temporal.DateTime"
+	scalarNameTemporalDays                 = "Temporal.Days"
+	scalarNameTemporalDuration             = "Temporal.Duration"
+	scalarNameTemporalFractionalSeconds    = "Temporal.FractionalSeconds"
+	scalarNameTemporalHours                = "Temporal.Hours"
+	scalarNameTemporalLocalDateTime        = "Temporal.LocalDateTime"
+	scalarNameTemporalMilliseconds         = "Temporal.Milliseconds"
+	scalarNameTemporalMinutes              = "Temporal.Minutes"
+	scalarNameTemporalMonth                = "Temporal.Month"
+	scalarNameTemporalPeriod               = "Temporal.Period"
+	scalarNameTemporalQuarter              = "Temporal.Quarter"
+	scalarNameTemporalQuarterYear          = "Temporal.QuarterYear"
+	scalarNameTemporalRecurrenceRule       = "Temporal.RecurrenceRule"
+	scalarNameTemporalSeconds              = "Temporal.Seconds"
+	scalarNameTemporalTime                 = "Temporal.Time"
+	scalarNameTemporalTimeZone             = "Temporal.TimeZone"
+	scalarNameTemporalYear                 = "Temporal.Year"
+	scalarNameTextMarkdown                 = "Text.Markdown"
+	scalarNameTextSql                      = "Text.Sql"
+	scalarNameTextUtf16Offset              = "Text.Utf16Offset"
+	scalarNameTextUtf8ByteOffset           = "Text.Utf8ByteOffset"
+	scalarNameVersionMSIX                  = "Version.MSIX"
+	scalarNameVersionRevision              = "Version.Revision"
+	scalarNameVersionSemVer                = "Version.SemVer"
 )
 
 // VALID_SCALARS lists every canonical scalar name in the registry, sorted.
 var VALID_SCALARS = []string{
+	string("AI.TokenCount"),
 	string("AgentSkill.Name"),
 	string("Auth.JWT"),
 	string("Auth.Password"),
 	string("Contact.Email"),
 	string("Contact.PhoneNumber"),
+	string("Crypto.Ed25519SignatureBase64"),
+	string("Crypto.PrefixedSHA256"),
 	string("Crypto.RSAPrivateKey"),
 	string("Crypto.RSAPublicKey"),
 	string("Crypto.SHA256"),
@@ -151,11 +168,14 @@ var VALID_SCALARS = []string{
 	string("File.MediaType"),
 	string("File.SizeBytes"),
 	string("Finance.Currency"),
+	string("Finance.MicroUSD"),
 	string("Finance.Money"),
 	string("Finance.SignedMoney"),
 	string("Generic.Boolean"),
+	string("Generic.Count"),
 	string("Generic.Decimal"),
 	string("Generic.Float64"),
+	string("Generic.Fraction"),
 	string("Generic.Int64"),
 	string("Generic.JSON"),
 	string("Generic.Probability"),
@@ -163,6 +183,7 @@ var VALID_SCALARS = []string{
 	string("Generic.Text"),
 	string("Geo.CountryCode"),
 	string("Geo.Location"),
+	string("Git.ObjectID"),
 	string("Git.PathPattern"),
 	string("Identity.Name"),
 	string("Identity.Slug"),
@@ -176,11 +197,14 @@ var VALID_SCALARS = []string{
 	string("Network.Uri"),
 	string("Network.Url"),
 	string("Ordering.Rank"),
+	string("Pagination.Limit"),
+	string("Pagination.Offset"),
 	string("Temporal.CronExpression"),
 	string("Temporal.Date"),
 	string("Temporal.DateTime"),
 	string("Temporal.Days"),
 	string("Temporal.Duration"),
+	string("Temporal.FractionalSeconds"),
 	string("Temporal.Hours"),
 	string("Temporal.LocalDateTime"),
 	string("Temporal.Milliseconds"),
@@ -196,6 +220,10 @@ var VALID_SCALARS = []string{
 	string("Temporal.Year"),
 	string("Text.Markdown"),
 	string("Text.Sql"),
+	string("Text.Utf16Offset"),
+	string("Text.Utf8ByteOffset"),
+	string("Version.MSIX"),
+	string("Version.Revision"),
 	string("Version.SemVer"),
 }
 
@@ -206,6 +234,9 @@ var validScalarsMap = func() map[string]struct{} {
 	}
 	return m
 }()
+
+// AI.TokenCount - "Number of tokens processed by a model"
+type AITokenCount int64
 
 // AgentSkill.Name - "Portable Agent Skills directory and frontmatter name"
 type AgentSkillName string
@@ -221,6 +252,12 @@ type ContactEmail string
 
 // Contact.PhoneNumber - "Phone number in E.164 format"
 type ContactPhoneNumber string
+
+// Crypto.Ed25519SignatureBase64 - "Ed25519 signature in padded standard Base64"
+type CryptoEd25519SignatureBase64 string
+
+// Crypto.PrefixedSHA256 - "Algorithm-prefixed SHA-256 digest"
+type CryptoPrefixedSHA256 string
 
 // Crypto.RSAPrivateKey - "RSA private key in PEM format"
 type CryptoRSAPrivateKey string
@@ -246,6 +283,9 @@ type FileSizeBytes int64
 // Finance.Currency - "ISO 4217 alphabetic currency code active on List One (e.g., USD, EUR, JPY)"
 type FinanceCurrency string
 
+// Finance.MicroUSD - "Signed amount in millionths of a US dollar"
+type FinanceMicroUSD int64
+
 // Finance.Money - "Monetary amount in smallest currency unit (e.g., cents for USD)"
 type FinanceMoney int64
 
@@ -255,11 +295,17 @@ type FinanceSignedMoney int64
 // Generic.Boolean - "True or false"
 type GenericBoolean bool
 
+// Generic.Count - "Nonnegative count of items"
+type GenericCount int64
+
 // Generic.Decimal - "Exact decimal number in plain notation, carried as a string"
 type GenericDecimal string
 
 // Generic.Float64 - "A finite 64-bit floating-point number"
 type GenericFloat64 float64
+
+// Generic.Fraction - "Fraction of a whole from zero to one inclusive"
+type GenericFraction float64
 
 // Generic.Int64 - "Signed 64-bit integer; range bounded by JavaScript's safe-integer ceiling."
 type GenericInt64 int64
@@ -284,6 +330,9 @@ type GeoLocation struct {
 	Lat float64 `json:"lat"`
 	Lon float64 `json:"lon"`
 }
+
+// Git.ObjectID - "Full hexadecimal Git object identifier"
+type GitObjectID string
 
 // Git.PathPattern - "Repository-rooted, case-sensitive gitignore-style path pattern"
 type GitPathPattern string
@@ -324,6 +373,12 @@ type NetworkUrl string
 // Ordering.Rank - "Positive JavaScript-safe ordering rank"
 type OrderingRank int64
 
+// Pagination.Limit - "Positive page size"
+type PaginationLimit int64
+
+// Pagination.Offset - "Zero-based pagination offset"
+type PaginationOffset int64
+
 // Temporal.CronExpression - "Standard 5-field cron expression for scheduling"
 type TemporalCronExpression string
 
@@ -338,6 +393,9 @@ type TemporalDays int64
 
 // Temporal.Duration - "Duration for timeouts and intervals"
 type TemporalDuration time.Duration
+
+// Temporal.FractionalSeconds - "Finite elapsed seconds with optional fractional precision"
+type TemporalFractionalSeconds float64
 
 // Temporal.Hours - "Signed integer count of hours: an amount of elapsed time, never a point in time."
 type TemporalHours int64
@@ -384,10 +442,52 @@ type TextMarkdown string
 // Text.Sql - "SQL text"
 type TextSql string
 
+// Text.Utf16Offset - "Zero-based UTF-16 code unit offset"
+type TextUtf16Offset int64
+
+// Text.Utf8ByteOffset - "Zero-based UTF-8 byte offset"
+type TextUtf8ByteOffset int64
+
+// Version.MSIX - "Four-component MSIX package version"
+type VersionMSIX string
+
+// Version.Revision - "Nonnegative revision number"
+type VersionRevision int64
+
 // Version.SemVer - "Canonical Semantic Versioning 2.0.0 value"
 type VersionSemVer string
 
 var SCALAR_METADATA = []ScalarMetadata{
+	{
+		CanonicalName:                "AI.TokenCount",
+		Symbol:                       "AITokenCount",
+		Primitive:                    "Int",
+		Description:                  "Number of tokens processed by a model",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
 	{
 		CanonicalName:                "AgentSkill.Name",
 		Symbol:                       "AgentSkillName",
@@ -530,6 +630,66 @@ var SCALAR_METADATA = []ScalarMetadata{
 		HasCustomValidate:            true,
 		HasValidator:                 true,
 		Examples:                     []string{"+14155552671"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Crypto.Ed25519SignatureBase64",
+		Symbol:                       "CryptoEd25519SignatureBase64",
+		Primitive:                    "String",
+		Description:                  "Ed25519 signature in padded standard Base64",
+		TypeScriptType:               "string",
+		PythonType:                   "str",
+		RustType:                     "String",
+		GoType:                       "string",
+		SQLType:                      "VARCHAR(88)",
+		JSONSchemaType:               "string",
+		Format:                       "",
+		MaxLength:                    88,
+		MinLength:                    88,
+		Maximum:                      nil,
+		Minimum:                      nil,
+		Pattern:                      "^[A-Za-z0-9+/]{85}[AQgw]==$",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==", "/////////////////////////////////////////////////////////////////////////////////////w=="},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Crypto.PrefixedSHA256",
+		Symbol:                       "CryptoPrefixedSHA256",
+		Primitive:                    "String",
+		Description:                  "Algorithm-prefixed SHA-256 digest",
+		TypeScriptType:               "string",
+		PythonType:                   "str",
+		RustType:                     "String",
+		GoType:                       "string",
+		SQLType:                      "VARCHAR(71)",
+		JSONSchemaType:               "string",
+		Format:                       "",
+		MaxLength:                    71,
+		MinLength:                    71,
+		Maximum:                      nil,
+		Minimum:                      nil,
+		Pattern:                      "^sha256:[0-9a-f]{64}$",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"},
 		ComparabilityClass:           "",
 		IsSortable:                   true,
 		CaseInsensitive:              false,
@@ -779,6 +939,36 @@ var SCALAR_METADATA = []ScalarMetadata{
 		LargeText:                    false,
 	},
 	{
+		CanonicalName:                "Finance.MicroUSD",
+		Symbol:                       "FinanceMicroUSD",
+		Primitive:                    "Int",
+		Description:                  "Signed amount in millionths of a US dollar",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(-9007199254740991),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"-9007199254740991", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
 		CanonicalName:                "Finance.Money",
 		Symbol:                       "FinanceMoney",
 		Primitive:                    "Int",
@@ -869,6 +1059,36 @@ var SCALAR_METADATA = []ScalarMetadata{
 		LargeText:                    false,
 	},
 	{
+		CanonicalName:                "Generic.Count",
+		Symbol:                       "GenericCount",
+		Primitive:                    "Int",
+		Description:                  "Nonnegative count of items",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
 		CanonicalName:                "Generic.Decimal",
 		Symbol:                       "GenericDecimal",
 		Primitive:                    "String",
@@ -920,6 +1140,36 @@ var SCALAR_METADATA = []ScalarMetadata{
 		HasCustomValidate:            false,
 		HasValidator:                 true,
 		Examples:                     []string{"3.5", "-0.25"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Generic.Fraction",
+		Symbol:                       "GenericFraction",
+		Primitive:                    "Float",
+		Description:                  "Fraction of a whole from zero to one inclusive",
+		TypeScriptType:               "number",
+		PythonType:                   "float",
+		RustType:                     "f64",
+		GoType:                       "float64",
+		SQLType:                      "DOUBLE PRECISION",
+		JSONSchemaType:               "number",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(1),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0.25", "0"},
 		ComparabilityClass:           "",
 		IsSortable:                   true,
 		CaseInsensitive:              false,
@@ -1132,6 +1382,36 @@ var SCALAR_METADATA = []ScalarMetadata{
 		Examples:                     []string{"{\"lat\":37.7749,\"lon\":-122.4194}"},
 		ComparabilityClass:           "",
 		IsSortable:                   false,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Git.ObjectID",
+		Symbol:                       "GitObjectID",
+		Primitive:                    "String",
+		Description:                  "Full hexadecimal Git object identifier",
+		TypeScriptType:               "string",
+		PythonType:                   "str",
+		RustType:                     "String",
+		GoType:                       "string",
+		SQLType:                      "VARCHAR(64)",
+		JSONSchemaType:               "string",
+		Format:                       "",
+		MaxLength:                    64,
+		MinLength:                    40,
+		Maximum:                      nil,
+		Minimum:                      nil,
+		Pattern:                      "^[0-9a-f]{40}([0-9a-f]{24})?$",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0123456789abcdef0123456789abcdef01234567", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
 		CaseInsensitive:              false,
 		ReservedWords:                []string{},
 		ReservedWordsCaseInsensitive: false,
@@ -1529,6 +1809,66 @@ var SCALAR_METADATA = []ScalarMetadata{
 		LargeText:                    false,
 	},
 	{
+		CanonicalName:                "Pagination.Limit",
+		Symbol:                       "PaginationLimit",
+		Primitive:                    "Int",
+		Description:                  "Positive page size",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(1),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"1", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Pagination.Offset",
+		Symbol:                       "PaginationOffset",
+		Primitive:                    "Int",
+		Description:                  "Zero-based pagination offset",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
 		CanonicalName:                "Temporal.CronExpression",
 		Symbol:                       "TemporalCronExpression",
 		Primitive:                    "String",
@@ -1670,6 +2010,36 @@ var SCALAR_METADATA = []ScalarMetadata{
 		HasCustomValidate:            true,
 		HasValidator:                 true,
 		Examples:                     []string{"30s"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Temporal.FractionalSeconds",
+		Symbol:                       "TemporalFractionalSeconds",
+		Primitive:                    "Float",
+		Description:                  "Finite elapsed seconds with optional fractional precision",
+		TypeScriptType:               "number",
+		PythonType:                   "float",
+		RustType:                     "f64",
+		GoType:                       "float64",
+		SQLType:                      "DOUBLE PRECISION",
+		JSONSchemaType:               "number",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      nil,
+		Minimum:                      nil,
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0.001", "431.2"},
 		ComparabilityClass:           "",
 		IsSortable:                   true,
 		CaseInsensitive:              false,
@@ -2129,6 +2499,126 @@ var SCALAR_METADATA = []ScalarMetadata{
 		LargeText:                    true,
 	},
 	{
+		CanonicalName:                "Text.Utf16Offset",
+		Symbol:                       "TextUtf16Offset",
+		Primitive:                    "Int",
+		Description:                  "Zero-based UTF-16 code unit offset",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Text.Utf8ByteOffset",
+		Symbol:                       "TextUtf8ByteOffset",
+		Primitive:                    "Int",
+		Description:                  "Zero-based UTF-8 byte offset",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Version.MSIX",
+		Symbol:                       "VersionMSIX",
+		Primitive:                    "String",
+		Description:                  "Four-component MSIX package version",
+		TypeScriptType:               "string",
+		PythonType:                   "str",
+		RustType:                     "String",
+		GoType:                       "string",
+		SQLType:                      "VARCHAR(23)",
+		JSONSchemaType:               "string",
+		Format:                       "",
+		MaxLength:                    23,
+		MinLength:                    7,
+		Maximum:                      nil,
+		Minimum:                      nil,
+		Pattern:                      "^(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])([.](0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}$",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0.0.0.0", "65535.0.0.0"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
+		CanonicalName:                "Version.Revision",
+		Symbol:                       "VersionRevision",
+		Primitive:                    "Int",
+		Description:                  "Nonnegative revision number",
+		TypeScriptType:               "number",
+		PythonType:                   "int",
+		RustType:                     "i64",
+		GoType:                       "int64",
+		SQLType:                      "BIGINT",
+		JSONSchemaType:               "integer",
+		Format:                       "",
+		MaxLength:                    0,
+		MinLength:                    0,
+		Maximum:                      scalarInt64Ptr(9007199254740991),
+		Minimum:                      scalarInt64Ptr(0),
+		Pattern:                      "",
+		HasCustomNormalize:           false,
+		HasCustomParse:               false,
+		HasCustomValidate:            false,
+		HasValidator:                 true,
+		Examples:                     []string{"0", "42"},
+		ComparabilityClass:           "",
+		IsSortable:                   true,
+		CaseInsensitive:              false,
+		ReservedWords:                []string{},
+		ReservedWordsCaseInsensitive: false,
+		ReservedWordsMatchPartial:    false,
+		LargeText:                    false,
+	},
+	{
 		CanonicalName:                "Version.SemVer",
 		Symbol:                       "VersionSemVer",
 		Primitive:                    "String",
@@ -2262,6 +2752,8 @@ func patternForCanonical(canonical string) string {
 var AgentSkillNamePattern = ScalarPattern(patternForCanonical("AgentSkill.Name"))
 var AuthJWTPattern = ScalarPattern(patternForCanonical("Auth.JWT"))
 var ContactPhoneNumberPattern = ScalarPattern(patternForCanonical("Contact.PhoneNumber"))
+var CryptoEd25519SignatureBase64Pattern = ScalarPattern(patternForCanonical("Crypto.Ed25519SignatureBase64"))
+var CryptoPrefixedSHA256Pattern = ScalarPattern(patternForCanonical("Crypto.PrefixedSHA256"))
 var CryptoRSAPrivateKeyPattern = ScalarPattern(patternForCanonical("Crypto.RSAPrivateKey"))
 var CryptoRSAPublicKeyPattern = ScalarPattern(patternForCanonical("Crypto.RSAPublicKey"))
 var CryptoSHA256Pattern = ScalarPattern(patternForCanonical("Crypto.SHA256"))
@@ -2269,6 +2761,7 @@ var DesignColorPattern = ScalarPattern(patternForCanonical("Design.Color"))
 var FinanceCurrencyPattern = ScalarPattern(patternForCanonical("Finance.Currency"))
 var GenericDecimalPattern = ScalarPattern(patternForCanonical("Generic.Decimal"))
 var GeoCountryCodePattern = ScalarPattern(patternForCanonical("Geo.CountryCode"))
+var GitObjectIDPattern = ScalarPattern(patternForCanonical("Git.ObjectID"))
 var GitPathPatternPattern = ScalarPattern(patternForCanonical("Git.PathPattern"))
 var IdentitySlugPattern = ScalarPattern(patternForCanonical("Identity.Slug"))
 var IdentityUUIDPattern = ScalarPattern(patternForCanonical("Identity.UUID"))
@@ -2288,6 +2781,7 @@ var TemporalTimeZonePattern = ScalarPattern(patternForCanonical("Temporal.TimeZo
 var TemporalYearPattern = ScalarPattern(patternForCanonical("Temporal.Year"))
 var TextMarkdownPattern = ScalarPattern(patternForCanonical("Text.Markdown"))
 var TextSqlPattern = ScalarPattern(patternForCanonical("Text.Sql"))
+var VersionMSIXPattern = ScalarPattern(patternForCanonical("Version.MSIX"))
 var VersionSemVerPattern = ScalarPattern(patternForCanonical("Version.SemVer"))
 
 func validationErrorsFromError(err error) []ValidationError {
@@ -2393,6 +2887,8 @@ func scalarStringValue(value any) string {
 
 func ValidatorFor(canonical string) func(string) error {
 	switch canonical {
+	case "AI.TokenCount":
+		return func(value string) error { return callScalarValidate(scalarNameAITokenCount, value) }
 	case "AgentSkill.Name":
 		return func(value string) error { return callScalarValidate(scalarNameAgentSkillName, value) }
 	case "Auth.JWT":
@@ -2403,6 +2899,10 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameContactEmail, value) }
 	case "Contact.PhoneNumber":
 		return func(value string) error { return callScalarValidate(scalarNameContactPhoneNumber, value) }
+	case "Crypto.Ed25519SignatureBase64":
+		return func(value string) error { return callScalarValidate(scalarNameCryptoEd25519SignatureBase64, value) }
+	case "Crypto.PrefixedSHA256":
+		return func(value string) error { return callScalarValidate(scalarNameCryptoPrefixedSHA256, value) }
 	case "Crypto.RSAPrivateKey":
 		return func(value string) error { return callScalarValidate(scalarNameCryptoRSAPrivateKey, value) }
 	case "Crypto.RSAPublicKey":
@@ -2419,16 +2919,22 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameFileSizeBytes, value) }
 	case "Finance.Currency":
 		return func(value string) error { return callScalarValidate(scalarNameFinanceCurrency, value) }
+	case "Finance.MicroUSD":
+		return func(value string) error { return callScalarValidate(scalarNameFinanceMicroUSD, value) }
 	case "Finance.Money":
 		return func(value string) error { return callScalarValidate(scalarNameFinanceMoney, value) }
 	case "Finance.SignedMoney":
 		return func(value string) error { return callScalarValidate(scalarNameFinanceSignedMoney, value) }
 	case "Generic.Boolean":
 		return func(value string) error { return callScalarValidate(scalarNameGenericBoolean, value) }
+	case "Generic.Count":
+		return func(value string) error { return callScalarValidate(scalarNameGenericCount, value) }
 	case "Generic.Decimal":
 		return func(value string) error { return callScalarValidate(scalarNameGenericDecimal, value) }
 	case "Generic.Float64":
 		return func(value string) error { return callScalarValidate(scalarNameGenericFloat64, value) }
+	case "Generic.Fraction":
+		return func(value string) error { return callScalarValidate(scalarNameGenericFraction, value) }
 	case "Generic.Int64":
 		return func(value string) error { return callScalarValidate(scalarNameGenericInt64, value) }
 	case "Generic.JSON":
@@ -2443,6 +2949,8 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameGeoCountryCode, value) }
 	case "Geo.Location":
 		return func(value string) error { return callScalarValidate(scalarNameGeoLocation, value) }
+	case "Git.ObjectID":
+		return func(value string) error { return callScalarValidate(scalarNameGitObjectID, value) }
 	case "Git.PathPattern":
 		return func(value string) error { return callScalarValidate(scalarNameGitPathPattern, value) }
 	case "Identity.Name":
@@ -2469,6 +2977,10 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameNetworkUrl, value) }
 	case "Ordering.Rank":
 		return func(value string) error { return callScalarValidate(scalarNameOrderingRank, value) }
+	case "Pagination.Limit":
+		return func(value string) error { return callScalarValidate(scalarNamePaginationLimit, value) }
+	case "Pagination.Offset":
+		return func(value string) error { return callScalarValidate(scalarNamePaginationOffset, value) }
 	case "Temporal.CronExpression":
 		return func(value string) error { return callScalarValidate(scalarNameTemporalCronExpression, value) }
 	case "Temporal.Date":
@@ -2479,6 +2991,8 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameTemporalDays, value) }
 	case "Temporal.Duration":
 		return func(value string) error { return callScalarValidate(scalarNameTemporalDuration, value) }
+	case "Temporal.FractionalSeconds":
+		return func(value string) error { return callScalarValidate(scalarNameTemporalFractionalSeconds, value) }
 	case "Temporal.Hours":
 		return func(value string) error { return callScalarValidate(scalarNameTemporalHours, value) }
 	case "Temporal.LocalDateTime":
@@ -2509,11 +3023,51 @@ func ValidatorFor(canonical string) func(string) error {
 		return func(value string) error { return callScalarValidate(scalarNameTextMarkdown, value) }
 	case "Text.Sql":
 		return func(value string) error { return callScalarValidate(scalarNameTextSql, value) }
+	case "Text.Utf16Offset":
+		return func(value string) error { return callScalarValidate(scalarNameTextUtf16Offset, value) }
+	case "Text.Utf8ByteOffset":
+		return func(value string) error { return callScalarValidate(scalarNameTextUtf8ByteOffset, value) }
+	case "Version.MSIX":
+		return func(value string) error { return callScalarValidate(scalarNameVersionMSIX, value) }
+	case "Version.Revision":
+		return func(value string) error { return callScalarValidate(scalarNameVersionRevision, value) }
 	case "Version.SemVer":
 		return func(value string) error { return callScalarValidate(scalarNameVersionSemVer, value) }
 	default:
 		return nil
 	}
+}
+
+// ParseAITokenCount validates and returns the canonical form of a AI.TokenCount value.
+func ParseAITokenCount(value string) (string, error) {
+	return callScalarParse(scalarNameAITokenCount, value)
+}
+
+// NormalizeAITokenCount returns the canonical form of a AI.TokenCount value without enforcing shape.
+func NormalizeAITokenCount(value string) (string, error) {
+	return callScalarNormalize(scalarNameAITokenCount, value)
+}
+
+// ValidateAITokenCount enforces the shape of a AI.TokenCount value.
+func ValidateAITokenCount(value string) error {
+	return callScalarValidate(scalarNameAITokenCount, value)
+}
+
+func (v AITokenCount) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates AITokenCount and returns whether validation passed along with any errors.
+func (v AITokenCount) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameAITokenCount, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v AITokenCount) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
 }
 
 // ParseAgentSkillName validates and returns the canonical form of a AgentSkill.Name value.
@@ -2726,6 +3280,94 @@ func (v ContactPhoneNumber) Validate() (bool, []ValidationError) {
 
 // ValidateRequired validates with required check and returns whether validation passed along with any errors.
 func (v ContactPhoneNumber) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseCryptoEd25519SignatureBase64 validates and returns the canonical form of a Crypto.Ed25519SignatureBase64 value.
+func ParseCryptoEd25519SignatureBase64(value string) (string, error) {
+	return callScalarParse(scalarNameCryptoEd25519SignatureBase64, value)
+}
+
+// NormalizeCryptoEd25519SignatureBase64 returns the canonical form of a Crypto.Ed25519SignatureBase64 value without enforcing shape.
+func NormalizeCryptoEd25519SignatureBase64(value string) (string, error) {
+	return callScalarNormalize(scalarNameCryptoEd25519SignatureBase64, value)
+}
+
+// ValidateCryptoEd25519SignatureBase64 enforces the shape of a Crypto.Ed25519SignatureBase64 value.
+func ValidateCryptoEd25519SignatureBase64(value string) error {
+	return callScalarValidate(scalarNameCryptoEd25519SignatureBase64, value)
+}
+
+func (v CryptoEd25519SignatureBase64) String() string {
+	return string(v)
+}
+
+func (v CryptoEd25519SignatureBase64) ToLower() string {
+	return strings.ToLower(string(v))
+}
+
+func (v CryptoEd25519SignatureBase64) ToUpper() string {
+	return strings.ToUpper(string(v))
+}
+
+func (v CryptoEd25519SignatureBase64) TrimSpace() string {
+	return strings.TrimSpace(string(v))
+}
+
+// Validate validates CryptoEd25519SignatureBase64 and returns whether validation passed along with any errors.
+func (v CryptoEd25519SignatureBase64) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameCryptoEd25519SignatureBase64, string(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v CryptoEd25519SignatureBase64) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseCryptoPrefixedSHA256 validates and returns the canonical form of a Crypto.PrefixedSHA256 value.
+func ParseCryptoPrefixedSHA256(value string) (string, error) {
+	return callScalarParse(scalarNameCryptoPrefixedSHA256, value)
+}
+
+// NormalizeCryptoPrefixedSHA256 returns the canonical form of a Crypto.PrefixedSHA256 value without enforcing shape.
+func NormalizeCryptoPrefixedSHA256(value string) (string, error) {
+	return callScalarNormalize(scalarNameCryptoPrefixedSHA256, value)
+}
+
+// ValidateCryptoPrefixedSHA256 enforces the shape of a Crypto.PrefixedSHA256 value.
+func ValidateCryptoPrefixedSHA256(value string) error {
+	return callScalarValidate(scalarNameCryptoPrefixedSHA256, value)
+}
+
+func (v CryptoPrefixedSHA256) String() string {
+	return string(v)
+}
+
+func (v CryptoPrefixedSHA256) ToLower() string {
+	return strings.ToLower(string(v))
+}
+
+func (v CryptoPrefixedSHA256) ToUpper() string {
+	return strings.ToUpper(string(v))
+}
+
+func (v CryptoPrefixedSHA256) TrimSpace() string {
+	return strings.TrimSpace(string(v))
+}
+
+// Validate validates CryptoPrefixedSHA256 and returns whether validation passed along with any errors.
+func (v CryptoPrefixedSHA256) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameCryptoPrefixedSHA256, string(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v CryptoPrefixedSHA256) ValidateRequired() (bool, []ValidationError) {
 	if scalarRequiredValueMissing(v) {
 		return false, []ValidationError{{Validator: "required", Message: "required field"}}
 	}
@@ -3058,6 +3700,38 @@ func (v FinanceCurrency) ValidateRequired() (bool, []ValidationError) {
 	return v.Validate()
 }
 
+// ParseFinanceMicroUSD validates and returns the canonical form of a Finance.MicroUSD value.
+func ParseFinanceMicroUSD(value string) (string, error) {
+	return callScalarParse(scalarNameFinanceMicroUSD, value)
+}
+
+// NormalizeFinanceMicroUSD returns the canonical form of a Finance.MicroUSD value without enforcing shape.
+func NormalizeFinanceMicroUSD(value string) (string, error) {
+	return callScalarNormalize(scalarNameFinanceMicroUSD, value)
+}
+
+// ValidateFinanceMicroUSD enforces the shape of a Finance.MicroUSD value.
+func ValidateFinanceMicroUSD(value string) error {
+	return callScalarValidate(scalarNameFinanceMicroUSD, value)
+}
+
+func (v FinanceMicroUSD) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates FinanceMicroUSD and returns whether validation passed along with any errors.
+func (v FinanceMicroUSD) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameFinanceMicroUSD, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v FinanceMicroUSD) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
 // ParseFinanceMoney validates and returns the canonical form of a Finance.Money value.
 func ParseFinanceMoney(value string) (string, error) {
 	return callScalarParse(scalarNameFinanceMoney, value)
@@ -3154,6 +3828,38 @@ func (v GenericBoolean) ValidateRequired() (bool, []ValidationError) {
 	return v.Validate()
 }
 
+// ParseGenericCount validates and returns the canonical form of a Generic.Count value.
+func ParseGenericCount(value string) (string, error) {
+	return callScalarParse(scalarNameGenericCount, value)
+}
+
+// NormalizeGenericCount returns the canonical form of a Generic.Count value without enforcing shape.
+func NormalizeGenericCount(value string) (string, error) {
+	return callScalarNormalize(scalarNameGenericCount, value)
+}
+
+// ValidateGenericCount enforces the shape of a Generic.Count value.
+func ValidateGenericCount(value string) error {
+	return callScalarValidate(scalarNameGenericCount, value)
+}
+
+func (v GenericCount) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates GenericCount and returns whether validation passed along with any errors.
+func (v GenericCount) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameGenericCount, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v GenericCount) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
 // ParseGenericDecimal validates and returns the canonical form of a Generic.Decimal value.
 func ParseGenericDecimal(value string) (string, error) {
 	return callScalarParse(scalarNameGenericDecimal, value)
@@ -3224,6 +3930,38 @@ func (v GenericFloat64) Validate() (bool, []ValidationError) {
 
 // ValidateRequired validates with required check and returns whether validation passed along with any errors.
 func (v GenericFloat64) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseGenericFraction validates and returns the canonical form of a Generic.Fraction value.
+func ParseGenericFraction(value string) (string, error) {
+	return callScalarParse(scalarNameGenericFraction, value)
+}
+
+// NormalizeGenericFraction returns the canonical form of a Generic.Fraction value without enforcing shape.
+func NormalizeGenericFraction(value string) (string, error) {
+	return callScalarNormalize(scalarNameGenericFraction, value)
+}
+
+// ValidateGenericFraction enforces the shape of a Generic.Fraction value.
+func ValidateGenericFraction(value string) error {
+	return callScalarValidate(scalarNameGenericFraction, value)
+}
+
+func (v GenericFraction) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates GenericFraction and returns whether validation passed along with any errors.
+func (v GenericFraction) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameGenericFraction, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v GenericFraction) ValidateRequired() (bool, []ValidationError) {
 	if scalarRequiredValueMissing(v) {
 		return false, []ValidationError{{Validator: "required", Message: "required field"}}
 	}
@@ -3466,6 +4204,48 @@ func (v GeoLocation) Validate() (bool, []ValidationError) {
 
 // ValidateRequired validates with required check and returns whether validation passed along with any errors.
 func (v GeoLocation) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseGitObjectID validates and returns the canonical form of a Git.ObjectID value.
+func ParseGitObjectID(value string) (string, error) {
+	return callScalarParse(scalarNameGitObjectID, value)
+}
+
+// NormalizeGitObjectID returns the canonical form of a Git.ObjectID value without enforcing shape.
+func NormalizeGitObjectID(value string) (string, error) {
+	return callScalarNormalize(scalarNameGitObjectID, value)
+}
+
+// ValidateGitObjectID enforces the shape of a Git.ObjectID value.
+func ValidateGitObjectID(value string) error { return callScalarValidate(scalarNameGitObjectID, value) }
+
+func (v GitObjectID) String() string {
+	return string(v)
+}
+
+func (v GitObjectID) ToLower() string {
+	return strings.ToLower(string(v))
+}
+
+func (v GitObjectID) ToUpper() string {
+	return strings.ToUpper(string(v))
+}
+
+func (v GitObjectID) TrimSpace() string {
+	return strings.TrimSpace(string(v))
+}
+
+// Validate validates GitObjectID and returns whether validation passed along with any errors.
+func (v GitObjectID) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameGitObjectID, string(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v GitObjectID) ValidateRequired() (bool, []ValidationError) {
 	if scalarRequiredValueMissing(v) {
 		return false, []ValidationError{{Validator: "required", Message: "required field"}}
 	}
@@ -3956,6 +4736,70 @@ func (v OrderingRank) ValidateRequired() (bool, []ValidationError) {
 	return v.Validate()
 }
 
+// ParsePaginationLimit validates and returns the canonical form of a Pagination.Limit value.
+func ParsePaginationLimit(value string) (string, error) {
+	return callScalarParse(scalarNamePaginationLimit, value)
+}
+
+// NormalizePaginationLimit returns the canonical form of a Pagination.Limit value without enforcing shape.
+func NormalizePaginationLimit(value string) (string, error) {
+	return callScalarNormalize(scalarNamePaginationLimit, value)
+}
+
+// ValidatePaginationLimit enforces the shape of a Pagination.Limit value.
+func ValidatePaginationLimit(value string) error {
+	return callScalarValidate(scalarNamePaginationLimit, value)
+}
+
+func (v PaginationLimit) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates PaginationLimit and returns whether validation passed along with any errors.
+func (v PaginationLimit) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNamePaginationLimit, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v PaginationLimit) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParsePaginationOffset validates and returns the canonical form of a Pagination.Offset value.
+func ParsePaginationOffset(value string) (string, error) {
+	return callScalarParse(scalarNamePaginationOffset, value)
+}
+
+// NormalizePaginationOffset returns the canonical form of a Pagination.Offset value without enforcing shape.
+func NormalizePaginationOffset(value string) (string, error) {
+	return callScalarNormalize(scalarNamePaginationOffset, value)
+}
+
+// ValidatePaginationOffset enforces the shape of a Pagination.Offset value.
+func ValidatePaginationOffset(value string) error {
+	return callScalarValidate(scalarNamePaginationOffset, value)
+}
+
+func (v PaginationOffset) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates PaginationOffset and returns whether validation passed along with any errors.
+func (v PaginationOffset) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNamePaginationOffset, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v PaginationOffset) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
 // ParseTemporalCronExpression validates and returns the canonical form of a Temporal.CronExpression value.
 func ParseTemporalCronExpression(value string) (string, error) {
 	return callScalarParse(scalarNameTemporalCronExpression, value)
@@ -4134,6 +4978,38 @@ func (v TemporalDuration) Validate() (bool, []ValidationError) {
 
 // ValidateRequired validates with required check and returns whether validation passed along with any errors.
 func (v TemporalDuration) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseTemporalFractionalSeconds validates and returns the canonical form of a Temporal.FractionalSeconds value.
+func ParseTemporalFractionalSeconds(value string) (string, error) {
+	return callScalarParse(scalarNameTemporalFractionalSeconds, value)
+}
+
+// NormalizeTemporalFractionalSeconds returns the canonical form of a Temporal.FractionalSeconds value without enforcing shape.
+func NormalizeTemporalFractionalSeconds(value string) (string, error) {
+	return callScalarNormalize(scalarNameTemporalFractionalSeconds, value)
+}
+
+// ValidateTemporalFractionalSeconds enforces the shape of a Temporal.FractionalSeconds value.
+func ValidateTemporalFractionalSeconds(value string) error {
+	return callScalarValidate(scalarNameTemporalFractionalSeconds, value)
+}
+
+func (v TemporalFractionalSeconds) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates TemporalFractionalSeconds and returns whether validation passed along with any errors.
+func (v TemporalFractionalSeconds) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameTemporalFractionalSeconds, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v TemporalFractionalSeconds) ValidateRequired() (bool, []ValidationError) {
 	if scalarRequiredValueMissing(v) {
 		return false, []ValidationError{{Validator: "required", Message: "required field"}}
 	}
@@ -4742,6 +5618,144 @@ func (v TextSql) Validate() (bool, []ValidationError) {
 
 // ValidateRequired validates with required check and returns whether validation passed along with any errors.
 func (v TextSql) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseTextUtf16Offset validates and returns the canonical form of a Text.Utf16Offset value.
+func ParseTextUtf16Offset(value string) (string, error) {
+	return callScalarParse(scalarNameTextUtf16Offset, value)
+}
+
+// NormalizeTextUtf16Offset returns the canonical form of a Text.Utf16Offset value without enforcing shape.
+func NormalizeTextUtf16Offset(value string) (string, error) {
+	return callScalarNormalize(scalarNameTextUtf16Offset, value)
+}
+
+// ValidateTextUtf16Offset enforces the shape of a Text.Utf16Offset value.
+func ValidateTextUtf16Offset(value string) error {
+	return callScalarValidate(scalarNameTextUtf16Offset, value)
+}
+
+func (v TextUtf16Offset) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates TextUtf16Offset and returns whether validation passed along with any errors.
+func (v TextUtf16Offset) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameTextUtf16Offset, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v TextUtf16Offset) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseTextUtf8ByteOffset validates and returns the canonical form of a Text.Utf8ByteOffset value.
+func ParseTextUtf8ByteOffset(value string) (string, error) {
+	return callScalarParse(scalarNameTextUtf8ByteOffset, value)
+}
+
+// NormalizeTextUtf8ByteOffset returns the canonical form of a Text.Utf8ByteOffset value without enforcing shape.
+func NormalizeTextUtf8ByteOffset(value string) (string, error) {
+	return callScalarNormalize(scalarNameTextUtf8ByteOffset, value)
+}
+
+// ValidateTextUtf8ByteOffset enforces the shape of a Text.Utf8ByteOffset value.
+func ValidateTextUtf8ByteOffset(value string) error {
+	return callScalarValidate(scalarNameTextUtf8ByteOffset, value)
+}
+
+func (v TextUtf8ByteOffset) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates TextUtf8ByteOffset and returns whether validation passed along with any errors.
+func (v TextUtf8ByteOffset) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameTextUtf8ByteOffset, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v TextUtf8ByteOffset) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseVersionMSIX validates and returns the canonical form of a Version.MSIX value.
+func ParseVersionMSIX(value string) (string, error) {
+	return callScalarParse(scalarNameVersionMSIX, value)
+}
+
+// NormalizeVersionMSIX returns the canonical form of a Version.MSIX value without enforcing shape.
+func NormalizeVersionMSIX(value string) (string, error) {
+	return callScalarNormalize(scalarNameVersionMSIX, value)
+}
+
+// ValidateVersionMSIX enforces the shape of a Version.MSIX value.
+func ValidateVersionMSIX(value string) error { return callScalarValidate(scalarNameVersionMSIX, value) }
+
+func (v VersionMSIX) String() string {
+	return string(v)
+}
+
+func (v VersionMSIX) ToLower() string {
+	return strings.ToLower(string(v))
+}
+
+func (v VersionMSIX) ToUpper() string {
+	return strings.ToUpper(string(v))
+}
+
+func (v VersionMSIX) TrimSpace() string {
+	return strings.TrimSpace(string(v))
+}
+
+// Validate validates VersionMSIX and returns whether validation passed along with any errors.
+func (v VersionMSIX) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameVersionMSIX, string(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v VersionMSIX) ValidateRequired() (bool, []ValidationError) {
+	if scalarRequiredValueMissing(v) {
+		return false, []ValidationError{{Validator: "required", Message: "required field"}}
+	}
+	return v.Validate()
+}
+
+// ParseVersionRevision validates and returns the canonical form of a Version.Revision value.
+func ParseVersionRevision(value string) (string, error) {
+	return callScalarParse(scalarNameVersionRevision, value)
+}
+
+// NormalizeVersionRevision returns the canonical form of a Version.Revision value without enforcing shape.
+func NormalizeVersionRevision(value string) (string, error) {
+	return callScalarNormalize(scalarNameVersionRevision, value)
+}
+
+// ValidateVersionRevision enforces the shape of a Version.Revision value.
+func ValidateVersionRevision(value string) error {
+	return callScalarValidate(scalarNameVersionRevision, value)
+}
+
+func (v VersionRevision) String() string {
+	return scalarStringValue(v)
+}
+
+// Validate validates VersionRevision and returns whether validation passed along with any errors.
+func (v VersionRevision) Validate() (bool, []ValidationError) {
+	return validateScalarValue(scalarNameVersionRevision, scalarStringValue(v))
+}
+
+// ValidateRequired validates with required check and returns whether validation passed along with any errors.
+func (v VersionRevision) ValidateRequired() (bool, []ValidationError) {
 	if scalarRequiredValueMissing(v) {
 		return false, []ValidationError{{Validator: "required", Message: "required field"}}
 	}

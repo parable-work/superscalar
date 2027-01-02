@@ -411,8 +411,8 @@ pub fn render_page(
         code_cell(&go_type(def, config))
     ));
     let ts = ts_type(def, config);
-    let ts_shown = if ts == "string" {
-        format!("`string` branded as `{symbol}`")
+    let ts_shown = if matches!(ts.as_str(), "string" | "number") {
+        format!("`{ts}` branded as `{symbol}`")
     } else {
         code_cell(&ts)
     };
